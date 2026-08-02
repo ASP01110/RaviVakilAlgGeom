@@ -1,0 +1,475 @@
+\section{Chapter 2 Exercises}
+
+\subsection{Motivating example: The sheaf of smooth functions}
+
+\begin{solution}[2.1.A]
+Take $f\in\mathcal{O}_p\setminus\mathfrak{m}_p$. Then by definition $f(p)$ is non-zero so there exists a neighbourhood $U$ of $p$ such that $f(p)$ is non-zero on $U$. This implies that $1/f$ is defined on $U$ and we certainly have $f\cdot1/f=1$, so $f$ is invertible. This implies that $\mathfrak{m}_p$ is the only maximal ideal since any maximal ideal must only contain non-units, all of which lie inside $\mathfrak{m}_p$ by the above discussion.
+\end{solution}
+\newpage
+
+\subsection{Definition of sheaf and presheaf}
+
+\begin{solution}[2.2.A]
+Let $\mathcal{O}(X)$ be the category of open sets of $X$ and suppose that $\mathcal{F}:\mathcal{O}(X)\to\textit{Sets}$ is a contravariant functor. The first condition is clearly satisfied, $\mathcal{F}(U)$ is indeed a set. Then if we have the inclusion $i:U\xhookrightarrow{}V$ this gives a map $\res_{V,U}:=\mathcal{F}(i):\mathcal{F}(V)\to\mathcal{F}(U)$. Moreover, a consequence of the fact that functors respect compositions is that the desired triangle commutes.
+
+On the other hand, if $\mathcal{F}$ is a presheaf on $X$ then just reversing all of what was said above shows that it becomes a functor.
+\end{solution}
+
+\begin{solution}[2.2.E]
+This is clearly a presheaf. Let $U\subset X$ be an open set and $\{U_i\}_{i\in I}$ an open covering. Let $f,g\in\mathcal{F}(U)$ be such that $f|_{U_i}=g|_{U_i}$ for each $i\in I$, then since these are maps of sets it is clear that they must be equal on the whole of $U$. Let $f_i\in\mathcal{F}(U_i)$ be a collection of maps that agrees on overlaps. Then all we have to show is that $f:U\to S$ given by $f(x)=f_i(x)$ whenever $x\in U_i$ is locally constant since it is well-defined by the condition that the $f_i$ agree on overlaps. This is clear because if if we take any $p\in U$ then $p\in U_i$ for some $i\in I$ and since $f_i$ is locally-constant we can find an open $V\subset U_i$ which contains $p$ such that $f|_V=f_i|_V$ is constant.
+\end{solution}
+
+\begin{solution}[2.2.F]
+Everything is clear as in the previous exercise except for the gluability axiom. Let $f_i:U_i\to Y$ be a collection of maps that agree on overlaps, then as before we define $f:U\to Y$ by $f(x)=f_i(x)$ whenever $x\in U_i$. This is well-defined and by the pasting lemma it is continuous so the gluability axiom is satisfied.
+\end{solution}
+
+\begin{solution}[2.2.G]
+\textbf{(a)} As before, the only thing that is not clear is the gluability axiom. Let $s_i:U_i\to Y$ be a collection of maps that agree on overlaps, we can construct a map $s:U\to Y$ that agrees with $s_i$ on $U_i$ by the previous exercise. It is then clear that $\mu\circ s=\id|_U$ since this is the case on each $U_i$.
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} This is the exact same as 2.2.F, the extra structure does not obstruct anything.
+\end{solution}
+
+\begin{solution}[2.2.H]
+If $V\subset U$ are opens in $Y$ then $\pi^{-1}(V)\subset\pi^{-1}(U)$ so we naturally get a restriction of continuous maps on $\pi^{-1}(U)$ to $\pi^{-1}(V)$ that satisfy the presheaf axioms. Now suppose that $\mathcal{F}$ is a sheaf and $\{U_i\}_i$ is a collection of opens. If $f,g:\pi^{-1}(U)\to Y$ agree on each $\pi^{-1}(U_i)$ then they certainly agree on the whole $U$ since $\pi^{-1}(U_i)$ covers $\pi^{-1}(U)$. Next, if $f_i:\pi^{-1}(U_i)\to Y$ is a collection of maps that agree on overlaps $\pi^{-1}(U_i\cap U_j)$ then using the sheaf property of $\mathcal{F}$ we can construct a map $f:\pi^{-1}(U)\to Y$ that agrees with each $f_i$ on $\pi^{-1}(U_i)$ since inverse images commute with unions.
+\end{solution}
+
+\begin{solution}[2.2.I]
+A representative of $(\pi_*\mathcal{F})_q$ is a tuple $(f,V)$ where $f\in\mathcal{F}(\pi^{-1}(V))$ and $V\subset Y$ is open. We can map this to the tuple $(f,\pi^{-1}(V))$ in $\mathcal{F}_p$, this is well-defined because $q\in V$ so $p\in\pi^{-1}(V)$ by assumption.
+\end{solution}
+
+\begin{solution}[2.2.J]
+Note that $\mathcal{O}_{X,p}$ is can be given the structure of a ring. Take $(s,U),(t,V)\in\mathcal{O}_{X,p}$ then the sum and product is given by $(s+t,U\cap V)$ and $(st,U\cap V)$. This is well-defined because $\mathcal{O}_X(U\cap V)$ is a ring so $s+t$ and $st$ make sense here and if we choose any other representative for $s$ and $t$ the sum will also be another representative of $s+t$ by just looking at an open inside $U\cap V$, it also clearly satisfies the ring axioms.
+
+Now it is clear by a similar argument that $\mathcal{F}_p$ is an abelian group, and we define the $\mathcal{O}_{X,p}$ action by $(s,U)\cdot(t,V)=(s\cdot t,U\cap V)$ where $s\in\mathcal{O}_{X}(U)$ and $t\in\mathcal{F}(V)$. We shall show that this is well-defined. First of all, it makes sense because $\mathcal{F}(U\cap V)$ is an $\mathcal{O}_X(U\cap V)$-module. Next, if $(s',U')$ and $(t',V')$ is another representative then let $W_1\subset U'\cap U$ and $W_2\subset V\cap V'$ be such that $s|_{W_1}=s'|_{W_1}$ and $t|_{W_2}=t'|_{W_2}$. Now if we let $W:=W_1\cap W_2$ then we have
+
+\begin{align*}
+    (s\cdot t,U\cap V)&=(s,U)\cdot(t,V)\\
+    &=(s\cdot t,U\cap V)\\
+    &=((s\cdot t)|_{W},W)\\
+    &=(s|_{W}\cdot t|_{W},W)\\
+    &=(s'|_W\cdot t'_W,W)\\
+    &=((s'\cdot t')|_W,W)\\
+    &=(s'\cdot t',U'\cap V')\\
+    &=(s',U')\cdot(t',V').
+\end{align*}
+The fourth and sixth equality follows from the commutativity of (2.2.13.1).
+\end{solution}
+\newpage
+
+\subsection{Morphisms of presheaves and sheaves}
+
+\begin{solution}[2.3.A]
+Let $(s,U)\in\mathcal{F}_p$ then define $\Phi_p(s,U):=(\Phi(U)(s),U)\in\mathcal{G}_p$. Let $(s',U')$ be another representative and $V\subset U\cap U'$ such that $s|_V=s'|_V$. Then we have
+\begin{align*}
+(\Phi(U)(s),U)&=(\Phi(U)(s)|_V,V)\\
+&=(\Phi(V)(s|_V),V)\\
+&=(\Phi(V)(s'|_V),V)\\
+&=(\Phi(U')(s')|_V,V)\\
+&=(\Phi(U')(s'),U').
+\end{align*}
+The second and fourth equality is due to $\Phi$ being a morphism of presheaves.
+\end{solution}
+
+\begin{solution}[2.3.B]
+We have already shown before what $\pi_*$ does to objects, so we see what it does to morphisms and show that it respects composition. Let $\Phi:\mathcal{F}\to\mathcal{G}$ be a morphism of sheaves of sets on $X$, then define $\pi_*\Phi:\pi_*\mathcal{F}\to\pi_*\mathcal{G}$ by $\pi_*\Phi(U):=\Phi(\pi^{-1}(U))$ where $U\subset Y$ is open. If $U\xhookrightarrow{}V$ is an inclusion in $Y$ then $\pi^{-1}(U)\xhookrightarrow{}\pi^{V}$ is an inclusion in $X$ so the desired square commutes.
+\end{solution}
+
+\begin{solution}[2.3.C]
+Let $U\xhookrightarrow{}V$ be an inclusion and let $\Phi\in\text{Mor}(\mathcal{F}|_V,\mathcal{G}|_V)$. Then if $W\subset U$ is open then define $\Phi|_U(W):=\Phi(W)$, this makes sense because $W$ is also open in $V$. It is clear that this defines a presheaf.
+
+Now let $\{U_i\}_i$ be a collection of opens of $X$ and take $\Phi,\Psi\in\text{Mor}(\mathcal{F}|_U,\mathcal{G}|_U)$ with $\Phi|_{U_i}=\Psi|_{U_i}$ for each $i$. Now take $V\subset U$ any open, then $V\cap U_i$ is open in $U_i$ hence $\Phi(V\cap U_i)=\Psi(V\cap U_i)$. Take $s\in\mathcal{F}(V)$ then we have we note that
+\[\Phi(V)(s)|_{V\cap U_i}=\Phi(V\cap U_i)(s|_{V\cap U_i})=\Psi(V\cap U_i)(s|_{V\cap U_i})=\Psi(V)(s)|_{V\cap U_i}.\]
+Therefore by the sheaf property of $\mathcal{G}$ we necessarily have $\Phi(V)(s)=\Psi(V)(s)$ and since $s$ and $V$ were arbitrary we have $\Phi=\Psi$ as desired.
+
+Now suppose we have a collection $\Phi_i\in\text{Mor}(\mathcal{F}|_U,\mathcal{G}|_U)$ such that it agrees on overlaps. Then define $\Phi\in\text{Mor}(\mathcal{F}|_U,\mathcal{G}|_U)$ such that $\Phi(V)(s)$ is the unique element of $\mathcal{G}(V)$ built from the sheaf property of $\mathcal{G}$ as follows:
+\begin{align*}
+\Phi_i(V)(s)|_{V\cap U_i\cap U_j}&=\Phi_i(V\cap U_i\cap U_j)(s|_{V\cap U_i\cap U_j})\\
+&=\Phi_j(V\cap U_i\cap U_j)(s|_{V\cap U_i\cap U_j})\\
+&=\Phi_j(V)(s)|_{V\cap U_i\cap U_j}.
+\end{align*}
+It remains to show that $\Phi:\mathcal{F}|_U\to\mathcal{G}|_U$ is a morphism of sheaves of sets. Let $W\xhookrightarrow{}V$ be an inclusion of opens in $U$ then we want $\Phi(V)(s)|_W=\Phi(W)(s|_W)$. It is enough to show that they are equal when restricted to each open $W\cap U_i$ by the sheaf property of $\mathcal{G}$. Indeed,
+\begin{align*}
+    [\Phi(V)(s)|_W]|_{W\cap U_i}&=\Phi(V)(s)|_{W\cap U_i}\\
+    &=\Phi_i(V)(s)|_{W\cap U_i}\\
+    &=\Phi_i(W\cap U_i)(s|_{W\cap U_i})\\
+    &=\Phi_i(W)(s|_W)|_{W\cap U_i}\\
+    &=\Phi(W)(s|_W)|_{W\cap U_i}.
+\end{align*}
+This proves that the Sheaf Hom is instead a sheaf.
+\end{solution}
+
+\begin{solution}[2.3.D]
+\textbf{(a)} Let $\Phi:\underline{\{p\}}|_U\to\mathcal{F}|_U$ be a morphism of sheaves, then we claim that it is completely determined by the image of the map $c_U:U\to\{p\}$ in under $\Phi(U)$ in $\mathcal{F}(U)$. Indeed, let $V\subset U$ then we have
+\[\Phi(V)(c_V)=\Phi(U)(c_U)|_V.\]
+Now letting $\Phi_x$ be the morphism that sends $c_U$ to $x\in\mathcal{F}(U)$ we achieve a bijection.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} Let $\Phi:\underline{\Z}|_U\to\mathcal{F}|_U$ be a morphism of sheaves, then we claim that $\Phi$ is completely determined by where the constant function $1:U\to\Z$ goes. Indeed, let $f:V\to\Z$ be any other locally constant function with $V\subset U$. Then by definition of locally constant there is an open covering $\{V_i\}_i$ of $V$ such that $f|_{V_i}$ is the constant function $m_i\in\Z$. It now follows that
+\[\Phi(V_i)(f|_{V_i})=\Phi(V_i)(m_i\cdot1)=m_i\cdot\Phi(U)(1)|_{V_i}.\]
+Now since $V_i$ is an open covering, and the above agrees on overlaps, it glues to an element $s\in\mathcal{F}(U)$. We then have
+\[\Phi(V)(f)|_{V_i}=\Phi(V_i)(f|_{V_i})=s|_{V_i}\]
+for all $i$, so by the identity axiom we necessarily have $\Phi(V)(f)=s$ as well. The same argument then follows as above to give a bijection, and it is easily seen to be a homomorphism of abelian groups.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(c)} The same argument as above follows through.
+\end{solution}
+
+\begin{solution}[2.3.E]
+Denote the top maps by $f_V$, $g_V$ and the bottom maps by $f_U$, $g_U$ respectively. Note that we have
+\[k\circ(\res_{V,U}\circ f_V)=0.\]
+Therefore, by the universal property of the kernel there exists a unique map $i_{V,U}:\ker_{\pre}\Phi(V)\to\ker_{\pre}\Phi(U)$ such that
+\[\res_{V,U}\circ f_V=f_U\circ i_{V,U}.\]
+We claim that $i_{V,U}$ satisfies the property of being a restriction map, in particular we need to show that if $U\xhookrightarrow{}V\xhookrightarrow{}W$ then $i_{V,U}\circ i_{W,V}=i_{W,U}$. To prove this, it is enough to show that
+\[\res_{W,U}\circ f_W=f_U\circ (i_{V,U}\circ i_{W,V})\]
+since uniqueness of the kernel would imply what we want. Indeed,
+\[\res_{W,U}\circ f_W=(\res_{V,U}\circ\res_{W,V})\circ f_W=\res_{V,U}\circ f_V\circ i_{W,V}=f_U\circ i_{V,U}\circ i_{W,V}.\]
+Lastly it is clear that $i_{U,U}$ is the identity by uniqueness of the kernel.
+\end{solution}
+
+\begin{solution}[2.3.F]
+Let $\Phi:\mathcal{F}\to\mathcal{G}$ be a morphism of presehaf, and let $p:\mathcal{G}\to\coker_{\pre}\Phi$ be the proposed cokernel. Let $\Psi:\mathcal{G}\to\mathcal{H}$ be such that $\Psi\circ\Phi=0$, then we require a unique map $\chi:\coker_{\pre}\Phi\to\mathcal{H}$ such that $\chi\circ p=\Psi$. Let $U\subset X$ be open, then we have $\Psi(U)\circ\Phi(U)=0$ so by the universal property of the cokernel there is a unique map $\chi(U):\coker\Phi(U)\to\mathcal{H}(U)$ such that $\chi(U)\circ p(U)=\Psi(U)$. Define $\chi:\coker_{\pre}\Phi\to\mathcal{H}$ by these maps, then we wish to show that this gives a morphism of presheaves. Let $U\xhookrightarrow{}V$ and let $s\in\coker_{\pre}\Phi(V)$, then since $p(V)$ is surjective there is $s'\in\mathcal{G}$ such that $p(V)(s')=s$. Now we have
+\[\chi(V)(s)|_U=(\chi(V)\circ p(V))(s')|_U=\Psi(V)(s')|_U=\Psi(U)(s'|_U);\]
+\[\chi(U)(s|_U)=(\chi(U)\circ p(U))(s'|_U)=\Psi(U)(s'|_U).\]
+Since $s$ and $U\xhookrightarrow{}V$ was arbitrary, this shows that $\chi$ is indeed a morphism of presheaves.
+\end{solution}
+
+\begin{solution}[2.3.G]
+The fact that this gives a functor is clear. Let $0\to\mathcal{F}\xrightarrow[]{\Phi}\mathcal{G}\xrightarrow[]{\Psi}\mathcal{H}\to0$ be an exact sequence of presheaves of abelian groups. Now we consider the sequence
+\[0\to\mathcal{F}(U)\to\mathcal{G}(U)\to\mathcal{H}(U)\to0.\]
+First $\ker_{\pre}\Phi=0$ so $\ker_{\pre}\Phi(U)=0$ since kernels, images, etc. are computed open set by open set. Similarly, $\ker_{\pre}\Psi=\im_{\pre}\Phi$ so they are also equal when plugging in $U$ and the same follows for $\im_{\pre}\Phi=\mathcal{H}$.
+\end{solution}
+
+\begin{solution}[2.3.H]
+The first direction is just exercise 2.3.G and the converse is clear because to check if kernels equal preimages, we just need to check them open set by open set.
+\end{solution}
+
+\begin{solution}[2.3.I]
+Let $U\subset X$ be open and $\{U_i\}_i$ be an open cover. The identity axiom is clear because $\ker_{\pre}\Phi(U)$ is a subset of $\mathcal{F}(U)$ so it transfers. Similarly, if $s_i\in\ker_{\pre}\Phi(U_i)$ such that it agrees on overlaps we can build an element $s\in\mathcal{F}(U)$ such that $s|_{U_i}=s_i$. However, it is not yet clear that $s$ is in the kernel yet, so we must prove this. Notice that we have
+\[\Phi(U)(s)|_{U_i}=\Phi(U_i)(s_i)=0.\]
+Therefore, it follows that $\Phi(U)(s)=0$ by the identity axiom of $\mathcal{G}$ and this implies that $s$ is indeed in the kernel as desired.
+\end{solution}
+
+\begin{solution}[2.3.J]
+We write $0\to\underline{\Z}\xrightarrow[]{\Phi}\mathcal{O}_X\xrightarrow[]{\Psi}\mathcal{F}\to0$. Let $U\subset X$ be any open, then it is clear that the sequence is exact at $\underline{\Z}(U)$ and $\mathcal{F}(U)$ since $\Phi(U)$ is just an inclusion and $\Psi(U)$ gives all functions admitting a holomorphic logarithm by definition. It is also clear that $\im\Phi(U)\subset\ker\Psi(U)$ since $\exp(2\pi in)=1$ for all $n\in\Z$ and $\mathcal{F}(U)$ is an abelian group under multiplication. Similarly, $\exp(2\pi i f(z))=1$ for all $z\in\C$ if and only if $f(z)\in\Z$ for all $z\in U$. Then by the open mapping theorem, $f$ must be constant on all connected subsets of $U$ so it must be locally constant hence comes from $\underline{\Z}(U)$.
+
+Now it remains to show that $\mathcal{F}$ is not a sheaf. The function $f(z)=z$ admits a holomorphic logarithm on any connects, simply connected open subset of $\C$. However, $\C\setminus{\{0\}}$ does not fit this description since a loop around the origin cannot be contracted to a point, but we can build it out of such sets. Take for instance $\C\setminus(-\infty,0]$ and $\C\setminus[0,\infty)$, it agrees on overlaps because it is just $z\mapsto z$ but it doesn't admit a function on $\C^*$ since it cannot exist.
+\end{solution}
+\newpage
+
+\subsection{Properties determined at the level of stalks, and sheafification}
+
+\begin{solution}[2.4.A]
+Let $s,s'\in\mathcal{F}(U)$ and suppose that $s_p\sim s'_p$ for all $p\in U$. Then for every $p\in U$, this yields an open set $U_p\subset U$ containing $p$ such that $s|_{U_p}=s'|_{U_p}$. The $U_p$ form an open covering of $U$, so by the identity axiom of $\mathcal{F}$ we necessarily have $s=s'$.
+\end{solution}
+
+\begin{solution}[2.4.B]
+Let $(\tilde{s}_p\in\mathcal{F}(U_p))_{p\in U}$ be a choice of compatible germs for $(s_p)_{p\in U}$. Let $p,p'\in U$ be such that $U_p\cap U_{p'}$ have non-empty intersection, then the germ of $\tilde{s}_p$ and $\tilde{s}_{p'}$ at any $q\in U_p\cap U_{p'}$ are both equal to $s_q$. In other words, there exists an open $V_q\subset U_p\cap U_{p'}$ such that $\tilde{s}_p|_{V_q}=\tilde{s}_{p'}|_{V_q}$. The sets $V_q$ as $q$ ranges over $q\in U_p\cap U_{p'}$ form an open cover of $U_p\cap U_{p'}$ so by the identity axiom we have $\tilde{s}_p|_{U_p\cap U_{p'}}=\tilde{s}_{p'}|_{U_p\cap U_{p'}}$. Now using the gluability axiom with the open cover $\{U_p\}_{p\in U}$ and $\tilde{s}_p$ we obtain a section $s\in\mathcal{F}(U)$ such that $s|_{U_p}=\tilde{s}_p$. It is now clear that the germ of $s$ at $p\in U$ is equal to $s_p$ as desired.
+\end{solution}
+
+\begin{solution}[2.4.C]
+We first show that the given diagram commutes, and for this it is enough to see this for a single stalk. Let $p\in U$ and $s\in\mathcal{F}(U)$ then we need to show that the stalk of $\Phi(s)$ at $p$ is equivalent to $\Phi(s_p)$. This is clear because $\Phi(s)$ is a representative for $\Phi(s_p)$ so they are both equal. Now by the commutativity of the square and the fact that the maps are equal on stalks, this implies that the stalks of $\Phi_1(s)$ and $\Phi_2(s)$ at each $p\in U$ are equal. Fix a $p\in U$, this implies the existence of an open neighbourhood $U_p\subset U$ of $p$ such that $\Phi_1(s)|_{U_p}=\Phi_2(s)|_{U_p}$, so as $p$ varies this gives an open covering of $U$. Then by the identity axiom we see that $\Phi_1(s)=\Phi_2(s)$ and since $s$ was arbitrary we achieve $\Phi_1=\Phi_2$ as desired.
+\end{solution}
+
+\begin{solution}[2.4.D]
+Let $\Phi:\mathcal{F}\to\mathcal{G}$ be a morphism of sheaves of sets. First suppose that $\Phi$ is an isomorphism, and let $p\in X$ be in arbitrary point. Let $\Phi_p:\mathcal{F}_p\to\mathcal{G}_p$ be the induced map on stalks and suppose $s,s'\in\mathcal{F}_p$ map to the same element under $\Phi_p$. Pick representatives $(s,U)$ and $(s',U')$ then this implies that there is an open $V\subset U\cap U'$ such that $\Phi(U)(s)|_V=\Phi(U')(s')|_V$. Equivalently this means that $\Phi(V)(s|_V)=\Phi(V)(s'|_V)$ and since $\Phi$ is an isomorphism this means that $s|_V=s'|_V$, in particular they are equal in $\mathcal{F}_p$. Next take any $(s,U)\in\mathcal{G}_p$ then there exists a $t\in\mathcal{F}(U)$ such that $\Phi(t)=s$ since $\Phi$ is an isomorphism. Taking $(t,U)$ as an element in $\mathcal{F}_p$ we see that this clearly maps to $(s,U)$ so $\Phi_p$ is also surjective. This proves the first direction.
+
+Now suppose that $\Phi_p$ is an isomorphism for all $p\in X$. Let $s,s'\in\mathcal{F}(U)$ be such that $\Phi(U)(s)=\Phi(U)(s')$, then moving to stalks this would imply that the stalks of $s$ and $s'$ at all $p\in U$ are equal since $\Phi_p$ is an isomorphism for all points $p$. Using the identity axiom we find that necessarily $s=s'$ which means that $\Phi(U)$ is injective. Now let $s\in\mathcal{G}(U)$ be arbitrary, this gives a tuple $(s_p,U)_{p\in U}$ in $\prod_{p\in U}\mathcal{G}_p$ by the right hand vertical map in (2.4.3.1). Then the bottom map is an isomorphism by the fact that $\Phi_p$ induces isomorphisms on stalks so there is a tuple $(t_p, U_p)_{p\in U}$ such that $\Phi_p(t_p)=s_p$. Take $t_p$ and $q\in U_p$ different from $p$, then the fact that $\Phi_p(t_p)=s_p$ implies that the germ of $\Phi(U_p)(t_p)$ at $p$ is equal the germ of $s$ at $p$. This implies that there exists an open $V_p\subset U_p\cap U$ such that $\Phi(U_p)(t_p)|_{V_p}=s|_{V_p}$ or equivalently $\Phi(V_p)(t_p|_{V_p})=s|_{V_p}$. This means that the germ of $\Phi(V_p)(t_p|_{V_p})$ and $s$ at any point $q\in V_p$ are equal. After relabeling $U_p$ with $V_p$ and $t_p$ by $t_p|_{V_p}$, we observe that by the earlier discussion $(t_p,U_p)_{p\in U}$ is a consists of compatible germs. Therefore there is a $t\in\mathcal{F}(U)$ that maps to the tuple $(t_p,U_p)_{p\in U}$ and we claim that $\Phi(U)(t)=s$. Following the diagram (2.4.3.1) around both ways we see that the stalk of $\Phi(U)(t)$ at each point $p$ is the same as $s$, so they must be equal by the identity axiom. This shows that $\Phi(U)$ is surjective hence an isomorphism as desired.
+\end{solution}
+
+\begin{solution}[2.4.F]
+This is obvious, exact same argument as all other unique isomorphism arguments.
+\end{solution}
+
+\begin{solution}[2.4.G]
+Let $\Phi:\mathcal{F}\to\mathcal{G}$ be a morphism of presheaves, let $f:\mathcal{F}\to\mathcal{F}^{\sh}$ and $g:\mathcal{G}\to\mathcal{G}^{\sh}$ be their sheafifications. We then have the morphism $g\circ\Phi:\mathcal{F}\to\mathcal{G}^{\sh}$ so by the universal property, there is a map $\Phi^{\sh}:\mathcal{F}^{\sh}\to\mathcal{G}^{\sh}$ such that $\Phi^{\sh}\circ f=g\circ\Phi$. 
+
+Now let $\Psi:\mathcal{G}\to\mathcal{H}$ be another morphism of presheaves, and similarly $h:\mathcal{H}\to\mathcal{H}^{\sh}$ be the sheafification of $\mathcal{H}$. To show that sheafification is a function, it suffices to show that $(\Psi^{\sh}\circ\Phi^{\sh})\circ f=h\circ(\Psi\circ\Phi)$. This is clear since,
+\[h\circ(\Psi\circ\Phi)=\Psi^{\sh}\circ g\circ\Phi=\Psi^{\sh}\Phi^{\sh}\circ f.\]
+Therefore by the universal property we must have $(\Psi\circ\Phi)^\sh=\Psi^\sh\circ\Phi^\sh$ as desired. It is also clear from the construction in the first paragraph that identities map to identities so we do indeed get a functor.
+\end{solution}
+
+\begin{solution}[2.4.H]
+Let $\{U_i\}_{i\in I}$ be an open covering of $U$. The identity axiom is clear since checking if two elements are equal we just need to check them component-wise which is easy since $U_i$ form an open covering of $U$. Now suppose we have a collection $(s_p^i)_{p\in U_i}$ for all $i\in I$ that agrees on overlaps. Define $(s_p)_{p\in U}$ by $s_p:=s_p^i$ whenever $p\in U_i$, this is well-defined because if $p\in U_i\cap U_j$ then $s_p^i=s_p^j$ by assumption. It remains to show that $(s_p)_{p\in U}$ is an element of $\mathcal{F}^\sh(U)$. To that end, let $p\in U$ then it lies in some $U_i$ so there exists a neighbourhood $V$ of $p$ that lies in $U_i$ such that there exists an $t\in\mathcal{F}(V)$ with $t_q=s_q$ whenever $q\in V$. However, this is exactly what we need for $(s_p)_{p\in U}$ to lie inside $\mathcal{F}^\sh(U)$.
+\end{solution}
+
+\begin{solution}[2.4.I]
+Just define $s\in\mathcal{F}(U)\mapsto(s_p)_{p\in U}$.
+\end{solution}
+
+\begin{solution}[2.4.J]
+Let $f:\mathcal{F}\to\mathcal{G}$ be a morphism of presheaves with $\mathcal{G}$ a sheaf. Let $(s_p)_{p\in U}\in\mathcal{F}^\sh(U)$ and for every $p\in U$ let $V_p$ be an open neighbourhood of $p$ with $t^p\in\mathcal{F}(V_p)$ such that $t^p_q=s_q$ for all $q\in V_p$. These $V_p$ form an open covering of $U$. Now consider $f(V_p)(t^p)$ for all $p\in U$, these glue to say $t\in\mathcal{G}(U)$ since $t^p|_{V_p\cap V_{p'}}=t^{p'}|_{V_p\cap V_{p'}}$ for all overlaps since their stalks match by definition. We define a map $g:\mathcal{F}^\sh\to\mathcal{G}$ by sending $(s_p)_{p\in U}$ to this $t$. 
+
+We now must show that this is well-defined. Let $V_p'$ be another choice of open neighbourhoods of $p$ with $w^p\in\mathcal{F}(V_p')$ satisfying the required properties. Then we note that $V_p\cap V_p'$ is also an open covering for $U$ and we see that the stalks of $w^p$ and $t^p$ match for all $q\in V_p\cap V_p'$ so we necessarily have $w^p|_{V_p\cap V_p'}=t^p|_{V_p\cap V_p'}$. It now follows that
+\[t|_{V_p\cap V_p'}=f(V_p)(t^p)|_{V_p\cap V_p'}=f(V_p\cap V_p')(t^p|_{V_p\cap V_p'})=f(V_p\cap V_p')(w^p|_{V_p\cap V_p'})=w|_{V_p\cap V_p'}.\]
+It follows by the identity axiom that $t=w$ as desired. Lastly if $s\in\mathcal{F}(U)$ then it is clear that $f(s)$ takes the role of $t$ in the previous construction so the required triangle does indeed commute.
+\end{solution}
+
+\begin{solution}[2.4.K]
+Let $f\in\text{Hom}_{\textbf{Sheaf}}(\mathcal{F}^\sh,\mathcal{G})$ then we can consider the map $f\circ\sh\in\Hom_{\textbf{PSheaf}}(\mathcal{F},\mathcal{G})$ where $\sh:\mathcal{F}\to\mathcal{F}^\sh$ is the sheafification. Conversely, if $g:\mathcal{F}\to\mathcal{G}$ is a morphism of presheaves with $\mathcal{G}$ a sheaf then we get an induced map $f:\mathcal{F}^\sh\to\mathcal{G}$ such that $g=f\circ\sh$. Now it is clear that these are inverses by the universal property of the sheafification. It remains to show that it is natural. Let $h:\mathcal{F}\to\mathcal{G}$ be a morphism of presheaves and $f:\mathcal{G}^\sh\to\mathcal{H}$ a morphism of sheaves. Then going around the top of (1.4.0.2) we get $f\circ h^\sh\circ\sh_{\mathcal{F}}$ where $\sh_{\mathcal{F}}$ is the sheafification of $\mathcal{F}$. Going around the bottom we get $f\circ\sh_{\mathcal{G}}\circ h$ where $\sh_{\mathcal{G}}$ is the sheafification of $\mathcal{G}$. To show that these are equal is it enough to show that $h^\sh\circ\sh_{\mathcal{F}}=\sh_{\mathcal{G}}\circ h$, however by construction of $h^{\sh}$ this is indeed the case.
+\end{solution}
+
+\begin{solution}[2.4.L]
+Let $\Phi:\mathcal{F}\to\mathcal{F}^\sh$ be the given map, then we must show that $\Phi_p:\mathcal{F}_p\to\mathcal{F}^\sh_p$ is bijective. For injectivity, suppose that $(s,U)$ and $(t,V)$ map to the same element in $\mathcal{F}^\sh_p$. Then this means that there is an open $W\subset U\cap V$ containing $p$ such that the stalks of $s$ and $t$ match for all $q\in W$ so that $s|_W=t|_W$ which implies they are equal in $\mathcal{F}_p$.
+
+For surjectivity let $(s_p)_{p\in U}$ be a compatible family of germs, then by exercise 2.4.B there is an $s\in\mathcal{F}(U)$ that maps to this tuple. It is then clear that $s_p$ also maps to the germ of this tuple at $p$.
+\end{solution}
+
+\begin{solution}[2.4.M]
+Suppose that $\Phi:\mathcal{F}\to\mathcal{G}$ is injective on the level of stalks. Let $\Psi^1,\Psi^2:\mathcal{H}\to\mathcal{F}$ be such that $\Phi\circ\Psi^1=\Phi\circ\Psi^2$. Passing to the stalks we see that $\Phi_p\circ\Psi^1_p=\Phi_p\circ\Psi^2_p$, and since $\Phi_p$ is injective by assumption we have $\Psi^1_p=\Psi^2_p$ for all $p$. This implies that $\Psi^1=\Psi^2$ since morphisms are determined by their stalks. This shows that $(b)$ implies $(a)$.
+
+Now suppose that $\Phi$ is a monomorphism in the category of sheaves. Let $U\subset X$ be an open set and $\mathcal{H}_U$ the indicator sheaf associated to $U$ with section $e$. Let $x,y\in\mathcal{F}(U)$ be such that $\Phi(U)(x)=\Phi(U)(y)$, then define a morphism $\Psi_x:\mathcal{H}_U\to\mathcal{F}$ by whenever $V\subset U$ is open we define $\Psi_x(V)(e)=x|_V$ and we also define a morphism $\Psi_y$ in a similar way. It then follows that for an open $V\subset U$ we have
+\[\Phi(V)\circ\Psi_x(V)(e)=\Phi(V)(x|_V)=\Phi(U)(x)|_V=\Phi(U)(y)|_V=\Phi(V)\circ\Phi_y(V)(e).\]
+Therefore $\Phi\circ\Psi_x=\Phi\circ\Psi_y$ and since $\Phi$ is mono we must have $\Psi_x=\Psi_y$ hence $x=y$ as desired.
+
+Lastly suppose that $\Phi$ is injective on the level of open sets. Let $p\in X$ and suppose that $\Phi_p(x,U)=\Phi_p(y,V)$ then this implies that $\Phi(U)(x)$ and $\Phi(V)(y)$ are equal after restricting to a small enough open neighbourhood of $p$. However, by injectivity of $\Phi$ on open sets this means that $x$ and $y$ are equal after restricting to a small enough open neighbourhood of $p$. This means exactly that $x$ and $y$ are equal as stalks.
+\end{solution}
+
+\begin{solution}[2.4.N]
+Suppose that $\Phi$ is surjective on the level of stalks, and suppose that $\Psi^1$ and $\Psi^2$ are morphisms of sheaves such that $\Psi^1\circ\Phi=\Psi^2\circ\Phi$. Passing to the stalks again we see that $\Psi^1_p=\Psi^2_p$ for all $p\in X$ so they are equal as morphisms.
+
+Now suppose that for some $p\in X$, $\Phi_p$ is not surjective and let $(s,U)\in\mathcal{G}_p$ be an element that is not in the image of $\Phi_p$. This implies that $(s,U)$ is not in the image of $\Phi(U)$ either since if it were, say $\Phi(U)(t)=s$, then $\Phi_p(t,U)$ would equal $(s,U)$. Define a morphism of sheaves $\Psi^0:\mathcal{G}\to i_{p,*}S$ where $S=\{0,1\}$ by sending everything to $0$ if $p\in U$. Next define $\Psi^1:\mathcal{G}\to i_{p,*}(S)$ by sending everything to $0$ except $s$ which we send to $1$, and all its restrictions. It is easy to see that this is a morphism of sheaves. However, we now see that $\Psi^0\circ\Phi=\Psi^1\circ\Phi$ which implies that $\Psi^0=\Psi^1$ which is not the case. We have reached a contradiction, therefore $\Phi_p$ must be surjective for all $p\in X$.
+\end{solution}
+
+\begin{solution}[2.4.O]
+If we take $s_p\in\mathcal{O}_{X,p}^*$, taking a representative $s$ we note that since $s$ is nowhere vanishing around $p$ there is some neighbourhood where $s$ admits a logarithm which exactly means that it is in the image of $\exp_p$. For the open set $U=\C\setminus\{0\}$ the function $f(z)=z$ is nowhere vanishing but it does not have a logarithm so it is not in the image of $\exp(U)$.
+\end{solution}
+\newpage
+
+\subsection{Recovering sheaves from a "sheaf on a base"}
+
+\begin{solution}[2.4.A]
+Let $U\subset X$ be oepn, then we want to determine the elements of $\mathcal{F}(U)$. Suppose that $U=\bigcup_{i\in I}B_i$, then if we have a tuple $(s_i\in\mathcal{F}(B_i))_{i\in I}$ such that their restriction to the overlaps $B_i\cap B_j$ match then by the sheaf axioms they glue to an $s\in\mathcal{F}(U)$. Conversely, restricting any $s\in\mathcal{F}(U)$ gives such a tuple, so $\mathcal{F}(U)$ is completely determined by $\mathcal{F}(B_i)$ for each $i\in I$.
+\end{solution}
+
+\begin{solution}[2.5.B]
+It is clearly injective because equality of two elements under the map $F(B)\to\mathcal{F}(B)$ is equivalent to saying all their stalks (on a base) at $p$ are equal, so the original two elements must be have been equal. Surjectivity is also obvious because the condition of being an element of $\mathcal{F}(B)$ gives us the element in $F(B)$ that maps to it by definition.
+\end{solution}
+
+\begin{solution}[2.5.C]
+\textbf{(a)} Let $\Phi:\mathcal{F}\to\mathcal{G}$ be a morphism of sheaves, let $U\subset X$ be open and write $U=\bigcup_{i\in I}B_i$. Now we define $t_i:=\Phi(U)(s)|_{B_i}=\Phi(B_i)(s|_{B_i})$ and it is clear that $t_i|_{B_i\cap B_j}=t_j|_{B_i\cap B_j}$ so the $t_i$ glue to an element $t$ in $\mathcal{G}(U)$. It is then clear using the identity axiom that $t=\Phi(U)(s)$ so $\Phi(U)$ is completely determined by each $\Phi(B_i)$ for $i\in I$.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} Let $\Phi:F\to G$ be a morphism of sheaves on the base $\{B_i\}_i$. Let $U\subset X$ be open and $(f_p\in F_p)_{p\in U}\in\mathcal{F}(U)$ be an element of the induced sheaf. This means that for a given $p\in U$ there is a basic open $B_p$ and an $s^p\in F(B_p)$ such that $s^p_q=f_q$ for all $q\in B_p$. We then define $\Phi((f_p\in F_p)_{p\in U})=(\Phi_p(s_p^p)\in F_p)_{p\in U}$, we first show that this is well-defined. It is certainly an element of $\mathcal{G}(U)$ since we can take the $B_p$ and $\Phi(s^p)\in\mathcal{G}(B_p)$. If $t^p\in F(A_p)$ is another choice then since $t^p_p=f_p=s^p_p$ we have that they give the same result. It remains to show that it is indeed a morphism of sheaves, however since the restriction just deletes some of the entries this is obvious.
+\end{solution}
+
+\begin{solution}[2.5.E]
+Let $\mathcal{B}$ be the set of opens $U\subset X$ such that $U\subset U_i$ for some $i$, this is a basis for the topology on $X$. Given an open $U\in\mathcal{B}$ we define $\mathcal{F}(U):=\mathcal{F}_i(U)$. If we also have $U\subset U_j$ then the isomorphism $\Phi_{ij}$ shows that $\mathcal{F}_i(U)$ is isomorphic to $\mathcal{F}_j(U)$. Moreover, if $U$ lies inside a triple intersection $U_i\cap U_j\cap U_k$ the cocycle condition ensures that no matter which path of isomorphism we take the image of the sections match.
+
+Suppose $B=\bigcup_iB_i$ and $f,g\in\mathcal{F}(B)$ are such that $f|_{B_i}=g|_{B_i}$ for all $i$. Let $B\subset U_j$, then by the identity axiom of $\mathcal{F}_j$ we must have $f=g$.
+
+Using the same notation as above let $f_i\in \mathcal{F}(B_i)$ such that $f_i$ and $f_j$ agree on overlaps. Now by assumption we have each $f_i\in\mathcal{F}_j(B_i)$ so by the gluability axioms we get an $f\in\mathcal{F}_j(B)$ such that $f|_{B_i}=f_i$. Since $\mathcal{F}_j(B)=\mathcal{F}(B)$ by definition, this shows the base gluability axiom for $\mathcal{F}$.
+
+It remains to show that we have isomorphisms $\Psi_i:\mathcal{F}|_{U_i}\to\mathcal{F}_i$. However, by exercise 2.5.B given an open $B\subset U_i$ we have $\mathcal{F}|_{U_i}(B)=\mathcal{F}(B)\simeq F_i(B)$, it remains to show that this isomorphism is natural. Let $\alpha_{i,V}:\mathcal{F}_i(V)\to\mathcal{F}(V)$ for $V\subset U_i$ be our isomorphism, and let $W\subset V$ be another open. Let $s\in\mathcal{F}_i(V)$ then
+\[\text{res}_{V,W}\circ\alpha_{i,V}(s)=\res_{V,W}(s_p\in \mathcal{F}_p)_{p\in V}=(s_p\in\mathcal{F}_p)_{p\in W};\]
+\[\alpha_{i,W}\circ\text{res}_{V,W}(s)=\alpha_{i,W}(s|_W)=(s_p\in\mathcal{F}_p)_{p\in W}.\]
+Therefore the isomorphism is indeed natural as desired.
+\end{solution}
+\newpage
+
+\subsection{Sheaves of abelian groups, and $\mathcal{O}_X$-modules, form abelian categories}
+
+\begin{solution}[2.6.A]
+An element $s$ lies inside $(\ker(\mathcal{F}\to\mathcal{G}))_p$ if and only if there is a representative $f\in\ker(\mathcal{F}\to\mathcal{G})(U)$ with $p\in U$. This is equivalent to $(\mathcal{F}\to\mathcal{G})(U)(f)=0$ which is the same as saying that $(\mathcal{F}_p\to\mathcal{G}_p)(s)=0$.
+\end{solution}
+
+\begin{solution}[2.6.B]
+Since the stalk of the presheaf is naturally isomorphic to the stalk of its sheafification, we can use an almost identical argument to exercise 2.6.A.
+\end{solution}
+
+\begin{solution}[2.6.C]
+The fact that the stalk commutes with the image is clear because the kernel and cokernel commute with stalks. Let $\mathcal{H}^\pre$ be the image presheaf and $\mathcal{H}$ be the sheafification. Then we have that $\Phi$ factors through $\mathcal{H}^\pre$ since $\mathcal{H}^\pre(U)=\im\Phi(U)$. Name the arrows in this factoring as $\mathcal{F}\xrightarrow{e}\mathcal{H}^\pre\xrightarrow{m}\mathcal{G}$
+
+Now suppose that $\Phi$ factors through another sheaf $\mathcal{J}$ by $\mathcal{F}\xrightarrow[]{e'}\mathcal{J}\xrightarrow[]{m'}\mathcal{G}$, then since $\mathcal{H}^\pre$ is the image in the category of presheaves there is a unique map $\Psi:\mathcal{H}^\pre\to\mathcal{J}$ such that $m'\circ\Psi=m$. Then by the unique property of sheafification, there is a unique map of sheaves $\alpha:\mathcal{H}\to\mathcal{J}$. Therefore $\mathcal{H}$ satisfies the universal property of the image in the category of sheaves, so there is a unique isomorphism between $\mathcal{H}$ and $\im\Phi$. 
+\end{solution}
+
+\begin{solution}[2.6.D]
+Suppose the sequnece of shaves are exact, then we have $\im(\alpha)=\ker(\beta)$ so applying the stalk on both sides we see that $\im(\alpha_p)=\im(\alpha)_p=\ker(\beta)_p=\ker(\beta_p)$. Conversely, if the sequence of sheaves is not exact we can go through the exact same reasoning to see that stalks of the image and kernel are not equal.
+\end{solution}
+
+\begin{solution}[2.6.E]
+This is immediate from 2.6.D. Just splice an exact sequence into three, three term long sequences $0\to\mathcal{F}\to\mathcal{G}$, $\mathcal{F}\to\mathcal{G}\to\mathcal{H}$ and $\mathcal{G}\to\mathcal{H}\to 0$ and apply 2.6.D then join the sequences back together.
+\end{solution}
+
+\begin{solution}[2.6.F]
+Applying the stalks we get a sequence
+\[0\to\Z\to\mathcal{O}_{X,p}\to\mathcal{O}_{X,p}^*\to0.\]
+It is clearly exact at $\Z$ since no two constant maps can be equal. It is also exact at $\mathcal{O}_{X,p}^*$ by exercise 2.4.O and 2.4.N. Lastly the only way that $\exp(f)$ is equal to $1$ is if $f$ is a constant multiple of $2\pi i$ which is exactly the image of the first map. It follows that the stalk sequence is exact, so the original is also exact by 2.6.D.
+\end{solution}
+
+\begin{solution}[2.6.G]
+Exercise 2.4.M implies that if $0\to\mathcal{F}\to\mathcal{G}$ is exact then $0\to\mathcal{F}(U)\to\mathcal{G}(U)$ is exact. Now exactness of $0\to\mathcal{F}\to\mathcal{G}\to\mathcal{H}$ implies that $\mathcal{F}$ is a kernel of $\mathcal{G}\to\mathcal{H}$. This means that $\ker(\mathcal{G}\to\mathcal{H})(U)=\mathcal{F}(U)$ meaning the sequence is indeed exact.
+
+The second question is solved by just looking at exercise 2.4.O
+\end{solution}
+
+\begin{solution}[2.6.H]
+The exact same argument as the last exercise works in this case too.
+\end{solution}
+
+\begin{solution}[2.6.I]
+Let $0\to\mathcal{A}\xrightarrow{f}\mathcal{B}\xrightarrow{g}\mathcal{C}$ is an exact sequence of sheaves of abelian groups. Then apply $\Hom(\mathcal{F},\cdot)$ we get a sequence
+\[0\to\Hom(\mathcal{F},\mathcal{A})\xrightarrow{f\circ-}\Hom(\mathcal{F},\mathcal{B})\xrightarrow{g\circ-}\Hom(\mathcal{F},\mathcal{C}).\]
+Since $f$ is a monomorphism, exactness at $\Hom(\mathcal{F},\mathcal{A})$ is clear. Moreover, since $g\circ f$ is zero we have that $\im(f\circ-)\subset\ker(g\circ -)$, so it remains to show that other inclusion. Let $h\in\Hom(\mathcal{F},\mathcal{B})$ such that $g\circ h=0$, then certainly for any open $U\subset X$ we have $g(U)\circ h(U)=0$. Then taking an element $x\in\mathcal{F}(U)$ we see that $h(U)(x)\in\ker(g(U))$ so $h(U)(x)=f(U)(y)$ for some unique $y\in\mathcal{A}(U)$ since $f(U)$ is injective and using exercise 2.6.G. Define a new map $k(U):\mathcal{F}(U)\to\mathcal{A}(U)$ by sending $k(U)(x)=y$, this is certainly a morphism of abelian groups since $h(U)$ and $f(U)$ are. We now have that $h(U)=f(U)\circ k(U)$ by definition so we define a map $k:\mathcal{F}\to\mathcal{A}$ by exactly this. It remains to show that $k$ is a morphism of sheaves then we will be done. Let $V\subset U$ be opens, then we need to show that $k(U)(x)|_V=k(V)(x|_V)$. Using the same notation as earlier, we have $k(U)(x)|_V=y|_V$ and $h(V)(x|_V)=f(V)(y|_V)$. Then by definition of $k$ we must have $k(V)(x|_V)=y|_V$ which shows that $k$ is indeed a morphism of sheaves as desired.
+
+The left-exactness of the functor $\Hom(\cdot,\mathcal{F})$ is largely the same argument.
+\end{solution}
+
+\begin{solution}[2.6.J]
+We first have to show that it is an additive cateogry. The properties (Ad1) and (Ad2) are clear and (Ad3) is clear since the actions on a product of modules are done component wise. Now in order to show that it is an abelian category, we need only show that the kernel and cokernel (in the category of sheaves of abelian groups) can be given the structure of an $\mathcal{O}_X$-module since the other two properties are inherited from the fact that the category of sheaves of abelian groups is abelian.
+
+The kernel is clear because for a morphism of $\mathcal{O}_X$-modules $\Phi:\mathcal{F}\to\mathcal{G}$ the kernel inherits the module structure from $\mathcal{F}$. Now consider the cokernel presheaf, we shall first give this the structure of an $\mathcal{O}_X$-module then sheafifiy. Let $\mathcal{H}^\pre$ be the cokernel presheaf and $\mathcal{H}$ be its sheafification, then $\mathcal{H}^\pre$ inherits the $\mathcal{O}_X$-module structure from $\mathcal{G}$. In particular we have a morphism of presheaves $\mathcal{O}_X\times\mathcal{H}^\pre\to\mathcal{H}^\pre$, then from exercise 2.4.G we get a natural induced morphism $(\mathcal{O}_X\times\mathcal{H}^\pre)^{\sh}\to\mathcal{H}$. It is clear from an application of the universal property that $\mathcal{O}_X\times\mathcal{H}$ is a sheafification of $\mathcal{O}_X\times\mathcal{H}^\pre$ so we get an action of $\mathcal{O}_X$ on $\mathcal{H}$. It remains to show that it respect the restriction maps. Using the explicit description of the sheafification, the action just acts component-wise on the stalks and restriction just deletes some components. Therefore, since the action on $\mathcal{H}^\pre$ respects the restrictions it does so on the sheafification as well.
+\end{solution}
+
+\begin{solution}[2.6.K]
+\textbf{(a)} Define the presheaf tensor product of two $\mathcal{O}_X$-modules $\mathcal{F}$ and $\mathcal{G}$ by $(\mathcal{F}\odot\mathcal{G})(U)=\mathcal{F}(U)\otimes_{\mathcal{O}_X(U)}\mathcal{G}(U)$. Then we define the tensor product of $\mathcal{O}_X$-modules $\mathcal{F}\otimes\mathcal{G}$ to be the sheafification of this. It is an $\mathcal{O}_X$-module since it is the sheafification of one, note also that the sheafification map is clearly an $\mathcal{O}_X$-module homomorphism. We have an $\mathcal{O}_X$-bilinear map $\Psi:\mathcal{F}\times\mathcal{G}\to\mathcal{F}\odot\mathcal{G}$ and the composition $\sh\circ\Psi$ is also $\mathcal{O}_X$-bilinear. Let $\Phi:\mathcal{F}\times\mathcal{G}\to T$ be another $\mathcal{O}_X$-bilinear map, then for every open $U\subset X$ there exists a unique $\mathcal{O}_X(U)$-module homomorphism $\Gamma(U):\mathcal{F}(U)\otimes\mathcal{G}(U)\to T(U)$ such that $\Gamma(U)\circ\Psi(U)=\Phi(U)$. We must show that this is a morphism of sheaves of abelian groups. To that end, let $V\subset U$ be two opens then we must show that $\Gamma(U)(s\otimes t)|_V=\Gamma(V)((s\otimes t)|_V)$. Indeed,
+\begin{align*}
+    \Gamma(U)(s\otimes t)|_V&=\Gamma(U)\circ\Psi(U)(s,t)|_V\\
+    &=\Phi(U)(s,t)|_V=\Phi(V)(s|_V,t|_V)\\
+    &=\Gamma(V)(s|_V\otimes t|_V)\\
+    &=\Gamma(V)((s\otimes t)|_V).
+\end{align*}
+Now by the universal property of sheafification there exists a morphism of sheaves $\alpha:\mathcal{F}\otimes\mathcal{G}\to\mathcal{T}$ such that $\alpha\circ\sh=\Phi$. Now $\alpha$ is a morphism of $\mathcal{O}_X$-modules because $\Phi$ is and $\sh$ is $\mathcal{O}_X$-linear. This shows that $\mathcal{F}\otimes\mathcal{G}$ satisfies the universal property of the tensor prduct.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} It is enough to show this on the presheaf since stalks of sheafifications match with the original. Define a map $\alpha':\mathcal{F}_p\times\mathcal{G}_p\to(\mathcal{F}\otimes\mathcal{G})_p$ by $(s,U)\times (t,V)\mapsto (s\otimes t,U\cap V)$. This is well-defined because if $(s',U')$ and $(t',V')$ is another representative then there are opens $W\subset U\cap U'$ and $W'\subset V\cap V'$ such that $s|_W=s'|_W$ and $t|_{W'}=t'|_{W'}$. It then follows that $(s\otimes t)|_{W\cap W'}=(s'\otimes t')|_{W\cap W'}$ so they are equal in the stalks. This map is clearly $\mathcal{O}_{X,p}$ bilinear so we get an induced map $\alpha:\mathcal{F}_p\otimes\mathcal{G}_p\to(\mathcal{F}\otimes\mathcal{G})_p$.
+
+Define a map $\beta:(\mathcal{F}\otimes\mathcal{G})_p\to\mathcal{F}_p\otimes\mathcal{G}_p$ by $(s\otimes t,U)\mapsto(s,U)\otimes (t,U)$ which is clearly well-defined. It is also easy to see that they are inverses of eachother, so indeed the stalk of the tensor product is isomorphic to the tensor product of the stalks as desired.
+\end{solution}
+\newpage
+
+\subsection{The inverse image sheaf}
+
+\begin{solution}[2.7.A]
+Let $U\subset X$ be open, then elements of $\pi_\pre^{-1}\mathcal{G}(U)$ can be representated by tuples $(f,V)$ where $f\in\mathcal{G}(V)$ and $V$ contains $\pi(U)$. Two representatives $(f,V)$ and $(f',V')$ are equivalent if $f|_W=f'|_W$ for an open $W\subset V\cap V'$ containing $\pi(U)$, similarly to stalks. Let $U'\subset U$ be an inclusion of opens, then define the restriction by sending a representative $(f,V)$ to $(f,V)$. This is well-defined since $V\supset\pi(U)\supset\pi(U')$ and it clearly respects triple inclusions. It is also clear that it is the identity if $U=U'$.
+
+Now for the next part of the exericse. Let $X=\{*_1,*_2\}$ with the discrete topology and $Y=\{*\}$ then let $\pi:X\to Y$ be the constant map to $*$. Let $\mathcal{G}$ be the sheaf of sets on $Y$ that sends $Y$ to $\{e_1,e_2\}$ and $\varnothing$ to $\{e\}$. Then for any open $U\subset X$ the image $\pi(U)$ is open in $Y$ (since everything is open in $Y$) so $\pi_\pre^{-1}\mathcal{G}(U)=\mathcal{G}(\pi(U))$ for any open $U\subset X$. In particular, this sheaf sends every non-empty open to $\{e_1,e_2\}$ and the empty set to $\{e\}$. This is not a sheaf since $X=\{*_1\}\cup\{*_2\}$ and their intersection is empty, in particular $e_1|_{\{*_1\}\cap\{*_2\}}=e_2|_{\{*_1\}\cap\{*_2\}}$ but there is no single element in $\mathcal{G}(X)$ that restricts to both $e_1$ and $e_2$ so it fails gluability.
+\end{solution}
+
+\begin{solution}[2.7.B]
+Note that if $\mathcal{F}$ is a presheaf then there is a natural bijection $\Mor_X(\mathcal{F}^\sh,\mathcal{G})\cong\Mor_{X^{\pre}}(\mathcal{F},\mathcal{G})$ by exercise 2.4.K. In particular we have, 
+\[\Mor_X(\pi^{-1}\mathcal{G},\mathcal{F})\cong\Mor_{X^\pre}(\pi^{-1}_{\pre}\mathcal{G},\mathcal{F}).\]
+We show that the right hand side is in natural bijection with the one given in the hint. Let $\Phi:\pi^{-1}_\pre\mathcal{G}\to\mathcal{F}$ be a morphism of presheaves, then given $U\subset X$ open this gives a map $\Phi(U):\colim_{V\supset\pi(U)}\mathcal{G}(U)\to\mathcal{F}(U)$. Then by definition of a colimit, there are maps $\Phi_{VU}:\mathcal{G}(V)\to\mathcal{F}(U)$ such that for every inclusion $\pi(U)\subset W\subset V\subset Y$ we have $\Phi_{WU}\circ\res^{\mathcal{G}}_{V,W}=\Phi_{VU}$. Now suppose $U'\subset U\subset X$ is another open, and we also have opens $V'\subset V\subset Y$ such that $\pi(U)\subset V$ and $\pi(U')\subset V'$. It follows that $\pi(U')\subset V'\subset V$ so by the previous discussion we have $\Phi_{V'U'}\circ\res_{V,V'}^{\mathcal{G}}=\Phi_{VU'}$. In particular, in order to prove that $\Phi_{VU}$ is compatible it will be enough to show that $\res_{U,U'}^{\mathcal{F}}\circ\Phi_{VU}=\Phi_{VU'}$. Now let $\alpha_{WU}:\mathcal{G}(W)\to\colim_{V\supset\pi(U)}\mathcal{G}(V)$ for $W\supset\pi(U)$ be the cone maps, in particular  for $W'\subset W\subset Y$ opens we have $\alpha_{W'U}\circ\res_{W,W'}^{\mathcal{G}}=\alpha_{WU}$. Then by construction, $\Phi_{VU}=\Phi(U)\circ\alpha_{VU}$ hence we have
+\begin{align*}
+    \Phi_{V'U'}\circ\res_{V,V'}^{\mathcal{G}}&=\Phi(U')\circ\alpha_{V'U'}\circ\res_{V,V'}^{\mathcal{G}}\\
+    &=\Phi(U')\circ\alpha_{VU'}\\
+    &=\Phi_{VU'}.
+\end{align*}
+This shows that $\Phi_{VU}$ is a compatible collection of morphisms. Conversely, if $\Phi_{VU}$ is a collection of compatible morphisms then given a fixed opens $U\subset X$ and $V'\subset V\subset Y$ we have $\Phi_{VU}=\Phi_{V'U}\circ\res_{V,V'}^{\mathcal{G}}$ since $\res_{U,U}^{\mathcal{F}}=\id_{\mathcal{F}(U)}$. Then by definition of the colimit we get an induced map $\Phi(U):\colim_{V\supset\pi(U)}\mathcal{G}(U)\to\mathcal{F}(U)$ such that $\Phi(U)\circ\alpha_{VU}=\Phi_{VU}$. It remains to show that the collection $\Phi(U)$ is a morphism of presheaves, in particular we must show that for opens $U'\subset U\subset X$ we have $\res_{U,U'}^{\mathcal{F}}\circ\Phi(U)=\Phi(U')\circ\res_{U,U'}^{\pi^{-1}_{\pre}\mathcal{G}}$. Now both sides are maps from a colimit to $\mathcal{F}(U')$ so if we can show they are equal after composing with the cone maps $\alpha_W$ then they must have been equal to begin with. We first claim that $\res_{U,U'}^{\pi^{-1}_{\pre}\mathcal{G}}\circ\alpha_{V,U}=\alpha_{V,U'}$, indeed let $f\in\mathcal{G}(V)$ for some $V\supset\pi(U)$ then $\alpha_{V,U'}(f)=(f,V)$ and on the other hand $\res_{U,U'}^{\pi^{-1}_{\pre}\mathcal{G}}\circ\alpha_{V,U}(f)=(f,V)$ which are certainly equal. Now we observe
+\begin{align*}
+    \res_{U,U'}^{\mathcal{F}}\circ\Phi(U)\circ\alpha_{V,U}&=\res_{U,U'}^{\mathcal{F}}\circ\Phi_{VU}\\
+    &=\Phi_{VU'}.\\
+    \Phi(U')\circ\res_{U,U'}^{\pi^{-1}_{\pre}\mathcal{G}}\circ\alpha_{V,U}&=\Phi(U')\circ\alpha_{V,U'}\\
+    &=\Phi_{VU'}.
+\end{align*}
+Now by the earlier discussion the collection $\Phi(U)$ is indeed a morphism of presheaves as desired, moreover we see that these maps are inverses so we get a bijection.
+
+Now we show that $\Mor_Y(\mathcal{G},\pi_*\mathcal{F})$ is in bijection with $\Mor_{XY}(\mathcal{G},\mathcal{F})$. Let $\Phi:\mathcal{G}\to\pi_*\mathcal{F}$ be a morphism of sheaves and $V\subset Y$ and $U\subset X$ be opens such that $V\supset \pi(U)$. It then follows that $\pi^{-1}(V)\supset\pi^{-1}(\pi(U))\supset U$ so we get a restriction map $\res_{\pi^{-1}(V),U}$. We then claim that the collection $\Phi_{VU}:=\res^{\mathcal{F}}_{\pi^{-1}(V),U}\circ\Phi(V)$ is compatible. Let $U'\subset U\subset X$ and $V'\subset V\subset Y$ be opens such that $\pi(U)\subset V$ and $\pi(U')\subset V'$, then
+\begin{align*}
+    \res^{\mathcal{F}}_{U,U'}\circ\Phi_{VU}&=\res_{U,U'}^{\mathcal{F}}\circ\res_{\pi^{-1}(V),U}^{\mathcal{F}}\circ\Phi(V)\\
+    &=\res_{\pi^{-1}(V),U'}^{\mathcal{F}}\circ\Phi(V)\\
+    &=\Phi_{VU'}.
+\end{align*}
+\begin{align*}
+    \Phi_{V'U'}\circ\res_{V,V'}^{\mathcal{G}}&=\res_{\pi^{-1}(V'),U'}^{\mathcal{F}}\circ\Phi(V')\circ\res_{V,V'}^{\mathcal{G}}\\
+    &=\res_{\pi^{-1}(V'),U'}^{\mathcal{F}}\circ\res_{\pi^{-1}(V),\pi^{-1}(V')}^{\mathcal{F}}\circ\Phi(V)\\
+    &=\res_{\pi^{-1}(V),U'}\circ\Phi(V)\\
+    &=\Phi_{VU'}.
+\end{align*}
+It then follows that the collection $\Phi_{VU}$ is indeed compatible as desired. Conversely, let $\Phi_{VU}$ be a collection of compatible maps then define $\Phi(V):=\Phi_{V\pi^{-1}(V)}$ which is well-defined because $V\supset\pi(\pi^{-1}(V))$. Now let $V\subset V'\subset Y$ then
+\begin{align*}
+    \Phi(V')\circ\res_{V,V'}^{\mathcal{G}}&=\Phi_{V\pi^{-1}(V)}\circ\res_{V,V'}^{\mathcal{G}}\\
+    &=\res_{\pi^{-1}(V),\pi^{-1}(V')}^{\mathcal{F}}\circ\Phi_{V'\pi^{-1}(V')}\\
+    &=\res_{\pi^{-1}(V),\pi^{-1}(V')}^{\mathcal{F}}\circ\Phi(V').
+\end{align*}
+It follows that the collection $\Phi(V)$ define a morphism of sheaves. It is clear that these are inverses so once again we get a bijection between $\Mor_Y(\mathcal{G},\pi_*\mathcal{F})$ and $\Mor_{YX}(\mathcal{G},\mathcal{F})$, and putting everything together we get a bijection between the two desired sets. It remains to show that this bijection is natural. Now putting everything together, the map $\Omega_{\mathcal{G}\mathcal{F}}:\Mor_X(\pi^{-1}_{\pre}\mathcal{G},\mathcal{F})\to\Mor_Y(\mathcal{G},\pi_*\mathcal{F})$ is given by sending a morphism $\Phi$ to the morphism $\Psi$ defined by
+\[\Psi(V)=\Phi(\pi^{-1}(V))\circ\alpha_{V\pi^{-1}(V)}.\]
+Now before we proceed we must show that $\pi^{-1}_{\pre}$ and $\pi_*$ are functors. The fact that $\pi_*$ is one is clear, if $f:\mathcal{F}\to\mathcal{G}$ is a morphism then $\pi_*f(U):=f(\pi^{-1}(U))$. Next we need a map $\colim_{V\supset\pi^{-1}(U)}\mathcal{F}(V)\to\colim_{V\supset\pi^{-1}(U)}\mathcal{G}(V)$ and for this it is enough to define maps $F(W)\to\colim_{V\supset\pi^{-1}(U)}\mathcal{G}(V)$ that respect the restrictions by the universal property. Let $\alpha_{VU}^{\mathcal{F}}$ and $\alpha_{VU}^{\mathcal{G}}$ be the cone maps for each corresponding colimit, then we define maps $\beta_{WU}:F(W)\to\colim_{V\supset\pi^{-1}(U)}\mathcal{G}(V)$ by $\beta_{WU}:=\alpha^{\mathcal{G}}_{WU}\circ f(W)$. It remains to show that if $W'\subset W\subset X$ are opens, then
+$\beta_{WU}=\beta_{W'}\circ\res_{W,W'}^{\mathcal{F}}$. Indeed,
+\begin{align*}
+\beta_{W'}\circ\res_{W,W'}^{\mathcal{F}}&=\alpha^{\mathcal{G}}_{W'U}\circ f(W')\circ\res_{W,W'}^{\mathcal{F}}\\
+&=\alpha^{\mathcal{G}}_{W'U}\circ\res_{W,W'}^{\mathcal{G}}\circ f(W)\\
+&=\alpha^{\mathcal{G}}_{WU}\circ f(W)\\
+&=\beta_{WU}.
+\end{align*}
+Now we get a unqiue map $\pi^{-1}_{\pre}f(U):\colim_{V\supset\pi^{-1}(U)}\mathcal{F}(V)\to\colim_{V\supset\pi^{-1}(U)}\mathcal{G}(V)$ such that $\pi^{-1}_{\pre}f(U)\circ\alpha_{VU}^{\mathcal{F}}=\beta_{VU}$. We must now show that the map $\pi^{-1}_{\pre}f$ is a morphism of presheaves, in particular if $U'\subset U$ are opens then we must show
+\[\res_{U,U'}\circ\pi^{-1}_{\pre}f(U)=\pi^{-1}_{\pre}f(U')\circ\res_{U,U'}.\]
+Then by the universal property of the colimit, it is enough to show that they are equal after precomposing with $\alpha_{VU}^{\mathcal{F}}$. To that end, we have
+\begin{align*}
+    \pi^{-1}_{\pre}f(U')\circ\res_{U,U'}\circ\alpha_{VU}&=\pi^{-1}_{\pre}f(U')\circ\alpha_{VU'}\\
+    &=\beta_{VU'}
+\end{align*}
+Now we note that $\res_{U,U'}\circ\beta_{VU}=\beta_{VU'}$ since
+\begin{align*}
+\res_{U,U'}\circ\beta_{VU}&=\res_{U,U'}\circ\pi^{-1}_{\pre}f(U)\circ\alpha_{VU}^{\mathcal{F}}\\
+&=\pi^{-1}_{\pre}f(U')\circ\res_{U,U'}\circ\alpha_{VU}^{\mathcal{F}}\\
+&=\pi^{-1}_{\pre}f(U')\circ\alpha_{VU'}\\
+&=\beta_{VU'}.
+\end{align*}
+In particular,
+\[\res_{U,U'}\circ\pi^{-1}_{\pre}f(U)\circ\alpha_{VU}=\res_{U,U'}\circ\beta_{VU}=\beta_{VU'}.\]
+It follows that $\pi^{-1}_{\pre}f$ is a morphism of presheaves. Last but not least, we can finally move on to show that the bijection we established is natural. To that end, let $f:\mathcal{F}\to\mathcal{F}'$ be a morphism of sheaves on $X$ and $g:\mathcal{G}'\to\mathcal{G}$ a morphism of sheaves on $Y$. If we write $\Omega_{\mathcal{G}\mathcal{F}}$ for the bijection then we must show that for any morphism $\Phi:\pi^{-1}_{\pre}\mathcal{G}\to\mathcal{F}$ we have
+\[\Omega_{\mathcal{G}'\mathcal{F}'}(f\circ\Phi\circ\pi^{-1}_{\pre}g)=\pi_*f\circ\Omega_{\mathcal{G}\mathcal{F}}(\Phi)\circ g.\]
+We shall do this in two steps by first assuming that $g=\id$ and then $f=\id$ after to make computations easier. In particular we first prove that
+\[\Omega_{\mathcal{G}\mathcal{F}'}(f\circ\Phi)=\pi_*f\circ\Omega_{\mathcal{G}\mathcal{F}}(\Phi).\]
+Let $V\subset Y$ be open then
+\[\Omega_{\mathcal{G}\mathcal{F}'}(f\circ\Phi)(V)=f(\pi^{-1}(V))\circ\Phi(\pi^{-1}(V))\circ\alpha^{\mathcal{G}}_{V\pi^{-1}(V)}=[\pi_*f\circ\Omega_{\mathcal{G}\mathcal{F}}(\Phi)](V)\]
+Next we must prove that
+\[\Omega_{\mathcal{G}'\mathcal{F}}(\Phi\circ\pi^{-1}_\pre g)=\Omega_{\mathcal{G}\mathcal{F}}(\Phi)\circ g.\]
+Indeed, if we let $V\subset Y$ be open again then
+\begin{align*}
+    \Omega_{\mathcal{G}'\mathcal{F}}(\Phi\circ\pi^{-1}_\pre g)(V)&=\Phi(\pi^{-1}(V))\circ\pi^{-1}_\pre g(\pi^{-1}(V))\circ\alpha^{\mathcal{G}'}_{V\pi^{-1}(V)}\\
+    &=\Phi(\pi^{-1}(V))\circ\beta_{V\pi^{-1}(V)}\\
+    &=\Phi(\pi^{-1}(V))\circ\alpha_{V\pi^{-1}(V)}^{\mathcal{G}}\circ g(V)\\
+    &=[\Omega_{\mathcal{G}\mathcal{F}}(\Phi)\circ g](V)
+\end{align*}
+This concludes the exercise.
+\end{solution}
+
+\begin{solution}[2.7.C]
+Let $U\subset X$ be an open containing $p$ then we wish to define maps $\pi^{-1}_\pre\mathcal{G}(U)\to\mathcal{G}_q$ that respect the restrictions. To do this, we must define maps $\mathcal{G}(V)\to\mathcal{G}_q$ such that $V\supset\pi(U)$, however since $q\in\pi(U)$ we can just use the map that sends a section to its stalk. Call this map $f_V:\mathcal{G}(V)\to\mathcal{G}_q$ then we get an induced map $g_U:\pi^{-1}_\pre\mathcal{G}(U)\to\mathcal{G}_q$. If we then call the cocone maps for $\pi^{-1}_\pre\mathcal{G}(U)$ to be $\alpha_{VU}:\mathcal{G}(V)\to\pi^{-1}_\pre\mathcal{G}(U)$ then $f_V$ and $g_U$ must satisfy, $g_U\circ\alpha_{VU}=f_V$. It is clear that $f_V$ respects restrictions since $\alpha_{VU}$ and $g_U$ do. This gives us a cocone $(\mathcal{G}_q,g)$ and to give an isomorphism is to verify that this cocone is in fact limiting.
+
+To that end, let $(N,\Psi)$ be another cocone then we define a map $u:\mathcal{G}_q\to N$ by sending a tuple $(s,V)$ to $(\Psi_U\circ\alpha_{VU})(s)$. We shall show that this is well-defined, let $(s',V')$ represent the same stalk and let $W\subset V\cap V'$ be such that $s|_W=s'|_W$. Then we have
+\[(\Psi_U\circ\alpha_{VU})(s)=(\Psi_U\circ\alpha_{WU})(s|_W)=(\Psi_U\circ\alpha_{WU})(s'|_W)=(\Psi_U\circ\alpha_{V'U})(s').\]
+Now we must show that $u$ uniquely satisfies $u\circ g_U=\Psi_U$ and it is enough to show that they are equal after precomposing with $\alpha_{VU}$ by the universal property. In particular, we must show that $u\circ f_V=\Psi_U\circ\alpha_{VU}$ and this is indeed the case since $f_V(s)=(s,V)$ so by definition $u(f_V(s))=(\Psi_U\circ\alpha_{VU})(s)$. The equality $u\circ f_V=\Psi_U\circ\alpha_{VU}$ also shows uniqueness, since given a stalk $(s,V)$ we have
+\[u(s,V)=u\circ f_V(s)=(\Psi_U\circ\alpha_{VU})(s).\]
+Now since colimits are unique up to unique isomorphism we do indeed have an induced isomorphism $\mathcal{G}_q\xrightarrow{\sim}(\pi^{-1}_\pre\mathcal{G})_p\cong(\pi^{-1}\mathcal{G})_p$ as desired.
+\end{solution}
+
+\begin{solution}[2.7.D]
+If $i:U\to Y$ is the inclusion then for any open $U'\subset U$, $i(U')=U'$ is already open in $Y$ so $i^{-1}_\pre\mathcal{G}(U')=\mathcal{G}(i(U'))=\mathcal{G}|_U(U')$. This gives an isomorphism $i^{-1}_{\pre}\mathcal{G}\xrightarrow{\sim}\mathcal{G}|_U$, so this presheaf is already a sheaf hence the sheafification $i^{-1}\mathcal{G}$ is isomorphic to it.
+\end{solution}
+
+\begin{solution}[2.7.E]
+Let $0\to\mathcal{F}\to\mathcal{G}\to\mathcal{H}\to 0$ be an exact sequence. Then we have that
+\[0\to\pi^{-1}\mathcal{F}\to\pi^{-1}\mathcal{G}\to\pi^{-1}\mathcal{H}\to 0\]
+is exact if and only if
+\[0\to(\pi^{-1}\mathcal{F})_p\to(\pi^{-1}\mathcal{G})_p\to(\pi^{-1}\mathcal{H})_p\to 0\]
+is exact at all $p\in X$. These sequences are all exact if and only if
+\[0\to\mathcal{F}_{\pi(p)}\to\mathcal{G}_{\pi(p)}\to\mathcal{H}_{\pi(p)}\to 0\]
+is exact for all $p\in X$. The last statement is true since exactness on the level of sheaves is equivalent to exactness on the level of stalks.
+\end{solution}
+
+\begin{solution}[2.7.F]
+I was not able to solve this, but found a good solution \href{https://math.stackexchange.com/questions/4609839/canonicity-of-the-push-pull-map-for-sheaves-of-sets}{\color{blue}{here}}.
+\end{solution}
+
+\begin{solution}[2.7.G]
+Let $Z_s$ denote the complement of $\Supp s$ i.e. the points $p\in X$ such that $s_p=0$. Given any point $p\in Z_s$ there exists an open neighbourhood of $p$, which we call $U\subset X$, such that $s|_U=0$ which implies that $U\subset Z_s$. It follows that $Z_s$ is open, hence $\Supp s$ is closed.
+\end{solution}
+
+\begin{solution}[2.7.H]
+\textbf{(a)} Suppose $q\not\in Z$ then by definition $(i_*\mathcal{F})_q$ consists of tuples $(f,U)$ such that $q\in U$ and $f\in i_*\mathcal{F}(U)=\mathcal{F}(Z\cap U)$ then by making $U$ small enough we can assume that $f\in\mathcal{F}(\varnothing)$. However, $F(\varnothing)$ is the terminal object which in the category of groups is the trivial group.
+
+Now suppose that $q\in Z$ then for any open neighbourhood $U$ of $q$ in $Y$ we have $i^{-1}(U)=U\cap Z$. This is exactly the characterization of all opens in $Z$ so we both stalks take the colimit over the same objects hence are equal.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} Let $q\in Y$ then by exercise 2.7.C we have $\Supp\mathcal{G}=\Supp i^{-1}\mathcal{G}$. Now suppose that $q\not\in Z$ then the map on stalks is clearly an isomorphism since by definition $\mathcal{G}_q$ is trivial and by the previous part $i_*i^{-1}\mathcal{G}$ is also trivial. Now suppose that $q\in Z$, then we have
+\[\mathcal{G}_q\xrightarrow{\sim}(i^{-1}\mathcal{G})_q\xrightarrow{\sim}(i_*i^{-1}\mathcal{G})_q.\]
+This map just sends a stalk $s_q$ to itself but viewed in $(i_*i^{-1}\mathcal{G})_q$. The natural map sends a section $s\in\mathcal{G}(U)$ to the same section just viewed inside the colimit $\colim_{V\supset U\cap Z}\mathcal{G}(V)$ followed by the sheafification map. In particular, the natural map does the exact same thing as the isomorphism above so in fact they are the same maps on stalks. It follows that the natural map is an isomorphism since it induces an isomorphism on every stalk.
+\end{solution}

@@ -1,0 +1,119 @@
+\documentclass[a4paper, titlepage, 12pt]{article}
+\usepackage[left=3.5cm, right=3.5cm, top=4cm, bottom=4cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage{color}
+\usepackage{caption}
+\captionsetup{justification=centering}
+\usepackage{subcaption}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\usepackage[square,sort,comma,numbers]{natbib}
+\usepackage{amsmath}
+\usepackage{amssymb}  
+\usepackage{amsthm}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{comment}
+\pgfplotsset{compat=1.18}
+\graphicspath{ {3d} }
+\usepackage{tikz-cd}
+\tikzcdset{every label/.append style = {font = \normalsize}}
+\usepackage{mathtools}
+\usepackage{physics}
+\usepackage{breqn}
+\usepackage{float}
+\usepackage{circuitikz}
+\usepackage{outlines}
+
+
+%
+% Math environments
+%
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[subsection]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{maintheorem}{Proposition A} % special theorem
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\newtheorem{remark}[theorem]{Remark}
+
+\newtheorem*{solution}{Exercise}
+
+%
+% Commands %
+%
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\res}{\text{res}}
+\newcommand{\Proj}{\mathbb{P}}
+\newcommand{\Hom}{\text{Hom}}
+\newcommand{\id}{\text{id}}
+\newcommand{\gothm}{\mathfrak{m}}
+\newcommand{\gothp}{\mathfrak{p}}
+\newcommand{\gothq}{\mathfrak{q}}
+\newcommand{\gothn}{\mathfrak{n}}
+\newcommand{\Orde}{\mathcal{O}}
+\renewcommand{\div}{\text{\normalfont div}}
+\newcommand{\Div}{\text{\normalfont Div}}
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\topint}{\operatorname{int}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\sh}{\operatorname{sh}}
+\newcommand{\pre}{\operatorname{pre}}
+\newcommand{\Mor}{\operatorname{Mor}}
+\newcommand{\colim}{\operatorname{colim}}
+\newcommand{\Supp}{\operatorname{Supp }}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Projc}{\operatorname{Proj}}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    {\huge\bfseries Solutions to Foundations of Algebraic Geometry by Ravi Vakil\par}
+    \vspace{2cm}
+    {\Large Anthony Pearson\par}
+    \vspace{2cm}
+    {\large \today\par}
+    \vspace{2cm}
+    {\scshape\small This is intended as a location to store my answers (which I do not claim to be correct nor cleanly done) to the draft of, "Foundations of Algebraic Geometry," by Ravi Vakil published on October 21, 2025.\\}
+    \vfill
+\end{titlepage}
+
+\tableofcontents
+
+\newpage
+
+\input{sections/ch1}
+\clearpage
+
+\input{sections/ch2}
+\clearpage
+
+\input{sections/ch3}
+\clearpage
+
+\input{sections/ch4}
+\clearpage
+
+\input{sections/ch5}
+\clearpage
+
+\end{document}
+

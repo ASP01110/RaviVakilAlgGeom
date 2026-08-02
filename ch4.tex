@@ -1,0 +1,402 @@
+\section{Chapter 4 Exercises}
+
+\subsection{The structure sheaf of an affine scheme}
+
+\begin{solution}[4.1.A]
+Let $a/g\in\mathcal{O}_{\Spec A}(D(f))$ where $D(f)\subset D(g)$ and $a\in A$, then by exercise 3.5.E we see that $f^n=a'g$ for some $a'\in A$. Notice that this implies that $a/g=aa'/f^n$ since $af^n-aa'g=0$, so every element of $\mathcal{O}_{\Spec A}(D(f))$ has some representation that looks like an element of $A_f$ which means that the natural map is surjective. We now show injectivity, suppose $a/f^n=a'/f^m$ for some $n,m\in\Z$ and $a,a'\in A$ then there exists $g\in A$ with $D(f)\subset D(g)$ such that $g(af^m-a'f^n)=0$. Let $k\in\Z_{\geq 0}$ and $b\in A$ be such that $f^k=bg$, then we compute
+\[0=bg(af^m-a'f^n)=f^k(af^m-a'f^n).\]
+This implies that in fact $a/f^n=a'/f^m$ in $A_f$, so injectivity holds.
+\end{solution}
+
+\begin{solution}[4.1.B]
+Suppose $D(f)=\cup_{i\in I}D(f_i)$ and suppose we are given $s\in A_f$ such that $\res_{D(f),D(f_i)}=0$ in $A_{f_i}$ for all $i\in I$. Then we note that $\Spec A_f=\cup_{i\in I}D(f_i)$ where $f_i$ are now considered elements of $A_f$, the rest of the argument follows exactly the same as in the previous proof just with $A$ replaced by $A_f$.
+\end{solution}
+
+\begin{solution}[4.1.C]
+The exact same argument works as above, we can follow the proof of base gluability by just replacing $A$ by $A_f$ since a cover for $D(f)$ is the same as a cover for $\Spec A_f$.
+\end{solution}
+
+\begin{solution}[4.1.D]
+The resitrction maps are analogous to the case where $M=A$ and so this forms a presheaf on the base. Now let $D(f)=\cup_{i\in I}D(f_i)$ for some finite $i\in I$, which is possible since $D(f)\cong\Spec A_f$, and suppose that $s\in M_f$ such that $s|_{D(f_i)}=0$ in $M_{f_i}$. This implies the existence of some $m$ such that $f_i^ms=0$ for all $i\in I$. Now we notice that $(f_i^m)_{i\in I}=A_f$ so there exists $r_i\in A_f$ with $\sum_{i\in I}r_if_i^m=1$, from which
+\[s=\left(\sum_{i\in I}r_if_i^m\right)s=\sum_{i\in I}r_i(f_i^ms)=0.\]
+Therefore this construction satisfies the base identity axiom. Similarly, the argument for base gluability is exactly as in the case when $M=A$ except $a_i\in M$ (hence $b_i\in M$) instead (or $M_f$ if we have a cover of $D(f)$). It is also clear to see that it is a $\mathcal{O}_{\Spec A}$-module since it is one on the basic opens.
+\end{solution}
+
+\begin{solution}[4.1.E]
+Every element $s\in \widetilde{M}_{[\mathfrak{p}]}$ has a representative of the form $(s,D(f_s))$ since these opens are a basis. Now by definition, $[\mathfrak{p}]\in D(f_s)$ which is equivalent to $f_s\not\in\mathfrak{p}$ so in fact $s$ can be thought of as an element of $M_{\mathfrak{p}}$ and this is exactly what we define the map to be, just take a representative $(s,D(f_s))$ and map it so $s\in M_{\mathfrak{p}}$.
+
+We shall show that this is well-defined, indeed let $s=a/f^m$ and $t=b/g^n$ that agree on the overlap $A_{fg}$. This implies that there exists some $m\in\Z$ such that
+\[(fg)^m(ag^n-bf^m)=0\]
+in $M$. However, since $f,g\not\in\mathfrak{p}$ this is actually equivalent to saying that $s=t$ in $M_{\mathfrak{p}}$, it is also clearly a ring homomorphism so it is well-defined. Firstly, this map is injective, let $s$ be as above and suppose it is zero in $M_{\mathfrak{p}}$. Then there exists some $p\in A\setminus\mathfrak{p}$ such that
+\[ap=0.\] 
+Now consider the open set $D(p)\cap D(f)=D(pf)$, we notice that the restriction of $s$ to this open is zero since
+\[s=\frac{a}{f^m}=\frac{ap}{f^mp}=0\]
+so $s$ is zero in $\widetilde{M}_{[\mathfrak{p}]}$. Now let $s:=m/p\in M_{\mathfrak{p}}$ then this can be considered an element of $A_p$, and indeed $(s,D(p))\in\widetilde{M}_{[\mathfrak{p}]}$ is exactly what maps to it.
+\end{solution}
+
+\begin{solution}[4.1.F]
+\textbf{(a)} Let $\pi$ be the given map and suppose that $\pi(m)=0$, which means that $m/1=0$ in $M_{\mathfrak{p}}$ for all $\mathfrak{p}\in\Spec A$. This is equivalent to saying that for every prime ideal $\mathfrak{p}\in\Spec A$ there exists some $p\not\in\mathfrak{p}$ such that
+\[p\cdot m=0.\]
+Let $\text{Ann}(m):=\{a\in A:am=0\}$, this is an ideal of $A$ and if $m\neq 0$ then this is a proper ideal. Suppose for a contradiction that $m\neq 0$, then there exists some maximal ideal $\mathfrak{m}$ containing $\text{Ann}(m)$. By assumption there exists some $p\not\in\mathfrak{m}$ such that $p\in\text{Ann}(m)$ but then $p\in\mathfrak{m}$ which is a contradiction. We conclude that $m=0$ as desired.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} Apply exercise 2.4.A to the sheaf $\widetilde{M}$ to get that
+\[M=\widetilde{M}(\Spec A)\hookrightarrow \prod_{\mathfrak{p}\in\Spec A}\widetilde{M}_{[\mathfrak{p}]}=\prod_{\mathfrak{p}\in\Spec A}M_{\mathfrak{p}}\]
+is injective.
+\end{solution}
+
+\begin{solution}
+If $\widetilde{M}\to\widetilde{N}$ is a map of sheaves then by applying $\Spec A$ on both sides this gives a map $M\to N$. Conversely, let $\phi:M\to N$ be a map of $A$-modules then for any $f\in A$ this naturally gives a map $\phi_f:M_f\to N_f$ of $A_f$-modules. Note if $D(g)\subset D(f)$ then $\phi_f(m/f^n)|_{D(g)}=\phi_g(m/f^n|_{D(g)})$ since the restriction is effectively the 'identity' map when looking at basic opens. Now let $U\subset\Spec A$ be any open and write $U=\cup_{i\in I}D(f_i)$, then we define $\phi(U):\widetilde{M}(U)\to\widetilde{N}(U)$ by glueing together $\phi_{f_i}(s|_{D(f_i)})$ for each $i\in I$. Indeed, from the discussion earlier these elements agree on overlaps.
+
+We now show that this gives a morphism of sheaves. Let $V\subset U\subset\Spec A$ be opens then we wish to show that
+\[\phi(U)(s)|_V=\phi(V)(s|_V).\]
+Let $V=\cup_{i\in I}D(f_i)$ then 
+\[(\phi(U)(s)|_V)|_{D(f_i)}=\phi(U)(s)|_{D(f_i)}=\phi_{f_i}(s|_{D(f_i)})=\phi(V)(s|_V)|_{D(f_i)}\]
+so by the identity axiom they are equal as desired. Now we show that they are inverses, it is clear that starting off with a morphism of modules we arrive back at the same map. Conversely, since every morphism of sheaves are determined by the maps on basic opens as proven earlier, going around the other way also gives the identity.
+\end{solution}
+\newpage
+
+\subsection{Visualizing schemes: Nilpotents}
+
+There are no exercises in this section.
+
+\subsection{Definition of schemes}
+
+\begin{solution}[4.3.A]
+Abbreviate $\mathcal{O}_{\Spec A}$ and $\mathcal{O}_{\Spec A'}$ by $\mathcal{O}_A$ and $\mathcal{O}_{A'}$ respectively. Let $\varphi:A'\to A$ be a ring isomorphism, then this gives a map $\varphi^*:\Spec A\to\Spec A'$ that takes $\mathfrak{p}$ to $\varphi^{-1}(\mathfrak{p})$. Its inverse is $(\varphi^{-1})^*$ and they are both continuous by exercise 3.4.H. Now note that if $f\in A'$ then
+\[(\varphi^*)^{-1}D(f)=\{\mathfrak{p}:f\not\in\varphi^{-1}(\mathfrak{p})\}=\{\mathfrak{p}:\varphi(f)\not\in\mathfrak{p}\}=D(\varphi(f)).\]
+Therefore to give an isomorphism $\mathcal{O}_{A'}\to(\varphi^*)_*\mathcal{O}_{A}$ is equivalent to giving isomorphisms $A'_f\to A_{\varphi(f)}$ (namely, on the basic opens). We define maps $\varphi_f:A'_f\to A_{\varphi(f)}$ by $a'/f^n\mapsto \varphi(a')/\varphi(f)^n$. This is well-defined since if $\varphi(a')/\varphi(f^n)=\varphi(a'')/\varphi(f^m)$ then there exists $k\in\Z$ such that
+\[\varphi(f)^k(\varphi(a')\varphi(f^m)-\varphi(a'')\varphi(f^n))=0.\]
+Then since $\varphi$ is a ring homomorphism and injective, this is equivalent to saying that $a'/f^n=a''/f^m$ in $A'_f$. These maps are compatible with the restrictions on basic opens, since the restrictions effectively do nothing to the elements except change which ring they are a part of. Now clearly, $(\varphi^{-1})_f$ is an inverse so each $\varphi_f$ is an isomorphism.
+
+Conversely, if $\psi:\Spec A\to\Spec A'$ is an isomorphism of ringed spaces, then by definition we get an isomorphism $\mathcal{O}_{A'}\to\psi_*\mathcal{O}_{A}$ which gives an isomorphism of rings $A'\to A$ by inputting $D(1)$ on both sides.
+
+It remains to show that these are reverse operations. It is clear from our construction in the first part of this exercise that going from a ring isomorphism to an isomorphism of ringed spaces back to a ring isomorphism is the identity, so we show the other direction.
+
+Now let $\psi:\Spec A\to\Spec A'$ be an isomorphism of ringed spaces and let us write $\rho$ be the isomorphism of ringed spaces induced by $\psi^\#$. Let $\mathfrak{p}\in\Spec A$ then we note that $\rho(\mathfrak{p})=(\psi^\#)^{-1}(\mathfrak{p})$ so we must show that $(\psi^\#)^{-1}(\mathfrak{p})=\psi(\mathfrak{p})$. Now $\psi$, by definition, gives us an isomorphism of stalks $\pi:=\psi^\#_{\mathfrak{p}}:A'_{\psi(\mathfrak{p})}\xrightarrow[]{\sim} A_{\mathfrak{p}}$. Note that $A_{\mathfrak{p}}$ (and similarly $A'_{\psi(\mathfrak{p})}$) are local rings since the set
+\[\mathfrak{m}_{\mathfrak{p}}:=\{a/q:a\in\mathfrak{p}\}\]
+is an ideal and consists of all non-invertible elements of $A_{\mathfrak{p}}$. Since an isomorphism preserves non-invertible elements of a ring we have $\psi_{\mathfrak{p}}^\#(\mathfrak{m}_{\psi(\mathfrak{p})})\subset\mathfrak{m}_{\mathfrak{p}}$ which implies that $\mathfrak{m}_{\psi(\mathfrak{p})}=(\psi^\#_{\mathfrak{p}})^{-1}(\mathfrak{m}_{\mathfrak{p}})$ by maximality of $\mathfrak{m}_{\psi(\mathfrak{p})}$.
+
+Now we observe that $f\in\psi(\mathfrak{p})$ if and only if it lies in the maximal ideal $\mathfrak{m}_{\psi(\mathfrak{p})}$ if and only if it lies in $(\psi_{\mathfrak{p}}^\#)^{-1}(\mathfrak{m}_{\mathfrak{p}})$ if and only if $\psi^\#_{\mathfrak{p}}(f)$ lies in $\mathfrak{m}_{\mathfrak{p}}$ if and only if $\psi^\#(f)$ lies in $\mathfrak{p}$. Looking at the extreme left and right hand sides of this chain of implications we see that $f\in\psi(\mathfrak{p})$ if and only if $f\in(\psi^\#)^{-1}(\mathfrak{p})$ as desired. This shows that $\psi$ and $\rho$ are at least equal on the level of points, and thus as maps of topological spaces. It remains to show that the maps on the level of structure sheaves are equal, and for this it is enough to show it only for basic opens due to the sheaf axioms.
+
+Define $\varphi:=\psi^\#(\Spec A'):A'\to A$, then by definition $\rho$ is induced by $\varphi$. Then if $f\in A'$ we note that $\rho^\#(D(f)):A'_f\to A_{\varphi(f)}$ is given by
+\[\frac{a'}{f^n}\mapsto\frac{\varphi(a')}{\varphi(f)^n}.\]
+Now note that the following diagram
+\[
+\begin{tikzcd}
+A' \arrow{r}{} \arrow[swap]{d}{\varphi=\psi^\#(D(1))} & A'_f \arrow{d}{\psi^\#(D(f))} \\
+A  \arrow{r}{} & A_{\varphi(f)}
+\end{tikzcd}
+\]
+commutes because $\psi^\#$ is a morphism of sheaves. Let $S=\{1,f,f^2,\cdots\}$ then going around the left and bottom maps we observe that $S$ is sent to $\{1,\varphi(f),\varphi(f)^2,\cdots\}$ which are all invertible in $A_{\varphi(f)}$ so by the universal property of localization, $\psi^\#(D(f))$ is unique in the sense that it is the only map that makes this square commute. However, just checking element by element we observe that $\rho^\#(D(f))$ also makes this square commute so by uniqueness we have $\psi^\#(D(f))=\rho^\#(D(f))$ as desired. We conclude that $(\psi,\psi^\#)$ and $(\rho,\rho^\#)$ are equal as isomorphisms of ringed spaces. 
+\end{solution}
+
+\begin{solution}[4.3.B]
+We already have proven before that $D(f)$ and $\Spec A_f$ are in bijection with eachother by the maps $\mathfrak{p}\mapsto \mathfrak{p}A_f$ and $\mathfrak{q}\mapsto\mathfrak{q}\cap A$. We must show that these maps are continuous. To that end, let $D(f)\cap D(g)\subset\Spec A$ then we clima that its image in $\Spec A_f$ is $D(g/1)$ since $g\not\in\mathfrak{p}$ if and only if $g/1\not\in\mathfrak{p}A_f$. 
+
+Now if $D(a/f^n)\subset \Spec A_f$ then we claim that its image in $D(f)$ is $D(f)\cap D(a)$. Indeed, let $\mathfrak{p}\in D(a/f^n)$ then $a/f^n\not\in\mathfrak{p}$ which implies that $a/1=a/f^n\cdot f^n/1\not\in\mathfrak{p}$ hence $a\not\in \mathfrak{p}\cap A$. Conversely, if $\mathfrak{p}\in D(f)\cap D(a)$ then $a\not\in \mathfrak{p}$ which implies that $a/1\not\in\mathfrak{p} A_f$ hence $a/f^n=a/1\cdot 1/f^n\not\in\mathfrak{p} A_f$.
+
+We now must show that the structure sheaves are isomorphic. Write $\varphi:\Spec A_f\to D(f)$ for the homeomorphism we described earlier. Let $g\in A$ be such that $D(g)\subset D(f)$ then we need an isomorphism between
+\[A_g=\Orde_A(D(g))\xrightarrow[]{\sim}\Orde_{A_f}(\varphi^{-1}D(g))=\Orde_{A_f}(D(g/1))=(A_f)_{g/1}=A_g.\]
+We can of course just take the identity map, and this certainly respects the restrictions so we get an isomorphism of ringed spaces between the desired objects.
+\end{solution}
+
+\begin{solution}[4.3.C]
+Let $x\in U$ then there exists an open neighbourhood $V\subset X$ of $x$ such that $(V,\Orde_X|_V)$ is affine. Let $i:V\to\Spec A$ be a homeomorphism, then $i(V\cap U)$ is open in $\Spec A$ hence $i(V\cap U)=\cup_{i\in I}D(f_i)$ for some $f_i\in A$. Therefore, there is some $f_i\in A$ such that $i(x)\in D(f_i)$ hence $x\in i^{-1}D(f_i)\subset U$. Then it is enough to show that
+\[(i^{-1}D(f_i),i^{-1}\Orde_A|_{D(f_i)})\cong(D(f_i),\Orde_A|_{D(f_i)}).\]
+Indeed, we already know that $i^{-1}D(f_i)$ and $D(f_i)$ are homeomorphic. Moreover, since $i$ is a homoemorphism, $i^{-1}\Orde_A|_{D(f_i)}$ sends an open $U\subset i^{-1}D(f_i)$ to $\Orde_A|_{D(f_i)}(i(U))$. In particular, $i_*i^{-1}\Orde_A|_{D(f_i)}$ sends an open $U$ to precisely $\Orde_A|_{D(f_i)}(U)$ so we can just use the identity for our isomorphism of sheaves. 
+\end{solution}
+
+\begin{solution}[4.3.D]
+Let $U\subset X$ be open, then by exercise 4.3.C $(U,\Orde_X|_U)$ is a scheme. Therefore, for every $x\in U$ there is an affine open $V_x\subset U$ that contains $x$. Now $V_x$ is also an affine open set of $X$ and $U=\cup_{x\in U}V_x$ is a union of affine open sets. We conclude that the affine open sets form a basis for $X$.
+\end{solution}
+
+\begin{solution}[4.3.E]
+\textbf{(a)} By induction it is enough to show that the disjoint union of two affine schemes is affine. Let $(X,\Orde_X)$ and $(Y,\Orde_Y)$ be isomorphic to $(\Spec A,\Orde_A)$ and $(\Spec B,\Orde_B)$ via the map $\varphi$ and $\psi$ respectively. Then we claim that $(X\coprod Y,\Orde_{X\coprod Y})$ is isomorphic to $(\Spec(A\times B),\Orde_{A\times B})$. First of all, it is isomorphic to $(\Spec A\coprod\Spec B,\Orde_{\Spec A\coprod\Spec B})$ by construction. Then exercise 3.6.A gives a homeomorphism $\pi:\Spec A\coprod\Spec B\to\Spec (A\times B)$, so it remains to give an isomorphism $\Orde_{A\times B}\to\pi_*\Orde_{\Spec A\coprod\Spec B}$. Let $(f,g)\in A\times B$ then we wish to give an isomorphism $\Orde_{A\times B}(D(f,g))=(A\times B)_{(f,g)}$ with
+\begin{align*}
+    \Orde_{\Spec A\coprod\Spec B}(\pi^{-1}D(f,g))&=\Orde_{\Spec A\coprod\Spec B}(D(f)\coprod D(g))\\
+    &=\Orde_A(D(f))\times\Orde_B(D(g))\\
+    &=A_f\times B_g.
+\end{align*}
+Therefore, it remains to show that $(A\times B)_{(f,g)}$ is isomorphic to $A_f\times B_g$ and this isomorphism respects the restriction map. Define $\varphi:(A\times B)_{(f,g)}\to A_f\times B_g$ by $(a,b)/(f,g)^n\mapsto (a/f^n,b/g^n)$. This is well-defined since if $(a,b)/(f,g)^n=(a',b')/(f,g)^m$ then there exists some $k\in\Z$ such that
+\[(f,g)^k((a,b)(f,g)^m-(a',b')(f,g)^n)=0.\]
+Expanding everything out gives
+\[(f^k(af^m-a'f^n),g^k(bg^m-b'g^n))=0\]
+which is exactly what it means for their images to be equal. Now this map is injective, since we can just go backwards through the previous computation. It is also surjective since if $(a/f^n,b/g^m)\in A_f\times B_g$ then assuming that $n\geq m$ we observe that $(a,bg^{n-m})/(f,g)^n$ maps to it.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} Let $X:=\coprod_{i\in I}\Spec A_i$ be an infinite disjoint union of affine schemes. Then the collection $U_i:=\Spec A_i$, which is trivially open in $X$, cover $X$ but no finite subcover can cover it since $I$ is infinite by assumption. Now since affine schemes are quasicompact it follows that $X$ cannot be affine.
+\end{solution}
+
+\begin{solution}[4.3.F]
+\textbf{(a)} Let $f\in\Orde_X(U)$ for some open set $U\subset X$, and let $S\subset X$ be the set of points $s\in X$ where the image of $f$ in $\Orde_{X,s}$ is invertible. Let $s\in S$ be arbitrary, then $f$ is invertible in $\Orde_{X,s}$ which means there is a germ $g_s\in\Orde_{X,s}$ such that $f\cdot g_s=1$ in $\Orde_{X,s}$. Therefore for a suitable open neighbourhood $V$ of $s$ there exists a representative $g\in\Orde_X(V)$ of $g_s$ such that $f|_V\cdot g=1$. It follows that $V\subset S$ hence $S$ is open. It remains to show that $f_x$ is invertible in $\Orde_{X,x}$ if and only if $f(x)$ is non-zero. Indeed, if $f_x$ is invertible then $f(x)$ cannot be zero for ring homomorphisms send units to units. Conversely, if $f(x)$ is non-zero then $f_x\not\in\mathfrak{m}_x$ and in a local ring an element $f_x\in\Orde_{X,x}^*$ if and only if $f_x\not\in\mathfrak{m}_x$.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} If $f\in\Orde_{X}(U)$ vanishes nowhere, then this means that for any $x\in X$ we have that $f_x$ is invertible. Therefore, for every $x\in U$ there exists some $g_x\in\Orde_{X,x}$ such that $f_x\cdot g_x=g_x\cdot f_x=1$. Now let $(g_x,V_x)$ for $V_x\subset U$ be representatives for $g_x$ such that $f\cdot g_x=g_x\cdot f=1$ in $\Orde_X(V_x)$. Then we observe that whenever $V_x\cap V_y$ is non-empty we have the following equality in $\Orde_{X}(V_x\cap V_y)$:
+\[g_x=g_x\cdot f\cdot g_y=g_y\]
+so by the sheaf axioms there exists a $g\in\Orde_{X}(U)$ (since the $V_x$ form a cover for $U$) such that $g|_{V_x}=g_x$ and $g\cdot f=f\cdot g=1$ implying that $f$ is invertible.
+\end{solution}
+\newpage
+
+\subsection{Three examples}
+
+\begin{solution}[4.4.A]
+Consider the topological space $\widetilde{X}:=\coprod_{i\in I}X_i$, we then define $X:=\widetilde{X}/\sim$ where $x_{ij}\sim f_{ij}(x_{ij})$ for all $x_{ij}\in X_{ij}$ and $i,j\in I$. Since $f_{ii}$ is the identity and $f_{ij}=f_{ji}^{-1}$ the first two conditions are satisfied for this to be an equivalence relation. Now for transitivity, suppose that $x\in X_{ij}\cap X_{ik}$ then we must show that $f_{ij}(x)\sim f_{ik}(x)$. Indeed, by the cocycle condition we have
+\[(f_{jk}\circ f_{ij})(x)=f_{ik}(x)\]
+so they are equivalent. Let $\pi_i:X_i\to X$ be the inclusions then we want to glue together $(\pi_i)_*\Orde_{X_i}$ using exercise 2.5.E. Indeed, we note that $\pi_j|_{X_{ji}}\circ f_{ij}=\pi_i|_{X_{ij}}$ because this is exactly the equivalence relation. We now note that
+\[(\pi_j)_*\Orde_{X_j}|_{X_{ji}}\cong(\pi_j)_*(f_{ij})_*\Orde_{X_i}|_{X_{ij}}=(\pi_i)_*\Orde_{X_i}|_{X_{ij}}.\]
+This isomorphism is precisely $\psi_{ij}:=(\pi_j)_*f_{ij}^\#$ so it remains to show that these satisfies the cocycle condition. Note that applying $(\cdot)^\#$ to the coycle condition we get $f_{ik}^\#=(f_{jk})_*f_{ij}^\#\circ f_{jk}^\#$ (with the approprite restrictions). Therefore on triple intersections, applying $(\pi_k)_*$ to both sides we achieve
+\[\psi_{ik}=(\pi_k\circ f_{jk})_*f_{ij}^\#\circ\psi_{jk}=(\pi_j)_*f_{ij}^\#\circ\psi_{jk}=\psi_{ij}\circ\psi_{jk}.\]
+Which is precisely what we want. Let $\Orde_X$ be the glued sheaf, then each $X_i\subset X$ are open subschemes isomorphic to $(\pi_i(X_i),(\pi_i)_*\Orde_{X_i})$, and by exercise 2.5.E, $X$ is unique with this property up to unique isomorphism. This clearly gives an isomorphism $(X_i,\Orde_{X_i})\cong(\pi_i(X_i),(\pi_i)_*\Orde_{X_i})$ through $\pi$.
+\end{solution}
+
+\begin{solution}[4.4.B]
+Let $X$ be the affine line with double origin, then a global section of $X$ is a global section of $k[t]$ and $k[u]$ such that they agree on the intersection. Therefore, the global sections of $X$ are just the polynomials $k[t]$ (or $k[u]$ since $t=u$ in $X$). Therefore if $X$ were affine it must be $\Spec k[t]$ but this certainly only has one origin.
+\end{solution}
+
+\begin{solution}[4.4.C]
+The affine plane with double origin is built from two copies of $\Spec k[x,y]$, and the intersection of these two copies is $\A^2\setminus\{(0,0)\}$ which was proven to not be affine.
+\end{solution}
+
+\begin{solution}[4.4.D]
+The triple intersection from the perspective of $U_i$ is the distinguished open where $x_{j/i}$ and $x_{k/i}$ are non-zero. Therefore, its coordinate ring is precisely
+\[R_{ijk}=k\left[x_{0/i},x_{1/i},\dots,x_{n/i},1/x_{j/i},1/x_{k/i}\right]/(x_{i/i}-1).\]
+It now remains to show that the isomorphisms satisfy the cocycle condition on this triple intersection. Name these isomorphisms $\phi_{ij},\phi_{jk}$ and $\phi_{ik}$ then taking an arbitrary element $x_{m/i}$ we observe that
+\[(\phi_{jk}\circ\phi_{ik})(x_{m/i})=\phi_{jk}\left(\frac{x_{m/j}}{x_{i/j}}\right)=\frac{x_{m/k}/x_{j/k}}{x_{i/k}/x_{j/k}}=\frac{x_{m/k}}{x_{i/k}}.\]
+This is exactly $\phi_{ik}(x_{m/i})$ so the cocycle condition is satisfied.
+\end{solution}
+
+\begin{solution}[4.4.E]
+A function on $\Proj_k^n$ is one on each affine open that agrees on the overlaps. Consider the affine opens $U_0$ and $U_1$, functions on $U_0$ are just polynomials in $x_{1/0},\dots,x_{n/0}$ and similarly, functions on $U_1$ are polynomials in $x_{0/1},x_{2/1},\dots,x_{n/1}$. If we have a function $f=f(x_{1/0},\dots,x_{n/0})$ and $g=g(x_{0/1},x_{2/1},\dots,x_{n/1})$ their restrictions to the overlap would become $f$ and $g(1/x_{1/0},x_{2/0}/x_{1/0},\dots,x_{n/0}/x_{1/0})$. These cannot be equal unless $g$ is constant since every variable has a denominator of $x_{1/0}$ so $f$ must be constant as well. It follows that the global sections must also only consist of the constants $k$.
+\end{solution}
+
+\begin{solution}[4.4.F]
+Let $S$ be the collection of points given in this exercise with the equivalence class. Let $p$ be a closed point of $\Proj_k^n$ then $p\in U_i$ for some $0\leq i\leq n$. Now $p$ is a closed point of $U_i$ and since $U_i=\Spec k[x_{0/i},x_{1/i},\dots,x_{n/i}]/(x_{i/i}-1)$ we may interpret $p$ as a tuple $(a_0,\dots,a_{i-1},1,a_{i+1},\dots,a_n)$ where $a_j\in k$. We map this point to $[a_0,\dots,a_{i-1},1,a_{i+1},\dots,a_n]$ in $S$.
+
+This map is well-defined. Indeed, suppose that $p$ also lies in $U_j$ then by the identity $x_{k/j}=x_{k/i}/x_{j/i}$ we see that $x_{k/j}(p)=x_{k/i}(p)/x_{j/i}(p)=a_k/a_j$ and this holds for all $k$. Therefore, to achieve the tuple when taking $p$ as a closed point of $U_j$ we need only divide all coordinates of the tuple constructed above by $a_j$. This is just a scalar multiple since $a_j\neq 0$ in $U_j$, hence they are equal in $S$ and thus well-defined.
+
+Now suppose that $p,q\in\Proj_k^n$ are closed points that map to the same equivalence class in $S$, then they must lie in some common affine open $U_i$. Their coordinates in $U_i$ must both therefore be
+\[\left(\frac{a_0}{a_i},\dots,\frac{a_{i-1}}{a_i},1,\frac{a_{i+1}}{a_i},\dots,\frac{a_n}{a_i}\right)\]
+since this eliminates the scalar factor that may make their coordinates differ.
+
+Now for surjectivity, take any $[a_0,\dots,a_n]$ and say $a_i\neq 0$ then we consider the closed point
+\[\left(\frac{a_0}{a_i},\dots,\frac{a_{i-1}}{a_i},1,\frac{a_{i+1}}{a_i},\dots,\frac{a_n}{a_i}\right)\]
+which maps to it.
+\end{solution}
+\newpage
+
+\subsection{Projective schemes, and the {\normalfont{Proj}} construction}
+
+\begin{solution}[4.5.A]
+We have $x_{0/1}=1/x_{1/0}$ and $x_{2/1}=x_{2/0}/x_{1/0}$.
+\end{solution}
+
+\begin{solution}[4.5.B]
+Following the hint, the three schemes we are looking at are:
+\[\Spec k[x_{0/2},x_{1/2},x_{2/2}]/(x_{2/2}-1,x_{0/2}^2+x_{1/2}^2-1)\]
+\[\Spec k[x_{0/1},x_{1/1},x_{2/1}]/(x_{1/1}-1,x_{0/1}^2-x_{2/1}^2+1)\]
+\[\Spec k[x_{0/0},x_{1/0},x_{2/0}]/(x_{0/0}-1,x_{1/0}^2-x_{2/0}^2+1)\]
+The computations for proving that these glue together are exactly the same as in exercise 4.4.D, so we need only show that the isomorphisms are well-defined. We shall do this for $\phi_{01}$ and the rest follow in a similar way.
+\[\phi_{01}(x_{1/0}^2-x_{2/0}^2+1)=x_{1/1}^2/x_{0/1}^2-x_{2/1}^2/x_{0/1}^2+1=\frac{1-x_{2/1}^2+x_{0/1}^2}{x_{0/1}^2}=0.\]
+\end{solution}
+
+\begin{solution}[4.5.C]
+The largest denominator is $x_0^5$ so we multiply both sides by this to get $x_1^2x_0^3+x_2^5=x_0^5$, this is the "best" since any other homogenous polynomials that can be dehomogenized to the given one must be a multiple of this. If $x_0=0$ then $x_2^5=0$ so the only point in $\Proj_k^2$ that meets the line at infinity is $[0,1,0]$.
+\end{solution}
+
+\begin{solution}[4.5.D]
+Homogenizing it we get $x_2x_0=x_1^2$ so based on the previous exericse, I assume the line at infinity is just choosing $x_0,x_1,x_2=0$. In particular, if $x_0=0$ then $x_1=0$ so we get the point $[0,0,1]$. If $x_1=0$ then we get a repeat and a new point $[1,0,0]$. Lastly, if $x_2=0$ then we just get a repeat again, so the two points at infinity are $[0,0,1]$ and $[1,0,0]$.
+
+The description in $U_1$ is given by just replacing $x_1$ by $1$ to get $x_{2/1}x_{0/1}=1$. The description in $U_2$ is similarly given by $x_{0/2}=x_{1/2}^2$.
+\end{solution}
+
+\begin{solution}[4.5.E]
+Let us index the collection of the $f_i$ by the indexing set $I$. If we denote $f_i^j$ by the polynomial formed from $f_i$ by dividing it by $x_j^d$ where $d$ is the degree of $f_i$, then taking inspiration from exercise 4.5.B I would assume that the scheme cut out by the $f_i$ is the glueing of the schemes
+\[\Spec A[x_{0/j},\dots,x_{n/j}]/(x_{j/j}-1,\{f_i^j\}_{i\in I}).\]
+for all $0\leq j\leq n$.
+\end{solution}
+
+\begin{solution}[4.5.F]
+\textbf{(a)} Suppose that $I$ is homogeneous and write $I=(\{f_j\}_{j\in J})$ where each $f_j$ is homogenous of degree $d_j$. Let $f=\sum_{j\in J}s_jf_j$ be an arbitrary element of $I$ with $s_j\in S_{\bullet}$. Without loss of generality we may assume that $s_j$ are homogenous, otherwise we can split the sum further so that each summand is a product of a homogenous element with some $f_j$. Now the degree $n$ pieces just consists of all those summands such that $\deg(s_j)+d_j=n$ and all such summands are in $I$ since it is a product of $f_j$ with something, hence the sum of all of them also lie in $I$.
+
+Conversely, suppose that $I$ contains all degree $n$ pieces of each of its elements. Of course, $I$ is generated by the set $\{f:f\in I\}$. Let $f\in I$ be arbitrary, then let $f_n$ be its degree $n$ piece. We have $f_n\in I$ by assumption and $f=\sum_{n\in\Z}f_n$ is a finite sum, hence $f\in (f_n)_{n\in\Z}$. Doing this for all $f\in I$ we may find a generating set such that all generators are homogeneous.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} Let $I,J$ be two homogeneous ideals and write $I=(\{f_h\}_{h\in H})$ and $J=(\{g_k\}_{k\in K})$ for some homogeneous elements $f_h$, $g_k$ and some indexing sets $H$, $K$. Then the sum
+\[I+J=(\{f_h\}_{h\in H},\{g_k\}_{k\in K})\]
+is homogeneous by definition. The product is generated by all pairwise products of generators of $I$ and $J$ which are still homogeneous elements, so $IJ$ is by definition homogeneous. Then for $I\cap J$ let $f\in I\cap J$ then the degree $n$ piece of $f$ lie in $I$ and $J$ by part (a) of this exercise, so the degree $n$ piece also lies in $I\cap J$ hence it is homogeneous. Now let $f\in\sqrt{I}$ with $f^m\in I$ and write $f=\sum_{k=1}^nf_{d_k}$ where $f_{d_k}$ is the degree $d_k$ piece of $f$, and assume we order it so that $d_1>d_2>\cdots>d_n$. Now by expanding $f^m$ we see that
+\[f^m=f_{d_1}^m+(\text{extra terms with smaller degree than } md_1).\]
+Then since $I$ is homogeneous we have $f_{d_1}^m\in I$ hence $f_{d_1}\in \sqrt{I}$. Now we repeat the same argument again with $f-f_{d_1}\in\sqrt{I}$ to see that $f_{d_2}\in \sqrt{I}$ and so on. It follows that $\sqrt{I}$ is a homogeneous ideal.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(c)} Let $f,g\in S_{\bullet}$ be such that $fg\in I$, and write $f=\sum_{i=1}^nf_{d_i}$ and $g=\sum_{j=1}^mg_{e_j}$ for their decomoposition into homogeneous elements and order the degrees as $d_1>d_2>\cdots>d_n$ and $e_1>e_2>\cdots>e_m$. Then the degree $d_1e_1$ piece of $fg$ is $f_{d_1}g_{e_1}$ so by assumption either $f_{d_1}$ or $g_{e_1}$ lies in $I$. If $f_{d_1}\in I$ then we play the same game with $f-f_{d_1}$ and $g$, eventually if we keep doing this then we will end up with either $f_{d_i}\in I$ for all $i$ or $g_{e_j}\in I$ for all $j$. Therefore we either have $f\in I$ or $g\in I$ which proves that $I$ is indeed a prime ideal.
+\end{solution}
+
+\begin{solution}[4.5.G]
+\textbf{(a)} Note that $S_{+}$ is homogeneous since for any $f\in S_{+}$, we have that $S_+$ contains all degree $n$ pieces of $f$ since $f$ has no degree $0$ pieces. Therefore, if $S_\bullet$ is a finitely generated graded ring over $A$ then we may write $S_+=(f_1,\dots,f_n)$ where each $f_i$ are homogeneous of degree $d_i$. We now proceed by induction on the degree of $f$. If $\deg(f)=0$ then the result is clear since $f\in A$ already, so assume that $\deg(f)=d$ and the induction hypothesis is true for degrees $0,1,\dots,d-1$. Now as $f\in S_+$ we may write $f=\sum_{i=1}^ns_if_i$ for some $s_i\in S_\bullet$ and since $f$ and $f_i$ are homogeneous we may discard any homogeneous terms of $s_i$ except those of degree $d-\deg(f_i)$ for all $1\leq i\leq n$. Therefore, by the induction hypothesis, $s_i\in A[f_1,\dots,f_n]$ hence $f\in A[f_1,\dots,f_n]$ as desired.
+
+Conversely if $S_\bullet$ is a finitely generated graded $A$-algebra, then certainly the same elements (excluding those in $S_0$, if we place those in the generating set for whatever reason) will generate $S_+$ as an ideal.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} We first show the if direction. If $S_\bullet$ is a finitely generated graded ring then by the first part of this exercise, $S_\bullet\cong A[f_1,\dots,f_n]/I$ for some $f_i\in S_+$ and an ideal $I\subset A[f_1,\dots,f_n]$. Now since $A$ is Noetherian, we have $A[f_1,\dots,f_n]/I$ is Noetherian hence $S_\bullet$ is Noetherian.
+
+Conversely, suppose that $S_\bullet$ is Noetherian, then any ascending chain of ideals of $A$ corresponds to an ascending chain of ideals of $S_\bullet$ hence must stabalize. Additionally, since $S_+$ is an ideal of $S_\bullet$ it is finitely generated hence $S_\bullet$ is a finitely generated graded ring by definition.
+\end{solution}
+
+\begin{solution}[4.5.H]
+\textbf{(a)} We go with the notation given in the hint. Let $P_0$ be a prime ideal of $A_0$, then we shall show that $P:=\sqrt{P_0A_\bullet}$ is a prime ideal of $A_\bullet$. Firstly $P$ is a homogeneous ideal since $P_0A_\bullet$ is homogeneous and radicals of homogeneous ideals are homogeneous by exercise 4.5.F. Then again by exercise 4.5.F it is enough to show that if $a,b\in A_\bullet$ are homogeneous such that $ab\in P$ then either $a$ or $b$ is in $P$. To that end, suppose that $a$ and $b$ are homogeneous of degree $d_a$ and $d_b$ respectively with $ab\in P$. Then there exists some $m\geq 0$ such that $(ab)^m\in P_0A_\bullet$. Suppose that $\deg(f)=d$ then define elements
+\[a':=a^df^{-d_a} \text{ and } b':=b^df^{-d_b}\]
+then $\deg(a')=\deg(b')=0$ so $a',b'\in A_0$. We now have
+\[(a'b')^m=(ab)^{dm}f^{-m(d_a+d_b)}\in P_0A_\bullet.\]
+Since $(a')^m,(b')^m$ are of degree $0$ they must lie in $P_0$ hence one of them lies in since it is prime by assumption $P_0$, and without loss of generality we may assume it to be $(a')^m$. Then it follows that $a'\in P_0$, again by primality of $P_0$. Therefore we conclude that
+\[a^d=a'f^{d_a}\in P_0A_\bullet\implies a\in P.\]
+
+Now it remains to show that the maps are inverses. In other words, we need to show the two identities:
+\[P=\sqrt{(P\cap A_0)A_\bullet} \text{ and } P_0=\sqrt{P_0A_\bullet}\cap A_0.\]
+We start with the second one. It is clear that $P_0\subset\sqrt{P_0A_\bullet}\cap A_0$ so let $p\in \sqrt{P_0A_\bullet}\cap A_0$, then there exists some $m\geq 0$ such that $p^m\in P_0A_\bullet$ but $p\in A_0$ so $p^m\in A_0$ hence $p^m\in P_0$ and since $P_0$ is prime we conclude that $p\in P_0$ which shows the second identity. Now moving on to the first, it is clear that $(P\cap A_0)A_\bullet\subset P$ which implies that $\sqrt{(P\cap A_0)A_\bullet}\subset P$. Conversely, let $p\in P$ be a homogeneous element of degree $d_p$ then $p^df^{-d_p}\in P\cap A_0$ since it has degree $0$. It then follows that $p^d\in (P\cap A_0)A_\bullet$ hence $p\in\sqrt{(P\cap A_0)A_\bullet}$ which proves the other direction.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} We have proven that prime ideals of $((S_\bullet)_f)_0$ is in bijection with homogeneous prime ideals of $(S_\bullet)_f$. It is then clear to see that homogeneity of ideals is preserved under the bijection of prime ideals between those of $(S_\bullet)_f$ and those of $S_\bullet$ not containing $f$ by looking at generating sets. Therefore, we conclude that prime ideals of $((S_\bullet)_f)_0$ are in bijection with homogeneous prime ideals of $S_\bullet$ not containing $f$ (hence not containing $S_+$ since $f\in S_+$ by assumption).
+\end{solution}
+
+\begin{solution}[4.5.I]
+The set $D_+(f)$ consists of exactly those homogeneous prime ideals of $S_\bullet$ not containing $f$, which is exactly the conclusion we came to in part (b) of exercise 4.5.H.
+\end{solution}
+
+\begin{solution}[4.5.J]
+Let $T$ be any set of homogeneneous elements of $S_\bullet$ and let $U=\Projc S_\bullet\setminus V(T)$, then we claim that $U=\cup_{f\in T}D_+(f)$. Indeed, if $\mathfrak{p}\in D_+(f)$ for some $f\in T$ then it does not contain $f$ hence does not contain $T$ so $\mathfrak{p}\in U$. Conversely, if $\mathfrak{p}\in U$ then there exists some $f\in T$ such that $f\not\in \mathfrak{p}$ which implies that $\mathfrak{p}\in D_+(f)$.
+\end{solution}
+
+\begin{solution}[4.5.K]
+\textbf{(a)} It is enough to show that $\sqrt{I}$ is the intersection of all homogeneous prime ideals containing $I$, then we can follow the same argument of exercise 3.5.E to get the desired result. We already know that $\sqrt{I}$ is the intersection of all prime ideals that contain $I$, so it is enough to show that for every prime ideal $\mathfrak{p}$ containing $I$ we can find a homogeneous prime ideal $\mathfrak{p}^h$ such that $I\subset\mathfrak{p}^h\subset \mathfrak{p}$. Indeed, consider the ideal $J$ generated by all homogeneous elements of $\mathfrak{p}$, it is homogeneous by definition and contains $I$ since $I$ is homogeneous. Let $a,b\in S_\bullet$ be homogeneous elements be such that $ab\in\mathfrak{p}^h$ then either $a$ or $b$ lie in $\mathfrak{p}$ hence $a$ or $b$ lie in $\mathfrak{p}^h$ since $a$ and $b$ are homogeneous. We conclude that $\mathfrak{p}^h$ is prime, hence $\sqrt{I}$ is the intersection of all homogeneous prime ideals that contain $I$.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} Define $I(Z):=\bigcap_{\mathfrak{p}\in Z}\mathfrak{p}$, note that each $\mathfrak{p}$ is homogeneous by definition so if $f\in I(Z)$ then $f\in\mathfrak{p}$ for all $\mathfrak{p}\in Z$ so each $\mathfrak{p}$ contains the degree $n$ piece of $f$ hence $I(Z)$ contains the degree $n$ piece too. It follows from exercise 4.5.F that $I(Z)$ is homogeneous. It is then clear from the definition that $I(Z_1\cup Z_2)=I(Z_1)\cap I(Z_2)$.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(c)} Note that $Z\subset V(I(Z))$ so $\overline{Z}\subset V(I(Z))$ since $V(\cdot)$ is closed. Now since $\overline{Z}$ is closed we may write $\overline{Z}=V(J)$ for some homogeneous ideal $J$ of $S_\bullet$. It then follows that $Z\subset V(J)$ hence $J\subset I(Z)$ then applying $V(\cdot)$ on both sides we get the other inclusion $\overline{Z}=V(J)\supset V(I(Z))$ as desired.
+\end{solution}
+
+\begin{solution}[4.5.L]
+\textbf{(a)$\implies$(c)} Let $V(I)=\varnothing$ then any homogeneous prime ideal that contains $I$ must contain $S_+$ which implies that $\sqrt{I}$, being the intersection of all homogeneous prime ideals that contain it, must contain $S_+$.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(c)$\implies$(a)} If $\sqrt{I}$ contains $S_+$ then all homogeneous prime ideals that contain $I$ must also contain $S_+$ since $\sqrt{I}$ is the intersection of all of them, therefore $V(I)$ is empty.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)$\implies$(a)} Let $\mathfrak{p}\in\Projc S_\bullet$ then $\mathfrak{p}\in D_+(f_i)$ for some $f_i\in I$ therefore $\mathfrak{p}\not\in V(f_i)$ which implies that $\mathfrak{p}\not\in V(I)$ hence $V(I)=\varnothing$.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(a)$\implies$(b)} Let $\mathfrak{p}\in\Projc S_\bullet$ and choose a generating set $f_i$ of homogeneous elements for $I$. If $\mathfrak{p}\not\in D_+(f_i)$ for all $f_i$ then $f_i\in \mathfrak{p}$ for all $i$ which implies that $I\subset\mathfrak{p}$ which contradicts the fact that $V(I)$ is empty. Therefore, there must exist some $f_i$ such taht $\mathfrak{p}\in D_+(f_i)$ which implies that these basic opens constitute an open cover of $\Projc S_\bullet$.
+\end{solution}
+
+\begin{solution}[4.5.M]
+Let $J$ be an ideal of $((S_\bullet)_f)_0$ then $V(J)$ corresponds to the set
+\[V(J)=\{\mathfrak{p}\in\Spec((S_\bullet)_f)_0:J\subset\mathfrak{p}\}\]
+This is in bijection with the set
+\[V\left(\sqrt{J(S_\bullet)_f}\right)=\{\mathfrak{p}\in\Spec(S_\bullet)_f \text{ homogeneous} : \sqrt{J(S_\bullet)_f}\subset\mathfrak{p}\}\]
+using the maps of exercise 4.5.H. Note that $\sqrt{J(S_\bullet)_f}$ is homogeneous so the second expression is indeed well-defined. Indeed, if $J\subset\mathfrak{p}$ then we certainly have that $\sqrt{J(S_\bullet)_f}\subset\sqrt{\mathfrak{p}(S_\bullet)_f}$. Conversely, if $\sqrt{J(S_\bullet)_f}\subset\mathfrak{p}$ then certainly $\sqrt{J(S_\bullet)_f}\cap ((S_\bullet)_f)_0\subset\mathfrak{p}\cap ((S_\bullet)_f)_0$ and $J$ is contained in both $\sqrt{J(S_\bullet)_f}$ and $((S_\bullet)_f)_0$, hence in the intersection. It remains to show that under the usual bijection of ideals of a ring and ideals of its localization under some multiplicative subset, homogeneous ideals are preserved.
+
+To that end, let $A_\bullet$ be a graded ring and $f\in A_\bullet$ be arbitrary, then let $I$ be a homogeneous ideal of $A_\bullet$. Then $I(A_\bullet)_f$ is generated by the same elements as $I$ which are homogeneous in $A_\bullet$ hence homogeneous in $(A_\bullet)_f$. Conversely, if $I\subset (A_\bullet)_f$ is homogeneous then let $f\in I\cap A_\bullet$. It follows that the degree $n$ piece of $f$ lies in $I$ since $I$ is homogeneous, but also lies in $A_\bullet$ since $f\in A_\bullet$ hence the degree $n$ piece of $f$ lies in $I\cap A_\bullet$ which implies it is homogeneous. It now follows that $V(J)$ is in bijection with the set
+\[\{\mathfrak{p}\in\Projc S_\bullet:\sqrt{J(S_\bullet)_f}\cap S_\bullet\subset\mathfrak{p}, \ f\not\in\mathfrak{p}\}=V\left(\sqrt{J(S_\bullet)_f}\cap S_\bullet\right)\cap D_+(f)\]
+which implies the desired result.
+\end{solution}
+
+\begin{solution}[4.5.N]
+Let $d_f:=\deg f$, $d_g:=\deg g$ and $h:=g^{d_f}/f^{d_g}$. Then by exercise 4.3.A we need only show that $A:=((S_\bullet)_{fg})_0\cong (((S_\bullet)_f)_0)_h=:B$ as rings. Define a map $\Phi':((S_\bullet)_f)_0\to A$ by $\Phi(s/f^n)=s/f^n$. This is well-defined since $f$ is invertible in $A$ and if two fractions are equal in $((S_\bullet)_f)_0$ then they are certainly equal in $A$. Now we note that $\Phi'(h)$ is invertible in $A$ since $f$ and $g$ are invertible in $A$, hence by the universal property of localization we get a map $\Phi:B\to A$ such that
+\[\Phi\left(\frac{s/f^n}{h^m}\right)=\Phi'(s/f^n)\cdot\Phi'(h^m)^{-1}=\frac{sf^{md_g}}{f^ng^{md_f}}.\]
+Now we define a map $\Psi:A\to B$ such that $\Psi(s/(fg)^n)=(sg^{n(d_f-1)}/f^{n(d_g+1)})/h^n$. Now we shall show that this map is well-defined. Note that we have $(s/f^n)/h^m=(s'/f^{n'})/h^{m'}$ if and only if there exists a $k\geq 0$ such that
+\[h^k\left(\frac{sg^{m'd_f}}{f^{n+m'd_g}}-\frac{s'g^{md_f}}{f^{n'+md_g}}\right)=0.\]
+This is the case if and only if there exists a $k',k\geq 0$ such that
+\[f^{k'}(sg^{(m'+k)d_f}f^{n'+(m+k)d_g}-s'g^{(m+k)d_f}f^{n+(m'+k)d_g})=0.\]
+In our case, suppose that $s/(fg)^n=s'/(fg)^m$ then we need $k,k'\geq 0$ such that
+\begin{multline*}
+    f^{k'}(sg^{n(d_f-1)+(m+k)d_f}f^{m(d_g+1)+(n+k)d_g}\\
+    -s'g^{m(d_f-1)+(n+k)d_f}f^{n(d_g+1)+(m+k)d_g})=0.
+\end{multline*}
+Now the fact that $s/(fg)^n=s'/(fg)^m$ implies that there exists some $K\geq 0$ such that
+\[(fg)^K(s(fg)^m-s'(fg)^n)=0\]
+Now we want to compare exponents, in other words we wish to find $k,k'\geq 0$ such that
+\[sg^{n(d_f-1)+(m+k)d_f}f^{k'+m(d_g+1)+(n+k)d_g}=sf^{m+K}g^{m+K}\]
+\[s'g^{m(d_f-1)+(n+k)d_f}f^{k'+n(d_g+1)+(m+k)d_g}=s'f^{n+K}g^{n+K}\]
+This gives us the following systems to solve:
+\[n(d_f-1)+(m+k)d_f=k'+m(d_g+1)+(n+k)d_g=m+K;\]
+\[m(d_f-1)+(n+k)d_f=k'+n(d_g+1)+(m+k)d_g=n+K.\]
+We note that it is enough to find a value for $k$ that makes left and right extremes equal, since we can easily find $k'$ if we already have a value for $k$. Now we can rearange the two expressions to write
+\[k=\frac{m+K-n(d_f-1)-md_f}{d_f};\]
+\[k=\frac{n+K-m(d_f-1)-nd_f}{d_f}.\]
+Note that these two expressions are equal to eachother, and we also remark that in the expression
+\[(fg)^K(s(fg)^m-s'(fg)^n)=0\]
+we can choose any $K$ large enough by just multiplying both sides repeatedly by $fg$. Therefore, in the expression for $k$ we can not only make sure it is positive by choosing a large enough $K$ but also choose $K$ so that $k$ is an integer by going through all possibilities modulo $d_f$. We conclude that $\Psi$ is indeed well-defined.
+
+Now we have that $\Phi\circ\Psi=\id$ since
+\begin{align*}
+    \Phi\left(\frac{sg^{n(d_f-1)}/f^{n(d_g+1)}}{h^n}\right)&=\frac{sg^{n(d_f-1)}f^{nd_g}}{f^{n(d_g+1)}g^{nd_f}}=\frac{s}{f^n\cdot g^n}=\frac{s}{(fg)^n}.
+\end{align*}
+Conversely, let $n,m\geq 0$ be such that $n\geq md_f$ then we see that
+\[\Psi\left(\frac{sf^{md_g}}{f^ng^{md_f}}\right)=\Psi\left(\frac{sf^{md_g}g^{n-md_f}}{(fg)^n}\right)=\frac{sf^{md_g}g^{(n-m)d_f}/f^{n(d_g+1)}}{h^n}\]
+Multiplying the numerator of this expression by $h^m$ yields $sg^{nd_f}/f^{n(d_g+1)}$, then multiplying the numerator of $(s/f^n)/h^m$ by $h^n$ yields the same element. In the case that $md_f\geq n$ we can go through a near identical argument, just with $(fg)^{md_f}$ in the denominator, hence we conclude that $\Psi\circ\Phi=\id$.
+\end{solution}
+
+\begin{solution}[4.5.O]
+The glueing maps correspond to a sequence of ring maps 
+\[((S_\bullet)_{fg})_0\to(((S_\bullet)_f)_0)_h\to((S_\bullet)_{fg})_0\to((S_\bullet)_{gf})_0\to(((S_\bullet)_g)_0)_{h'}\to((S_\bullet)_{gf})_0\]
+where $h=g^{\deg f}/f^{\deg g}$ and $h'=f^{\deg g}/g^{\deg f}$. The first two maps are inverses of each other, same for the last two while the middle map just swaps $fg$ to $gf$ so this is really just the identity. Therefore, the cocycle condition is trivially satisfied.
+\end{solution}
+
+\begin{solution}[4.5.P]
+Let $\mathfrak{p}\in\Projc S_\bullet$ then $\mathfrak{p}\in D_+(f)$ for some $f\in S_+$, then the stalk of $\Projc S_\bullet$ is the stalk of $\Spec((S_\bullet)_f)_0$ at $\mathfrak{q}:=\mathfrak{p}(S_\bullet)_f\cap ((S_\bullet)_f)_0$. Therefore, for any open $U$ of $\Projc S_\bullet$ a section of $U$ is completely determined by a choice of compatible germs in $\prod_{\mathfrak{p}\in U}(((S_\bullet)_f)_0)_{\mathfrak{p}(S_\bullet)_f\cap((S_\bullet)_f)_0}$.
+\end{solution}
+
+\begin{solution}[4.5.Q]
+Note that a prime ideal $\mathfrak{p}\in\Projc A[x_0,\dots,x_n]$ by definition does not contain $S_+$, but if $x_i\in\mathfrak{p}$ for all $i$ then $S_+\subset\mathfrak{p}$ which is impossible so there must exist some $i$ such that $\mathfrak{p}\in D_+(x_i)$. We conclude that the collection of $D_+(x_i)$ cover $\Projc A[x_0,\dots,x_n]$ as desired. Now the ring corresponding to $D_+(x_i)$ in the perspective of \textsection{4.4.9} is
+\[R_i:=A[x_{0/i},\dots,x_{n/i}]/(x_{i/i}-1).\]
+While in the new definition it corresponds to the ring
+\[S_i:=(A[x_0,\dots,x_n]_{x_i})_0.\]
+We must show that these two sets are isomorphic, and these isomorphisms respect the glueing maps. First define a map $\Phi:R_i\to S_i$ given by $x_{j/i}\mapsto x_j/x_i$ which is well-defined since $\deg(x_j/x_i)=0$, and give an inverse map $\Psi:S_i\to R_i$ given by $x_j/x_i\mapsto x_{j/i}$ extended linearly. These are clearly inverse maps, so we have an isomorphism of rings. We now need to show that the square
+\[
+\begin{tikzcd}[row sep=large, column sep=20ex]
+R_{ij} \arrow{r}{x_{k/i}\mapsto x_{k/j}/x_{i/j}} \arrow[swap]{d}{\Phi} & R_{ji} \arrow{d}{\Phi} \\
+S_{ij}  \arrow{r}{\id} & S_{ji}
+\end{tikzcd}
+\]
+commutes. Indeed, we see that 
+\[\Phi(x_{k/i})=x_k/x_i \text{ and } \Phi(x_{k/j}/x_{i/j})=(x_k/x_j)/(x_i/x_j)=x_k/x_i\] 
+so the square does commute.
+\end{solution}
+
+\begin{solution}[4.5.R]
+Let $[a_0,\dots,a_{i-1},1,a_{i+1},\dots,a_n]$ be a point of $\Proj_k^n$, then we claim that the homogeneous prime ideal corresponding to it is
+\[\mathfrak{p}:=(x_0-a_0x_i,\dots,x_n-a_nx_i).\]
+Note that $x_i\not\in\mathfrak{p}$ since
+\[k[x_0,\dots,x_n]/\mathfrak{p}\cong k[x_i]\]
+as $x_j=a_jx_i$. Then on the affine patch $D_+(x_i)$ this prime ideal becomes $(\mathfrak{p}k[x_0,\dots,x_n]_{x_i})\cap(k[x_0,\dots,x_n]_{x_i})_0$ which is generated by the elements
+\[\frac{x_j-a_jx_i}{x_i}=x_j/x_i-a_j.\]
+Which precisely corresponds to the maximal ideal in the $\Proj_k^n$ definition under the isomorphism of exercise 4.5.Q.
+\end{solution}
+
+\begin{solution}[4.5.S]
+Note that since $S_\bullet$ is generated in degree $1$, the irrelevant ideal is generated by $S_1$. It follows that $D_+(t)$ for $t\in S_1$ consitute on open covering of $\Projc S_\bullet$. Let $d_f=\deg f$ then consider the quotient map
+\[((S_\bullet)_t)_0\to((S_\bullet)_t)_0/(f/t^d).\]
+We then define $V(f)$ locally on $D_+(t)$ to be the closed subscheme
+\[\Spec((S_\bullet)_t)_0/(f/t^d)\xhookrightarrow{}\Spec ((S_\bullet)_t)_0.\]
+We then check that these glue together. The usual glueing maps for $((S_\bullet)_t)_0$ are just the identity maps, so we need only show that they are well-defined when quotienting out the ideal $(f/t^d)$. This corresponds to showing that if $s,t\in S_1$ then $(f/t^d)=(f/s^d)$ in $((S_\bullet)_{st})_0$. However, we note that
+\[\frac{f}{t^d}\cdot\left(\frac{t}{s}\right)^d=\frac{f}{s^d}\]
+so the ideals are indeed equal since the generators differ by a unit.
+\end{solution}
+
+\begin{solution}[4.5.T]
+Closed points of $\Proj V$ are in bijection between points of the form $[a_0,\dots,a_n]$, so we just map this point to the linear subspace generated by the point $(a_0,\dots,a_n)$. This is a bijection since all points in this linear subspace are equivalent in $\Proj V$ so injectivity is satisfied, and surjectivity is clear.
+\end{solution}

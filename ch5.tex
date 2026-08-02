@@ -1,0 +1,223 @@
+\section{Chapter 5 exercises}
+
+\subsection{Topological properties}
+
+\begin{solution}[5.1.A]
+Let $A,B$ be non-empty open subsets of $\Proj_k^n$ and $U_0,\dots,U_n$, then we note that $V:=\bigcap_{i=0}^nU_i$ is non-empty. Now suppose that $A':=A\cap U_{j_1}\neq\varnothing$ and $B':=B\cap U_{j_2}\neq\varnothing$, then $A'$ is an open subset of $U_{j_1}$ so by irreducibility the intersection $A'\cap V=A\cap V$ is non-empty. Now we observe that $A'':=A\cap U_j\supset A\cap V$ is non-empty and an open subset of $U_j$ so again by irreducibility we have $A''\cap B'$ is non-empty, however $A\cap B$ contains $A''\cap B'$ so it is non-empty as well.
+\end{solution}
+
+\begin{solution}[5.1.B]
+Let $(X,\Orde_X)$ be a scheme and let $x\in X$, and let $x\in U$ be an affine open. Then the closure of $\{x\}$ in $X$ is the same as the closure of $\{x\}$ in $U$ which is irreducible by exercise 3.7.F so $\overline{\{x\}}\subset X$ is irreducible.
+
+Now let $Z\subset X$ be an irreducible closed subset, and let $X=\bigcup_{i\in I}U_i$ be a cover of $X$ by affine opens. Then we note that $Z_i:=Z\cap U_i$ (if non-empty) is irreducible since it is an open subset of the irreducible space $Z$. It follows by exercise 3.7.F that we may write $Z_i=\overline{\{z_i\}}^{U_i}$ for some $z_i\in U_i$. Now let $W\subset U_i\cap U_j$ be an affine open subset that has non-empty intersection with $Z$, we have that $Z\cap W$ is an irreducible closed set of $W$ so we may write $Z\cap W=\overline{\{z_W\}}^W$ for some $z_W\in W$. However we now note that $Z\cap W$ is an open set inside $Z\cap U_i$ hence is dense so we have,
+\[\overline{\{z_W\}}^{U_i}=\overline{Z\cup W}^{U_i}=Z\cap U_i=\overline{\{z_i\}}^{U_i}.\]
+However, exercise 3.7.F tells us that $z_i$ is unique with this property so we necessarily have $z_i=z_W$. Following the same argument but for $z_j$ we achieve $z_j=z_W$, and doing this for all opens $U_i$ we find that all $z_i$ are equal. Let this common point be $z$ then we find that
+\[Z=\bigcup_{i\in I}Z\cap U_i=\bigcup_{i\in I}\overline{\{z\}}^{U_i}=\bigcup_{i\in I}\overline{\{z\}}^X\cap U_i=\overline{\{z\}}^X.\]
+\end{solution}
+
+\begin{solution}[5.1.C]
+As the hint suggests, it is enough to show that a finite union of Noetherian subspaces is itself Noetherian. Let $A_1,\dots,A_n$ be Noetherian subspaces of a common topological space $X$ and let 
+\[Z_1\supset Z_2\supset Z_3\supset\cdots\]
+be a descending chain of closed subsets of $A:=\bigcup_{i=1}^nA_i$. Then for each $i$ we get a descending chain of closed subsets of $A_i$ of the form
+\[Z_1\cap A_i\supset Z_2\cap A_i\supset Z_3\cap A_i\supset\cdots.\]
+Now since $A_i$ is Noetherian these chains stabalize at some $Z_{N_i}\cap A_i$, so if we set $N=\max{(N_1,\dots,N_n)}$ then all chains stabalize after $N$. It now follows that the original chain stabalizes after $N$ since $Z_j=\bigcup_{i=1}^nZ_j\cap A_i$.
+\end{solution}
+
+\begin{solution}[5.1.D]
+Since affine schemes are quasicompact, finite unions of them are also quasicompact hence $X$ would be quasicompact if it were a finite union of affine open subschemes. Conversely, suppose that $X$ is quasicompact then we can cover $X$ by open affine subschemes. Therefore, there exists a finite subset of these affine subschemes that cover $X$ which proves the other direction.
+\end{solution}
+
+\begin{solution}[5.1.E]
+Let $Z\subset X$ be a closed set, and $\{U_i\}_{i=1}^n$ be a finite collection of affine subsets of $X$ that have non-empty intersection with $Z$, which exists because $X$ is quasi-compact. Now $Z\cap U_1$ is a closed subset of the affine scheme $U_1$ so it has a closed point by exercise 3.6.I and the fact that every ideal is contained in a maximal ideal. Let $z_1\in Z\cap U_1$ be this closed point in $U_1$, if $z_1$ is closed in all $U_i$ that contain it then it must be closed in $Z$ since
+\[\overline{\{z_1\}}^Z=\bigcup_{i=1}^n\overline{\{z_1\}}^{Z}\cap U_i=\bigcup_{i=1}^n\overline{\{z_1\}}^{U_i}=\{z_1\}\]
+so we would be done. Suppose this is not the case, then without loss of generality assume that $z_1$ is not closed in $U_2$ by possibly relabeling the opens, then take a closed point $z_2\in\overline{\{z_1\}}^{Z}\cap U_2$ of $U_2$. Then $z_2$ cannot be in $U_1$ because otherwise $z_2\in\overline{\{z_1\}}^Z\cap U_1=\overline{\{z_1\}}^{U_1}=\{z_1\}$ so $z_2=z_1$ which is certainly not the case. Now again, if $z_2$ were closed in all $U_i$ that contain it we would be done, otherwise we may continue this process. Suppose $z_2$ is not closed in $U_3$, then let $z_3\in\overline{\{z_2\}}^Z\cap U_3$ be a closed point of $U_3$. Similarly to before, $z_3$ cannot lie in $U_2$ but also $z_3\in\overline{\{z_2\}}^Z$ so if $z_3\in U_1$ then $z_2\in U_1$ by definition of the closure which leads to the same issue as earlier. We can then continue with finding $z_4$, $z_5$, $z_6$, $\dots$ such that $z_i$ is closed in $U_i$ and does not lie in $U_j$ for all $j<i$. However, this process must terminate at some point because there are only finitely many $U_i$, so we will eventually achieve a $z_N$ that is closed in all $U_i$ that contains it, hence it will be closed in $Z$ by an earlier argument.
+
+The first part of the exercise is automatic by setting $Z=\overline{\{z\}}$.
+\end{solution}
+
+\begin{solution}[5.1.F]
+Let $X$ be a quasiseparated scheme and let $\Spec A_1$ and $\Spec A_2$ be two affine open subsets of $X$. Then $\Spec A_1\cap\Spec A_2$ is an open subset of $X$ and quasicompact, hence we can cover it with finitely many affine open subsets of $X$. 
+
+Now suppose that the intersection of any two affine open subsets is a finite union of affine opens. Then take any two quasicompact opens $U,V\subset X$ and write $U=\bigcup_{i\in I}U_i$ and $V=\bigcup_{j\in J}V_j$ where $I$ and $J$ are finite and each $U_i$ and $V_j$ are affine opens. Then it follows that
+\[U\cap V=\bigcup_{i\in I,j\in J}U_i\cap V_j\]
+is a cover for $U\cap V$. Now since each $U_i\cap V_j$ is a finite union of affine open subsets, we see that $U\cap V$ is covered by finitely many affine open subsets, which are quasicompact by exercise 3.6.G, so $U\cap V$ is itself quasicompact being a finite union of quasicompact sets.
+\end{solution}
+
+\begin{solution}[5.1.G]
+Let $X=\Spec A$ be an affine scheme and $U,V\subset X$ be quasicompact opens, then we may write $U=\bigcup_{i\in I}D(f_i)$ and $V=\bigcup_{j\in J}D(g_j)$ for some finite indexing sets $I$ and $J$. Then the intersection
+\[U\cap V=\bigcup_{i\in I,j\in J}D(f_i)\cap D(g_j)=\bigcup_{i\in I,j\in J}D(f_ig_j)\]
+is a finite union of affine opens which are quasicompact, so $U\cap V$ is also quasicompact since it is the union of finitely many quasicompact sets.
+\end{solution}
+
+\begin{solution}[5.1.H]
+The only if direction is automatic from exercise 5.1.F, so we shall focus on the if direction. Let $X=\bigcup_{i\in I}U_i$ be an affine open cover such that the intersection of any two is covered by finitely many affine open subsets. Then by assumption we may write for any $i,j\in I$
+\[U_i\cap U_j=\bigcup_{1\leq k\leq n_{ij}}W_{ijk}\]
+where $W_{ijk}$ are affine open subsets. Now let $f\in\Orde_X(U_i)$ and $g\in\Orde_X(U_j)$ then we observe that
+\begin{align*}
+    D_{U_i}(f)\cap D_{U_j}(g)&=\bigcup_{1\leq k\leq n_{ij}}D_{U_i}(f)\cap D_{U_j}(g)\cap W_{ijk}\\
+    &=\bigcup_{1\leq k\leq n_{ij}} D_{W_{ijk}}(f|_{W_{ijk}})\cap D_{W_{ijk}}(g|_{W_{ijk}}))\\
+    &=\bigcup_{1\leq k\leq n_{ij}} D_{W_{ijk}}((f\cdot g)|_{W_{ijk}}).
+\end{align*}
+In particular, the intersection of two principal opens of $U_i$ and $U_j$ is a finite union of open affine subsets. Now note that for every $i\in I$ we may write
+\[U_i=\bigcup_{j\in J_i}D_{U_i}(f_{ij})\]
+for some $f_{ij}\in\Orde_X(U_i)$ and a finite index set $J_i$ since $U_i$ are affine. Let $V_1$ and $V_2$ be two quasicompact opens of $X$, then take $x\in V_1$ and choose an $i_x\in I$ such that $x\in V_1\cap U_{i_x}$ which exists because the collection of the $U_i$ form a cover for $X$. We note that $V_1\cap U_{i_x}$ is an open subset of $U_{i_x}$ hence there exists a principal open $D_{U_{i_x}}(f_x)$ that contains $x$ and is a subset of $V_1\cap U_{i_x}$ since the principal opens form a basis for the topology on $U_{i_x}$. Repeating this for all $x\in V_1$ we see that $V_1$ is covered by these principal opens, but since $V_1$ is quasicompact we can find finitely many:
+\[V_1=\bigcup_{s=1}^nD_{U_{i_s}}(f_s).\]
+Similarly, playing the same game with $V_2$ we may write
+\[V_2=\bigcup_{t=1}^mD_{U_{j_t}}(g_t).\]
+We now observe that
+\[V_1\cap V_2=\bigcup_{\substack{1\leq s\leq n \\[0.5ex] 1\leq t\leq m}}D_{U_{i_s}}(f_s)\cap D_{U_{j_t}}(g_t)\]
+However, we proved earlier that the intersection of two principal opens coming from $U_i$ and $U_j$ is the union of finitely many affine opens, so we conlude that $V_1\cap V_2$ is the union of finitely many affine opens as desired.
+\end{solution}
+
+\begin{solution}[5.1.I]
+The only if direction is clear by combining exercise 5.1.H with quasicompactness. Then the if direction is also clear since by exercise 5.1.H it is quasiseperated, and since it can be covered by finitely many affine open subsets, which are quasicompact, it is also quasicompact.
+\end{solution}
+
+\begin{solution}[5.1.J]
+Let $S_\bullet$ be a graded ring such that $S_+=(f_1,\dots,f_n)$ is finitely generated. Then $D_+(f_i)$ consitute an open covering of $\Projc S_\bullet$. Indeed, if $\mathfrak{p}$ is a homogeneous prime ideal of $S_\bullet$ not containing $S_+$ then there must exist some $f_i\not\in\mathfrak{p}$ so $\mathfrak{p}\in D_+(f_i)$. These are all affine by exercise 4.5.M and their pairwise intersections $D_+(f_i)\cap D_+(f_j)=D_+(f_if_j)$ are also affine, so by exercise 5.1.I we conclude that $\Projc S_\bullet$ is quasicompact and quasiseparated.
+\end{solution}
+
+\begin{solution}[5.1.K]
+We note that $X\setminus\{\mathfrak{m}\}$ is not quasicompact since if it were, we could cover it by finitely many finitely many principal opens, say
+\[X\setminus\{\mathfrak{m}\}=\bigcup_{1\leq i\leq n}D(f_i)\]
+In other words, we have
+\[V(\mathfrak{m})=\bigcap_{1\leq i\leq n}V(f_i)=V(f_1,\dots,f_n).\]
+In particular, this implies that $\mathfrak{m}=\sqrt{(f_1,\dots,f_n)}$ but these $f_i$ can only have finitely many variables so there exists an $N\geq 0$ such that $f_i\in k[x_1,\dots,x_N]$ for all $i$. Now consider the prime ideal $\mathfrak{p}=(x_1,\dots,x_N,x_{N+2},\dots)$, we see that each $f_i\in\mathfrak{p}$ since $f_i\in\mathfrak{m}$ means it contains no constant terms, so we conclude that $(f_1,\dots,f_n)\subset\mathfrak{p}$ which implies $\sqrt{(f_1,\dots,f_n)}\subset\mathfrak{p}$. However, $\mathfrak{p}$ is certainly not equal to $\mathfrak{m}$ so the equality $\mathfrak{m}=\sqrt{(f_1,\dots,f_n)}$ is impossible.
+
+Now the two copies of $X$ are quasicompact since they are affine, but their intersection is $U$ which we just proved is not quasicompact.
+\end{solution}
+\newpage
+
+\subsection{Reducedness and integrality}
+
+\begin{solution}[5.2.A]
+Let $X=\bigcup_{i\in I}U_i$ be an affine open cover, then we note that since $X$ is reduced $\Orde_X(U_i)$ is reduced for all $i$. This is because $\Orde_X(U_i)$ is a subring of $\prod_{x\in U_i}\Orde_{X,x}$ by exercise 2.4.A so it is reduced since all $\Orde_{X,x}$ are reduced by assumption. Now let $f$ be a function that has the value zero at every point, this implies that for $U_i=\Spec A_i$ we have $f|_{U_i}$ lies in the nilradical of $A_i$ but by our previous discussion $A_i$ is reduced so $f|_{U_i}=0$. Playing the same game with all other $U_i$ and using the identity axiom, we conclude that $f=0$ as desired.
+\end{solution}
+
+\begin{solution}[5.2.B]
+Suppose $A$ is reduced, then we must show that $A_{\mathfrak{p}}$ is reduced for all prime ideals $\mathfrak{p}\in\Spec A$. Suppose that $(a/q)^n=0$ where $q\not\in\mathfrak{p}$ then there exists some $s\not\in\mathfrak{p}$ such that $sa^n=0$. Multiplying both sides by $s^{n-1}$ we see that $sa=0$ since $A$ is reduced, in particular we find that $a/q=0$ so $A_{\mathfrak{p}}$ is reduced. The converse was effectively shown at the start of the proof of exercise 5.2.A, the global sections of $\Spec A$ is $A$ and is reduced since $\Spec A$ is assumed to be reduced.
+
+Now for the second part, let $x\in X$ and $(f,U)\in\Orde_{X,x}$ be such that $(f^n,U)=0$. This implies that $f|_V^n=0$ in $\Orde_X(V)$ for some open $V\subset U$ but then $f|_W=0$ since $\Orde_X(V)$ is reduced so $(f,U)=(f,W)=0$ in $\Orde_{X,x}$.
+\end{solution}
+
+\begin{solution}[5.2.C]
+The ring $k[x_1,\dots,x_n]$ is an integral domain so reduced which implies that $\A_k^n$ is reduced. The scheme $\Proj_k^n$ is also reduced since it is the gluing of reduced schemes.
+\end{solution}
+
+\begin{solution}[5.2.D]
+Note that in the ring $k[x,y]_x$ we have $y=xy/x$ so the ideal $(y^2,xy)$ in $k[x,y]_x$ is just $(xy)$. In particular, by exercise 3.2.L (the proof of which did not use that fact that we were working over $\C$) we have
+\[\left(\frac{k[x,y]}{(y^2,xy)}\right)_x\cong\frac{k[x,y]_x}{(y^2,xy)k[x,y]_x}=\frac{k[x,y]_x}{(xy)k[x,y]_x}\cong\left(\frac{k[x,y]}{(xy)}\right)_x\cong k[x]_x.\]
+Now $k[x]$ is an integral domain so $k[x]_x$ is one too. We first show origin has a nonreduced stalk, and to do this it is enough to show that $y$ is non-zero in the stalk at the origin or in other words, $y\not\in (y^2,xy)k[x,y]_{(x,y)}$. Suppose it were, then we must have $y=y^2\cdot(f/g)$ where $f\in k[x,y]$ and $g\not\in(x,y)$. However, the only polynomials that are not in $(x,y)$ are the constants, so we are really solving $y=y^2\cdot f$ which is impossible since the degrees do not match.
+
+Now the only possible irreducible polynomials that divide both $y^2$ and $xy$ are $f(x,y)=cy$ where $c\in k$. Therefore, the primes take the form $(y)$ and $(y,f(x))$ for any irreducible $f\in k[x]$. Localizing at $(y)$ we see that $xy/x=y$ so $(y^2,xy)=(y)$ in $k[x,y]_{(y)}$ in particular,
+\[\left(\frac{k[x,y]}{(y^2,xy)}\right)_{(y)}\cong\left(\frac{k[x,y]}{(y)}\right)_{(y)}\cong k[x]_{(0)}=k(x)\]
+Now doing the same computations for the other primes, since $x\not\in (y,f(x))$ as long as $f(x)\neq x$, we find that
+\[\left(\frac{k[x,y]}{(y^2,xy)}\right)_{(y,f(x))}\cong\left(\frac{k[x,y]}{(y)}\right)_{(y,f(x))}\cong k[x]_{(f(x))}\]
+Now $k[x]$ is reduced and $f(x)$ is irreducible so this localization is also reduced.
+\end{solution}
+
+\begin{solution}[5.2.E]
+We follow the hint and show that the closure of any nonreduced point contains a closed point. Let $x\in X$ be a nonreduced point, then we claim that not only the closed points are nonreduced but all points $z\in\overline{\{x\}}$ are nonreduced. Let $U=\Spec A$ be an affine open subset containing $z$ hence also containing $x$, and let $\gothp_x\subset\gothp_z$ be the corresponding primes of $A$. Then it follows that
+\[\Orde_{X,z}=A_{\gothp_z}=(A_{\gothp_x})_{\gothp_z}=(\Orde_{X,x})_{\gothp_z}.\]
+Now note that localizations of reduced rings are reduced by the exact same proof given in exercise 5.2.B (we never used the fact that we were localizing at a prime) so $\Orde_{X,z}$ is reduced as it is the localization of the reduced ring $\Orde_{X,x}$. This now proves the desired result since if all closed points are reduced, then no other point can be nonreduced since this would give us a nonreduced closed point by the earlier discussion.
+\end{solution}
+
+\begin{solution}[5.2.F]
+Giving a finite affine cover $X=\bigcup_{i\in I} U_i$, we see that $f|_{U_i}$ lies in the nilradical of all $\Orde_X(U_i)$ so for each $i$ there exists $n_i\geq 0$ such that $f^{n_i}|_{U_i}=0$. Taking $N$ to be the maximum of all the $n_i$ then we see that $f^N|_{U_i}=0$ for all $i$, so by the identity axiom we conclude that $f^N=0$.
+
+Following the hint, let $X$ be this disjoint union of the $A_n$ for $n>1$. Then we claim that the tuple $f:=(\epsilon,\epsilon,\dots)$ is a function that vanishes at every point. Note that $(\epsilon)\in\Spec A_n$ is the only prime ideal of $A_n$ and $\Orde_{X,(\epsilon)}=\Orde_{A_n,(\epsilon)}$, the image of $f$ in this stalk is $\epsilon$ which is zero in the residue field of $\Orde_{A_n,(\epsilon)}$. However, there cannot exist an integer $m$ such that $f^m=0$ since this would mean that $\epsilon^m=0$ in all $A_n$ which is certainly not the case.
+\end{solution}
+
+\begin{solution}[5.2.G]
+If a scheme $X$ is integral then $\Orde_X(U)$ is reduced for all $U\subset X$ hence $X$ is reduced by exercise 5.2.B. Let $U,V\subset X$ be two non-empty opens and suppose for a contradiction that $U\cap V=\varnothing$, then it follows by the gluing axiom that any two $f\in\Orde_X(U)$ and $g\in\Orde_X(V)$ glue to a unique section $h_{fg}\in\Orde_X(U\cup V)$. In particular, we have an isomorphism of rings
+\[\Orde_X(U\cup V)\cong\Orde_X(U)\times\Orde_X(V).\]
+Now since $\Orde_X(U)$ and $\Orde_X(V)$ are integral domains, they are non-trivial rings so their product is not an integral domain which is a contradiction with the fact that $X$ is integral.
+
+Now suppose that $X$ is irreducible and reduced and let $f,g\in\Orde_X(U)$, with $U\subset X$ a non-empty open set, be such that $fg=0$. Then it follows that $f(x)\cdot g(x)=0$ for all $x\in U$, however since the residue field is integral we either have $f(x)=0$ or $g(x)=0$. Therefore, if we denote by $V_1$ the set of all points where $f$ vanish and $V_2$ the set of all points where $g$ vanish then we must have $U=V_1\cup V_2$. However, $V_1$ and $V_2$ are closed by exercise 4.3.F and since $X$ is irreducible then we must have either $U=V_1$ or $U=V_2$, without loss of generality assume that $U=V_1$. Now by exercise 5.2.A, we have a function on a reduced scheme that vanishes at all points of $U$, this implies that $f=0$ which shows that $\Orde_X(U)$ is integral.
+\end{solution}
+
+\begin{solution}[5.2.H]
+If $\Spec A$ is integral then $\Orde_A(\Spec A)=A$ is an integral domain so the only if direction is clear. Conversely, assuming that $A$ is integral, it is enough to show that $\Spec A$ is irreducible and reduced. Now by 5.2.A, $A$ is an integral domain hence reduced so $\Spec A$ is reduced. Then by exercise 3.6.C we have that $\Spec A$ is irreducible since $A$ is an integral domain.
+\end{solution}
+
+\begin{solution}[5.2.I]
+Note that $\eta\in\Spec A$ for all nonempty affine opens of $X$, and we note that
+\[\Spec A=X\cap\Spec A=\overline{\{\eta\}}^X\cap\Spec A=\overline{\{\eta\}}^{\Spec A}\]
+so $\eta$ is a generic point for $\Spec A$ as well. Next, since we have the equality of stalks $\Orde_{X,\eta}=\Orde_{\Spec A,\eta}$ and $A=\Orde_X(\Spec A)$ is integral, it suffices to assume that $X$ is an affine scheme.
+
+Now assume that $X=\Spec A$ is an affine integral scheme, then the generic point of $X$ is the prime ideal $(0)$ since $\overline{(0)}=V(0)=\Spec A$. Then we have the stalk
+\[\Orde_{X,(0)}=A_{(0)}=K(A).\]
+\end{solution}
+
+\begin{solution}[5.2.J]
+Let $U\subset X$ be open set and $\eta$ be the generic point of $X$, then if we can prove that the natural map $\Orde_X(U)\to\Orde_{X,\eta}$ is injective we would be done since this map factors through the restriction for any open $V\subset U$. Now since we can cover $U$ by affine opens, it suffices to check injectivity for only affine opens by the identity axiom. Indeed, suppose it is injective for all affine opens, then give a cover $U=\bigcup_{i\in I}U_i$ by affine opens. Then if $s\in \Orde_X(U)$ maps to $0$ in $\Orde_{X,\eta}$ we also have $s|_{U_i}$ maps to $0$, however by injectivity this means that $s|_{U_i}=0$ and by the identity axiom this implies that $s=0$ as desired. Now let $U=\Spec A$ be an affine open of $X$ then the natural map $\Orde_X(U)\to\Orde_{X,\eta}$ is precisely the canonical map $A\to K(A)$. This map is certainly injective since if $a/1=b/1$ then $a=b$ since $A$ is an integral domain.
+\end{solution}
+\newpage
+
+\subsection{The Affine Communication Lemma, and properties of schemes that can be checked "affine-locally"}
+
+\begin{solution}[5.3.A]
+Let $X$ be locally Noetherian and $X=\bigcup_{i\in I}\Spec A_i$ a cover by affine opens with $A_i$ Noetherian. Then the intersection $\Spec A_i\cap\Spec A_j$ is an open subset of either open so by exercise 3.6.U we can cover it by finitely many affine opens. Therefore, by exercise 5.1.H we see that $X$ is quasiseparated.
+\end{solution}
+
+\begin{solution}[5.3.B]
+Let $X$ be a Noetherian scheme, then we can just follow the proof of proposition 3.6.15 by instead working with the collection of nonempty closed subsets of $X$ that cannot be expressed as a finite union of irreducible components. We then find that this collection is empty by the exact same proof, and conclude that $X$ itself has finitely many irreducible components. Then by exercise 3.6.Q we know that every connected component is the union of irreducible components of $X$, and since there are finitely many irreducible components there are only finitely many ways to uniquely take unions of them.
+\end{solution}
+
+\begin{solution}[5.3.C]
+Let $X$ be a Notherian scheme that is integral, then $X$ is non-empty by definition and all stalks are integral since they are localizations of integral domains and all irreducible topological spaces are connected. 
+
+Conversely, assume that $X$ is non-empty, connected and all stalks are integral domains. Then $X$ is reduced since all stalks are integral domains hence reduced. Now note that since $X$ is Noetherian we can write it as a union of finitely many irreducible components,
+\[X=Z_1\cup\cdots\cup Z_n.\]
+Suppose for a contradiction that $n>1$ then at least one intersection $Z_i\cap Z_j$ must be non-empty since $X$ is connected, suppose without loss of generality that this is the case for $i=1$ and $j=2$. Now it remains to show that if $p\in Z_1\cap Z_2$ then $\Orde_{X,p}$ is not an integral domain. Let $\Spec A$ be an affine open containing $p$, and write $\mathfrak{p}$ for the corresponding prime of $A$. Then we have that $Z_1\cap \Spec A$ and $Z_2\cap\Spec A$ correspond to distinct irreducible components of $\Spec A$ hence there exists distinct minimal prime $\gothp_1,\gothp_1\subset A$ by exercise 3.7.G. It follows that $\gothp\supset\gothp_1,\gothp_2$ so they correspond to prime ideals in $A_{\gothp}$ but, since they were minimal in $A$ they stay minimal in $A_{\gothp}$ hence $\Spec A_{\gothp}$ is not irreducible which implies that $A_{\gothp}$ is not an integral domain, however this contradicts the fact that all stalks are integral domains so we must have $n=1$ which means $X$ is irreducible.
+\end{solution}
+
+\begin{solution}[5.3.D]
+\textbf{(a)} Note that all quasiprojective schemes are quasicompact, and are covered by open sets of the form $D_+(f)=\Spec((S_\bullet)_f)_0$ so it suffices to show that $((S_\bullet)_f)_0$ is a finitely generated $A$-algebra. We know by exercise 4.5.G that $S_\bullet$ is a finitely generated graded $A$-algebra, so let $x_1,\dots,x_n$ be a finite set of homogeneous generators with $\deg x_i=d_i$. If we now set $\deg f=d$ then it follows that the set
+\[S':=\left\{\frac{x_1^{e_1}\dots x_n^{e_n}}{f^n}:\sum_{i=1}^ne_id_i=nd\right\}\]
+generates $((S_\bullet)_f)_0$ as an $A$-algebra. It remains to show that finitely many of these are necessary. Indeed, consider the set
+\[S:=\left\{\frac{x_1^{e_1}\dots x_n^{e_n}}{f^n}:\sum_{i=1}^ne_id_i=nd, \ 0\leq e_i\leq d\right\},\]
+which we claim is a finite generating set for $((S_\bullet)_f)_0$. First of all it is finite because the upper bound on the $e_i$ necessarily puts an upper bound on $n$. Now let $x_1^{e_1}\cdots x_n^{e_n}/f^n$ be an arbitrary element of $S'$, if some $e_i>d$ then we can factor it as
+\[\frac{x_1^{e_1}\cdots x_n^{e_n}}{f^n}=\frac{x_i^{d}}{f^{d_i}}\cdot\frac{x_1^{e_1}\cdots x_i^{e_i-d}\cdots x_n^{e_n}}{f^{n-d_i}}.\]
+Notice that the left hand term in the product is in $S$ and the right hand term is in $S'$ since
+\[e_1d_1+\cdots+(e_i-d)d_i+\cdots+e_nd_n=nd-dd_i=(n-d_i)d.\]
+Therefore, we can keep factoring out terms like this until all $0\leq e_i\leq d$, but then it would be a product of elements in $S'$, which implies that $S'$ generates $((S_\bullet)_f)_0$ as an $A$-algebra. If $A$ is Noetherian then $((S_\bullet)_f)_0$ are all Noetherian since they are finitely generated $A$-algebras, so $X$ is Noetherian because it is quasicompact by assumption.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} If $U$ is an open subscheme of a projective $A$-scheme then we can go through the exact same proof as above, except we do not necessarily have quasicompactness of $U$. Now note that if $A$ is Noetherian, then $((S_\bullet)_f)_0$ are Noetherian so $\Projc S_\bullet$ is a Noetherian scheme since we only need finitely many as $S_+$ is always assumed to be finitely generated. Therefore, by exercise 3.6.U we see that $U$ is quasicompact as desired. We note that $\Spec A$ is a projective $A$ scheme for all rings $A$, and exercise 3.6.G(b) gives an open subset of $\Spec k[x_1,x_2,x_3,\dots]$ that is not quasicompact.
+\end{solution}
+
+\begin{solution}[5.3.E]
+\textbf{(a)} Note that $\Spec k[x_1,\dots,x_n]/I$ is an affine $k$-variety if and only if $R:=k[x_1,\dots,x_n]/I$ is reduced. Then suppose that $R$ is reduced, then $r^n\in I$ implies that $r=0$ in $R$ so $r\in I$, conversely if $I$ is radical and $r^n=0$ in $R$ then $r^n\in I$ which implies that $r\in I$, which means $r=0$ in $R$.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} Write $S_\bullet=k[x_0,\dots,x_n]/I$ then we need only show that $((S_\bullet)_f)_0$ is reduced for all $f\in S_+$. Suppose $(g/f^n)^m=0$ in $((S_\bullet)_f)_0$ then it follows that there is some $k\geq 0$ such that $f^kg^m=0$ in $S_\bullet$ and by multiplying both sides by an appropriate power of $f$ or $g$ we may write $(fg)^N=0$ for $N=\max(m,k)$. However, this implies that $(fg)^N\in I$ but since $I$ is radical we have $fg=0$ in $S_\bullet$ hence $g/f^n=0$ in $((S_\bullet)_f)_0$.
+\end{solution}
+
+\begin{solution}[5.3.F]
+Let $X$ be a locally finite type $k$-scheme and $x\in X$ a closed point, and since $X$ is locally of finite type there is an affine open subscheme of the form $U=\Spec k[x_1,\dots,x_n]/I$ that contains $x$. Now $x$ is also a closed point of $U$ so corresponds to a maximal ideal of $k[x_1,\dots,x_n]/I$ say $\mathfrak{m}$ then we have
+\[\Orde_{X,x}\cong\Orde_{U,x}=\frac{k[x_1,\dots,x_n]_{\mathfrak{m}}}{\mathfrak{m}k[x_1,\dots,x_n]_{\mathfrak{m}}}\cong\operatorname{Frac}\left(\frac{k[x_1,\dots,x_n]}{\mathfrak{m}}\right)=\frac{k[x_1,\dots,x_n]}{\mathfrak{m}}.\]
+The right hand side is a finite extension of $k$ by Hilbert's Nullstellensatz. Now let $x\in X$ be any point such that the residue field of the stalk at that point is a finite extension of $k$. Then it suffices to show that $x$ is a closed point of all affine opens in some open affine cover $\{U_i=\Spec A_i\}_{i\in I}$ of $X$ with $A_i$ a finitely generated $k$-algebra since
+\[\overline{\{x\}}^X=\bigcup_{i\in I}\overline{\{x\}}^X\cap U_i=\bigcup_{i\in I}\overline{\{x\}}^{U_i}=\bigcup_{i\in I}\{x\}=\{x\}.\]
+To that end, it suffices to show that if $\gothp\subset k[x_1,\dots,x_n]$ is a prime ideal such that
+\[F:=\operatorname{Frac}\left(\frac{k[x_1,\dots,x_n]}{\gothp}\right)\]
+is a finite extension of $k$ then $\gothp$ is maximal since this would show that any $x\in X$ for which the residue field is a finite extension of $k$ has to be closed in all affine opens $U_i$ that contain it. Now since $F$ is a finite extension of $k$, we have that $k[x_1,\dots,x_n]/\gothp$ is a finitely generated algebra over $k$ that is algebraic. We claim that it is a finite dimensional vector space over $k$.
+
+We prove this in generality. Let $A=F[x]$ be generated by a single algebraic element $x$, then $A\cong F[t]/(f(t))$ where $f$ is the minimal polynomial of $x$ over $F$. The degree of $f$ is finite since $x$ is algebraic, hence $F[t]/(f(t))$ is a finite dimensional vector space over $F$. Now suppose $B=F[x_1,\dots,x_{n-1}]$ is a finite dimensional vector space, then if $x_n$ is algebraic over $F$ it has a finite degree minimal polynomial. Then $B[x_n]$ is a finitely generated $B$-module, however by assumption $B$ is a finite dimensional vector space over $F$ so $B[x_n]$ is also finite dimensional over $F$. This proves the desired result.
+
+Now we have that $k[x_1,\dots,x_n]/\mathfrak{p}$ is a finite dimensional vector space over $k$, however it is an integral domain so it must also be a field which imlies that $\mathfrak{p}$ was maximal.
+
+It now remains to show the second part of the exercise. The previous part tells us that a point $x\in X$ is closed if and only if it is closed in a neighbourhood $U_i$ of $x$ that is of finite type over $k$ since the stalks on each match. Therefore, it suffices to show that the closed points of the affine scheme $Y:=\Spec k[x_1,\dots,x_n]/I$ are dense in $Y$. Write $A=\Orde_Y(Y)$ and let $D(f)$ be a non-empty basic open of $Y$, then $A_f$ is a non-zero ring so it contains a maximal ideal $\gothn$. Consider the natural map $\varphi:A\to A_f\to K$ where $K:=A_f/\gothn$ and let $\gothm=\ker\varphi\subset A$. Now $\gothm$ is a prime ideal so $A/\gothm$ is an integral domain that is squeezed between $k$ and $K$, however $K$ is a finitely generated $k$-algebra by Proposition 5.3.3 so by the Hilbert's Nullstellensatz it is a finite extension of fields. It follows that $A/\gothm$ is a field so $\gothm$ is a maximal ideal. Now $f\not\in\gothm$ since $f$ is a unit in $A_f$ so it cannot become zero in $K$, so we conclude that $\gothm\in D(f)$ so the closed points of $Y$ are dense.
+\end{solution}
+
+\begin{solution}[5.3.G]
+Note that the $A_{f_i}$ are flat $A$-modules so exactness of the sequence
+\[0\to I_{j-1}\to I_j\to I_j/I_{j-1}\to 0\]
+implies that $(I_j/I_{j-1})\otimes_AA_{f_i}\cong(I_j\otimes_AA_{f_i})/(I_{j-1}\otimes_AA_{f_i})=I_{i,j}/I_{i,j-1}$. Now following the hint if $M:=I_j/I_{j-1}\neq 0$ then injectiveness of (4.1.6.1) implies that $M_{f_i}\neq 0$ for some $i$. Then by the previous discussion we have that $M_{f_i}\cong I_{i,j}/I_{i,j-1}\neq 0$. Now suppose for a contradiction that the sequences $I_{i,1}\subset I_{i,2}\subset\cdots$ all stabilize at some common $N\geq 0$, then by assumption we can find an $M>N$ such that $I_M/I_{M-1}\neq 0$ but this implies that $I_{i,M}\neq I_{i,M-1}$ for some $i$, which contradicts the fact that the sequences stabalizes at $N$. We conclude that at least one of the $A_{f_i}$ cannot be Noetherian.
+\end{solution}
+
+\begin{solution}[5.3.H]
+    
+\end{solution}

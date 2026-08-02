@@ -1,0 +1,513 @@
+\section{Chapter 3 Exercises}
+
+\subsection{Toward schemes}
+
+\begin{solution}[3.1.A]
+Suppose $\pi$ pulls back smooth functions to smooth functions let $\dim X=n$ and $\dim Y=m$. Let $p\in X$ and $(U,\alpha)$ a chart around $p$ and $(V,\beta)$ a chart around $\pi(p)$. Then if we write $\beta=(\beta_1,\dots,\beta_m)$ then each $\beta_i\in\mathcal{O}_Y(V)$ so by assumption $\beta_i\circ\pi$ is smooth. This by definition implies that $\beta_i\circ\pi\circ\alpha^{-1}$ is smooth, and a function is smooth if and only if its coordinate functions are all smooth so $\beta\circ\pi\circ\alpha^{-1}$ is smooth.
+\end{solution}
+
+\begin{solution}[3.1.B]
+If $V\subset Y$ is an open neighbourhood of $q$ then $\pi^{-1}(V)$ is an open neighbourhood of $p$ so the first assertion is clear. Then for the second, we note that the pull-back is precomposition with $\pi$ and $\pi(p)=q$ so if $f$ vanishes at $q$ then $f\circ\pi$ vanishes at $p$.
+\end{solution}
+\newpage
+
+\subsection{The underlying set of an affine scheme}
+
+\begin{solution}[3.2.A]
+\textbf{(a)} Note that $(a+b\varepsilon)(a-b\varepsilon)=a^2-b^2\varepsilon^2=a^2$, so any ideal with $a+b\varepsilon$ with $a\neq 0$ is the whole ring. The zero ideal is not prime either since $\varepsilon^2=0$, so the only possible prime ideal candidate left is $(\varepsilon)$. Since every non-zero unital ring contains at least one maximal ideal and this is the only option for a prime ideal left, it must be a maximal (hence prime) ideal.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} The prime ideals of a localization are in bijection with those prime ideals of $k[x]$ with empty intersection with $k[x]\setminus(x)$. The prime ideals of $k[x]$ are of the form $(f)$ where $f$ is irreducible and the zero ideal $(0)$. If $(f)$ has empty intersection with $k[x]\setminus (x)$ then we must have $(f)\subset (x)$ but then $x\mid f$ which is impossible unless $f$ is some $k$-multiple of $x$ since $f$ is irreducible. It follows that the only prime ideals of $k[x]_{(x)}$ are those associated to $(0)$ and $(x)$.
+\end{solution}
+
+\begin{solution}[3.2.B]
+Let $h(x)=x^2+ax+b$ and $\alpha$ be one of its roots, define a map $\varphi:\R[X]\to\C$ by $f\mapsto f(\alpha)$. Since $h$ is irreducible, the kernel is the ideal $(x^2+ax+b)$ so $\R[X]/(x^2+ax+b)$ is isomorphic to the image of $\varphi$. It remains to show that $\varphi$ is surjective and for that it is enough to show that $1$ and $i$ are in the image. Firstly, $1$ is in the image since $h(x)+1\mapsto 1$. Then we note that $\alpha$ must be of the form $c+di$ with $d\neq 0$ since $h$ is irreducible. Now we want to find $a',b'\in\R$ such that $\alpha^2+a'\alpha+b'=i$. Expanding everything and comparing coefficients we find,
+\[a'=\frac{1-2cd}{d}, \ b'=d^2-c^2=\frac{c-2c^2d}{d}\]
+which is well-defined since $d\neq 0$. Therefore with this choice of $a'$ and $b'$ we observe that $i$ is indeed in the image as desired.
+\end{solution}
+
+\begin{solution}[3.2.C]
+As we said in exercise 3.2.A the prime ideals are $(0)$ and $(f)$ where $f$ is an irreducible polynomial. There is no neat way to list all the irreducible polynomials since $f$ can have an arbitrarily large degree, for example $x^{n}+2x^{n-1}+2x^{n-2}\cdots+2x+2$ is irreducible in $\Q$ by the Eisenstein criterion for all $n\geq 1$.
+\end{solution}
+
+\begin{solution}[3.2.D]
+We just need to show that $k[x]$ has infinitely many irreducible polynomials. Suppose that $f_1,\dots,f_n$ is a finite set of irreducible polynomials, then consider $f:=f_1\cdots f_n+1$. Since $k[x]$ is a UFD it must factor as $f=g_1\cdots g_m$ for irreducibles $g_i\in k[x]$. None of these $g_i$ are in the list $f_i$ since $f_i\nmid 1$ so we reach a contradiction.
+\end{solution}
+
+\begin{solution}[3.2.E]
+Let $\mathfrak{p}$ be a prime ideal in $\C[x,y]$ that is not principal, say $\mathfrak{p}=(f_1,\dots,f_n)$. Let $f\in\mathfrak{p}$ and write $f=uh_1\cdots h_m$ for irreducibles $h_i\in\C[x,y]$ and $u\in\C^*$. Then by primality, without loss of generality $h_1\in\mathfrak{p}$, if $h_1$ shared a common factor $d$ with all $f_i$ then we would have $\mathfrak{p}\subset(h_1)$ which would imply equaility which contradicts the fact that $\mathfrak{p}$ is not principal. Therefore, without loss of generality, we have that $h_1$ and $f_1$ do not share a common factor. For ease of notation we rename $f:=h_1$ and $g:=f_1$.
+
+Since $\gcd(f,g)=1$ and $\C(x)[y]$ is a Euclidean domain we can find coefficiency $x,y\in \C(x)$ such that $xf+yg=1$ then by cancelling out the denominators we find $x',y'\in\C[x]$ such that $x'f+y'g=h(x)$ for some $h\in\C[x]$. Now $\C$ is algebraically closed so we may write $h(x)=(x-\alpha_1)\cdots(x-\alpha_m)$ for some $\alpha_i\in\C$ and by primality of $\mathfrak{p}$ one of these factors must lie inside it, say $(x-\alpha)\in\mathfrak{p}$. We can now go through the exact same argument, just with the Euclidean domain $\C(y)[x]$ and find $(y-\beta)\in\mathfrak{p}$. We now note that $(x-\alpha,y-\beta)\subset\mathfrak{p}$ but $(x-\alpha,y-\beta)$ is maximal so we necessarily have equality.
+\end{solution}
+
+\begin{solution}[3.2.F]
+Let $\mathfrak{m}$ be a maximal ideal of $k[x_1,\dots,x_n]$ then by the Hilbert's Nullstellensatz $k[x_1,\dots,x_n]/\mathfrak{m}$ is a finite extension of $k$. However, since $k$ is algebraically closed all finite extensions of $k$ are themselves $k$ so we necessarily have $k[x_1,\dots,x_n]/\mathfrak{m}=k$. Now let $\pi:k[x_1,\dots,x_n]\to k$ be the quotient map and write $a_i=\pi(x_i)$. This implies that $x_i-a_i\in \mathfrak{m}$ for all $1\leq i\leq n$ so we have the inclusion $(x_1-a_1,\dots,x_n-a_n)\subset\mathfrak{m}$. Now since both are maximal ideals we necessarily have equality which proves the weak Nullstellensatz.
+\end{solution}
+
+\begin{solution}[3.2.G]
+Given $x\in A$, let $\pi_x:A\to A$ be the map $a\mapsto a\cdot x$. This is a linear map between two vector spaces of the same dimension so we need only show injectivity to show it is an isomorphism. To that end, let $a\in A$ be such that $a\cdot x=0$, then since $A$ is an integral domain we must have $a=0$ since $x\neq 0$ by assumption. It follows by surjectivity that there exists $y\in A$ such that $y\cdot x=1$ and $y$ is indeed the multiplicative inverse of $x$.
+\end{solution}
+
+\begin{solution}[3.2.H]
+The maximal ideals are $(x^2-2,x-y)$ and $(x^2-2,x+y)$ respectively. Their residue fields are both $\Q(\sqrt{2})$.
+\end{solution}
+
+\begin{solution}[3.2.I]
+\textbf{(a)} Note that $y-x^2$ vanishes at $(\pi,\pi^2)$ so the image is at least contained in $(y-x^2)$, however we claim that it is precisely this ideal. The polynomial $y-x^2$ is irreducible since for instance $2-x^2$ is irreducible so it is a prime ideal. Let $\varphi:\A_Q^2\to\C$ be the map $f\mapsto f(\pi,\pi^2)$ then $y-x^2\in\ker\varphi$. Let $f\in\ker\varphi$ then by viewing $f$ as a polynomial in $y$ we may write
+\[f(x,y)=q(x,y)(y-x^2)+r(x)\]
+for some polynomials $q$, $r$. Then plugging $(\pi,\pi^2)$ in we observe that $r(\pi)=0$ but $\pi$ is not algebraic so $r=0$ which implies that $f\in(y-x^2)$. It follows that indeed, $(y-x^2)$ is the image of $(\pi,\pi^2)$ under $\phi$.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} Due to the warning I will skip this for now.
+\end{solution}
+
+\begin{solution}[3.2.J]
+Let $\mathfrak{p}$ be a prime ideal of $A/I$, then $\phi^{-1}(\mathfrak{p})$ contains $I$ since $0\in\mathfrak{p}$. Let $a,b\in A$ such that $ab\in\phi^{-1}(\mathfrak{p})$ then $\phi(a)\phi(b)\in\mathfrak{p}$ so one of them lies in $\mathfrak{p}$ then by definition one of $a$ or $b$ is in $\phi^{-1}(\mathfrak{p})$. Conversely let $\mathfrak{p}$ be a prime ideal of $A$ that contains $I$, then we show that $\phi(\mathfrak{p})$ is prime. Let $a,b\in A/I$ such that $ab\in\phi(\mathfrak{p})$ take representative $a',b'\in A$ and $c'\in\mathfrak{p}$ for $a,b$ and $ab$ respectively. This implies that $a'b'-c'\in\ker\phi\subset\mathfrak{p}$ so $a'b'\in\mathfrak{p}$ which implies that either $a'$ or $b'$ is in $\mathfrak{p}$ and therefore either $a$ or $b$ is in $\phi(\mathfrak{p})$.
+
+For a surjective homomorphism we have $(\phi\circ\phi^{-1})(\mathfrak{p})=\mathfrak{p}$ so they are inverses in this direction. Conversely, we have $\mathfrak{p}\subset(\phi^{-1}\circ\phi)(\mathfrak{p})$ since this is true for any map of sets. Let $a\in(\phi^{-1}\circ\phi)(\mathfrak{p})$ then $\phi(a)\in\phi(\mathfrak{p})$ so there exists $p\in\mathfrak{p}$ such that $\phi(a)=\phi(p)$ so $a-p\in\ker\phi\subset\mathfrak{p}$ so $a\in\mathfrak{p}$ as desired.
+\end{solution}
+
+\begin{solution}[3.2.K]
+Let $\mathfrak{p}$ be a prime ideal of $A$ such that $\mathfrak{p}\cap S=\emptyset$ then we claim that $\mathfrak{p}S^{-1}A$ is a prime ideal of $S^{-1}A$. Let $a/s,b/t\in S^{-1}A$ be such that $ab/st\in\mathfrak{p}S^{-1}A$ then $ab/st=p/q$ for some $p\in\mathfrak{p}$ and $q\in S$. This implies the existence of $r\in S$ such that $r(abq-stp)=0$ in $A$. Therefore, $rabq=(rst)p\in\mathfrak{p}$ so one of $r,a,b,q$ is an elements of $\mathfrak{p}$. However, by assumption $r,q\in S$ which has empty intersection with $\mathfrak{p}$ so one of $a,b$ lie inside $\mathfrak{p}$ which shows that it is indeed a prime ideal. Conversely, let $\mathfrak{p}$ be a prime ideal of $S^{-1}A$ then we claim that $\mathfrak{p}\cap A$ is a prime ideal of $A$ where we consider $A$ as a subset of $S^{-1}A$ by the identification $a\mapsto a/1$. Indeed, let $a,b\in A$ be such that $ab/1\in \mathfrak{p}\cap A$ then either $a/1$ or $b/1$ lie inside $\mathfrak{p}$ so it is a prime ideal. It also has empty intersection with $S$ since if $s/1\in\mathfrak{p}$ then $1\in\mathfrak{p}$ so it would be the whole ring. These are clearly inverse operations so we get a bijection.
+\end{solution}
+
+\begin{solution}[3.2.L]
+Let $R=(\C[x,y]/(xy))_x$ and $S=\C[x]_x$ and define a map $\varphi:R\to S$ by $(f(x,y)+(xy))/x^n\mapsto f(x,0)/x^n$. This is well-defined since if $f(x,y)/x^n=g(x,y)/x^m$ then $f(x,y)x^m=g(x,y)x^n$ in $\C[x,y]/(xy)$ so $f(x,0)x^m=g(x,0)x^n$ in $\C[x]$ so $f(x,0)/x^n=g(x,0)/x^m$ in $\C[x]_x$ and the ideal $(xy)$ gets sent to $0$ so there is no issues there either.
+
+This is certainly surjective since $f(x)/x^n\in S$ can be considered an element of $R$ that is degree $0$ in $y$. Next if $f(x,y)/x^n$ is mapped to $0$, in other words $f(x,0)=0$ then every monomial in $f(x,y)$ has positive degree in $y$. If $f(x,y)$ has a term that only has $y$ then we can consider $xf(x,y)/x^{n+1}$ which is equal to $f(x,y)/x^n$ in $R$ and we have that $xf(x,y)\in(xy)$. We now have bijectivity, so an isomorphism.
+\end{solution}
+
+\begin{solution}[3.2.M]
+Same argument as in 3.2.J.
+\end{solution}
+
+\begin{solution}[3.2.N]
+\textbf{(a)} This is by definition since we chose $\phi^{-1}(\mathfrak{p})$ to be the prime ideal induced by the prime ideal $\mathfrak{p}\subset B$.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} We have $\phi^{-1}(\mathfrak{p})=\mathfrak{p}\cap B$ for a prime ideal $\mathfrak{p}$ of $S^{-1}B$ so the induced map is indeed the inclusion.
+\end{solution}
+
+\begin{solution}[3.2.O]
+The fiber of $a$ corresponds to the preimage of the prime ideal $(x-a)$ under the given map which we claim is $(y-a^2)$. Indeed, $y-a^2\mapsto x^2-a^2=(x+a)(x-a)\in(x-a)$ so $y-a^2\in\phi^{-1}(x-a)$ and since $y-a^2$ is maximal we get equality.
+\end{solution}
+
+\begin{solution}[3.2.P]
+\textbf{(a)} Let $\mathfrak{p}$ be a prime ideal of $k[x_1,\dots,x_n]/I$ then this corresponds to a prime ideal $\mathfrak{p}'$ of $k[x_1,\dots,x_n]$ that contains $I$. We then have $\phi^{-1}(\mathfrak{p'})\supset\phi^{-1}(I)\supset J$ so $\phi^{-1}(\mathfrak{p})$ is a prime ideal of $k[y_1,\dots,y_n]$ that contains $J$ meaning it corresponds to a prime ideal of the quotient.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} Note that $y_i-f_i(a_1,\dots,a_m)$ maps to $f_i(x_1,\dots,x_m)-f_i(a_1,\dots,a_m)$ which vanishes at $(a_1,\dots,a_m)$ so $f_i(x_1,\dots,x_m)-f_i(a_1,\dots,a_m)$ must lie inside the ideal $(x_1-a_1,\dots,x_m-a_m)$. Then we get equality by maximality of the prime ideal, similarly to exercise 3.2.O.
+\end{solution}
+
+\begin{solution}[3.2.Q]
+Primes of $\A_{\F_p}^n$ correspond to primes of $\Z[x_1,\dots,x_n]$ that contain $(p)$ which correspond to exactly those primes in the fiber $\pi^{-1}([(p)])$.
+\end{solution}
+
+\begin{solution}[3.2.R]
+\textbf{(a)} Every prime ideal contains all nilpotents since $a^n=0\in\mathfrak{p}$ implies that $a\in\mathfrak{p}$ by primality. Therefore those prime ideals of $B$ that contain $I$ is every prime of $B$.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} If $a^n=0$ then for any $b\in B$ we have that $(ab)^n=a^nb^n=0$.
+\end{solution}
+
+\begin{solution}[3.2.S]
+We already know that the nilradical is contained inside all prime ideals hence the intersection of all of them. Conversely, suppose that $x\not\in\mathfrak{N}(A)$ then we claim that $A_x$ is not the $0$-ring. If it were then for every $a\in A$ there would exist an $n\in\Z_{\geq 0}$ such that $ax^n=0$, in particular choosing $1\in A$ we see that $x$ would have to be nilpotent which it isnt. Prime ideals of $A_x$ are in bijection with prime ideals of $A$ with empty intersection with $\{1,x,x^2,\dots\}$ meaning if $A_x$ had a prime ideal then $x$ would not lie in the intersection of all prime ideals.
+
+To that end, we claim that every non-zero ring has a maximal ideal hence a prime ideal. Let $R$ be a ring and order the set of all proper ideals of $R$ ordered by inclusion, which we note is non-empty since we have the zero ideal. Let $I_1\subset I_2\subset I_3\subset\cdots$ be a chain of inclusions in this collection then consider the set $I:=\bigcup_j I_j$. Then clearly $I$ is an ideal and it is not the whole of $R$ so it is an upper bound for the chain, hence by Zorn's lemma there is a maximal element $\mathfrak{m}$ in the collection of all proper ideals. It is maximal with respect to inclusion so it is indeed a maximal ideal which shows that $A_x$ has at least one prime ideal.
+\end{solution}
+
+\begin{solution}[3.2.T]
+It is enough to show that the coefficient of $\varepsilon$ in $(x+\varepsilon)^n$ is equal to $nx^{n-1}$. To that end, by the binomial theorem we have,
+\[(x+\varepsilon)^n=\sum_{i=0}^n\binom{n}{i}x^{n-i}\varepsilon^i=x^n+\binom{n}{1}x^{n-1}\varepsilon=x^n+nx^{n-1}\varepsilon.\]
+\end{solution}
+\newpage
+
+\subsection{Visualizing schemes: Generic points}
+
+There are no exercises in this section.
+\newpage
+
+\subsection{The underlying topological space of an affine scheme}
+
+\begin{solution}[3.4.A]
+This is clear, notice that $xy$ and $yz$ are contained in the ideal $(y,z)$ so $(y,z)\in V(xy,yz)$.
+\end{solution}
+
+\begin{solution}[3.4.B]
+ Note that $V(S)\supset V((S))$ since if $\mathfrak{p}$ contains $(S)$ it certainly contains $S$. Conversely suppose that $\mathfrak{p}$ contains $S$, then let $r_1s_1+\cdots r_ns_n$ for $r_i\in R$ and $s_i\in S$ be an element of $(S)$, then each $r_is_i$ is an element of $\mathfrak{p}$ so their sum is also. It follows that $(S)\subset\mathfrak{p}$ and we get the other inclusion.
+\end{solution}
+
+\begin{solution}[3.4.C]
+\textbf{(a)} Note that $V(0)=\Spec A$ so $\Spec A\setminus V(0)=\varnothing$ is open, similarly $\varnothing=V(A)$ so $\Spec A\setminus V(A)=\Spec A$ is open.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} If $\mathfrak{p}$ contains all $I_i$ then it certainly contains the sum and conversely since $I_i\subset\sum_i I_i$ it follows that if it contains the sum it contains every $I_i$.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(c)} Without loss of generality suppose that $I_1\subset\mathfrak{p}$ then elements of $I_1I_2$ are sums of elements of the form $i_1i_2$ where $i_1\in I_1$ and $i_2\in I_2$. Each of these summands are elements of $I_1$ so $I_1I_2\subset I_1$ and the fact that $\mathfrak{p}\in V(I_1I_2)$ follows. Conversely suppose that $\mathfrak{p}$ contains $I_1I_2$ and assume that $\mathfrak{p}$ doesn't contain $I_1$, then there exists $i_1\in I_1$ such that $i_1\not\in\mathfrak{p}$, but then for every $i_2\in I_2$ the product $i_1i_2\in I_1I_2\subset\mathfrak{p}$ so by primality we have $i_2\in\mathfrak{p}$. It follows that $\mathfrak{p}\in V(I_2)$ as desired.
+\end{solution}
+
+\begin{solution}[3.4.D]
+Let $i\in\sqrt{I}$ with $i^n\in I$ then for any $r\in A$ we have $(ri)^n=r^ni^n\in I$ so $ri\in\sqrt{I}$ and if $i,j\in\sqrt{I}$ with then with a large enough $m$ we have $(i+j)^m$ so $i+j\in\sqrt{I}$ also. It follows that $\sqrt{I}$ is indeed an ideal.
+
+Since $I\subset\sqrt{I}$ we have $V(\sqrt{I})\subset V(I)$ and if $\mathfrak{p}$ contains $I$ then if $r^n\in I\subset\mathfrak{p}$ for some $r\in A$ then $r\in\mathfrak{p}$ by primality so we have the reverse inclusion.
+
+We have $\sqrt{I}\subset\sqrt{\sqrt{I}}$ and if $r\in\sqrt{\sqrt{I}}$ then there exists $n\in\Z_{\geq 0}$ such that $r^n\in\sqrt{I}$ which implies the existence of $m\in\Z_{\geq 0}$ such that $(r^n)^m=r^{mn}\in I$ which means that $r\in \sqrt{I}$ in the first place.
+
+Now prime ideals are radical since if $r^n\in\mathfrak{p}$ then $r$ must lie inside $\mathfrak{p}$ already by primality.
+\end{solution}
+
+\begin{solution}[3.4.E]
+Let $r\in\sqrt{\cap_{i=1}^nI_i}$ then $r^m\in \cap_{i=1}^nI_i$ for some $m$ so $r^m\in I_i$ for all $i$ which implies that $r\in \sqrt{I_i}$ for all $i$. Conversely let $r\in\cap_{i=1}^n\sqrt{I_i}$ then let $m$ be large enough so that $r^m\in I_i$ for all $i$. It follows that $r^m\in\cap_{i=1}^nI_i$ so $r\in\sqrt{\cap_{i=1}^nI_i}$.
+\end{solution}
+
+\begin{solution}[3.4.F]
+Let $A$ be a ring and $I\subset A$ an ideal and consider the ring $A/I$. Then by theorem 3.2.13 we have in $A/I$ that
+\[\sqrt{(0)}=\bigcap_{\mathfrak{p}\in\Spec(A/I)}\mathfrak{p}.\]
+The right hand side corresponds to the intersection of all ideals in $A$ that contains $I$ since the inverse image of an intersection is the intersection of the inverse images, so it remains to show that the left hand side corresponds to $\sqrt{I}$ under the bijection. To that end,
+we shall show that if $\varphi:A\to B$ is a ring homomorphism then $\sqrt{\varphi^{-1}(I)}=\varphi^{-1}(\sqrt{I})$. Let $r\in\sqrt{\varphi^{-1}(I)}$ then $r^n\in\varphi^{-1}(I)$ for some $n$ therefore $\varphi(r)^n\in I$ which implies that $\varphi(r)\in\sqrt{I}$ hence $r\in\varphi^{-1}(\sqrt{I})$. Conversely, let $r\in\varphi^{-1}(\sqrt{I})$ which implies the existence of an $n\in\Z_{\geq 0}$ such that $\varphi(r)^n\in I$ which implies that $r^n\in\varphi^{-1}(I)$ hence $r\in\sqrt{\varphi^{-1}(I)}$. It now follows that since $I=\varphi^{-1}(0)$ under the quotient map $\varphi:A\to A/I$ we have $\sqrt{I}=\sqrt{\varphi^{-1}(0)}=\varphi^{-1}(\sqrt{0})$ as desired.
+\end{solution}
+
+\begin{solution}[3.4.G]
+The polynomial ring $k[x]$ is a PID so the closed sets are $V(f)$ where $f$ is any polynomial in $k[x]$ and the open sets are the complements of these.
+\end{solution}
+
+\begin{solution}[3.4.H]
+Let $V(I)\subset\Spec B$ then we claim that $\pi^{-1}V(I)=V(\phi(I))$. Let $\mathfrak{p}\in\pi^{-1}V(I)$ then $\phi^{-1}(\mathfrak{p})\in V(I)$ or in other words $\phi(I)\subset\phi(\phi^{-1}(\mathfrak{p})\subset\mathfrak{p}$ so $\mathfrak{p}\in V(\phi(I))$. Conversely, let $\mathfrak{p}\in V(\phi(I))$ then $\phi^{-1}(\mathfrak{p})\supset\phi^{-1}(\phi(I))\supset I$ so $\phi^{-1}(\mathfrak{p})\in V(I)$ which is equivalent to saying $\mathfrak{p}\in\pi^{-1}V(I)$.
+\end{solution}
+
+\begin{solution}[3.4.I]
+\textbf{(a)} Note that $\Spec B/I$ contains is in bijection with all prime ideals that contain $I$ so of course under the inclusion $\Spec B/I\to\Spec B$ and $V(I)$ is certainly closed. Then we need to show that the subset $C:=\{\mathfrak{p}\in\Spec B:\mathfrak{p}\cap S=\varnothing\}\subset\Spec B$ is open and we claim that this is exactly the complement of $V(S)$. Let $\mathfrak{p}\in C$ then $\mathfrak{p}$ cannot contain $S$ so $\mathfrak{p}\not\in V(S)$, conversely let $\mathfrak{p}\not\in C$ then $f^n\in\mathfrak{p}$ for some $n$ so by primality $f\in\mathfrak{p}$ which implies that $\mathfrak{p}$ contains $V(S)$ which gives the reverse inclusion.
+
+Now for the next point we note that $\Q=S^{-1}\Z$ where $S=\Z\setminus\{0\}$ then prime ideals of $\Q$ under the identification correspond to prime ideals in $\Z$ that have empty intersection with $\Z\setminus\{0\}$ which could only be the $0$ ideal. It is not possible that $V(n)=\{(0)\}$ since $V(n)=\{(p_i)\}_i$ for all prime $p_i\mid n$. Simiarly, in order for $\{(0)\}=\Spec\Z\setminus V(n)$ for some $n$ we would need $p\mid n$ for every prime $p$ which is not possible.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} Let $J$ be an ideal of $\Spec B/I$ then $V(J)$ corresponds to the set $\{\mathfrak{p}\in\Spec B:\pi^{-1}(J)\subset\mathfrak{p}\}$ where $\pi$ is the quotient map. This set is precisely $V(\pi^{-1}(J))$ which is itself contained in $V(I)$ so this has the subspace topology. Next let $J$ be an ideal of $S^{-1}B$ then $V(J)$ corresponds to the set $\{\mathfrak{p}\in \Spec B: J\cap B\subset\mathfrak{p}, \ \mathfrak{p}\cap S=\varnothing\}$. This is precisely the set $V(J\cap B)\cap(\Spec B\setminus V(S))$ which is indeed the subspace topology.
+\end{solution}
+
+\begin{solution}[3.4.J]
+Suppose $f$ vanishes on $V(I)$ then $f\in\mathfrak{p}$ for all prime ideal $\mathfrak{p}$ containing $I$. Then by exercise 3.4.F we have that $f\in\sqrt{I}$. Conversely, if $f\in\sqrt{I}$ then $f$ is in every prime ideal that contains $I$ which implies it vanishes on $V(I)$.
+\end{solution}
+
+\begin{solution}[3.4.K]
+The topology on $\Spec k[x]_{(x)}$ is the subspace topology of $\Spec k[x]$ induced by the subset $\{(0),(x)\}$ by exercise 3.2.A. Apart from the obvious clopens being the whole space and the empty space, we have that $\{(0)\}$ is open and $\{(x)\}$ is closed. Note that $\{(0)\}$ is not closed since the only closed set that contains it is $V(0)$ but this also contains $(x)$. Additionally, the set $\{(x)\}$ is not open since any complement of $V(I)$ must also contain the zero ideal unless $I=(0)$ in which case the complement of $V(I)$ is empty.
+\end{solution}
+\newpage
+
+\subsection{A base of the Zariski topology on $\Spec A$: Distinguished open sets}
+
+\begin{solution}[3.5.A]
+Given a subset $S\subset A$ we claim that $\Spec A\setminus V(S)=\cup_{f\in S}D(f)$. Let $\mathfrak{p}\in \Spec A\setminus V(S)$ then $\mathfrak{p}$ doesn't contain $S$ so there exists an $f\in S$ such that $f\not\in\mathfrak{p}$ which is equivalent to saying that $\mathfrak{p}\in D(f)$. Conversely let $\mathfrak{p}\in\cup_{f\in S}D(f)$ then there exists $f\in S$ which does not lie in $\mathfrak{p}$ which implies that $\mathfrak{p}$ cannot contain $S$ hence lies in the complement of $V(S)$ as desired.
+\end{solution}
+
+\begin{solution}[3.5.B]
+Suppose $\cup_{i\in J}D(f_i)=\Spec A$ and we note that if the ideal $(\{f_i\}_{i\in J})$ is proper, then it is contained in some maximal ideal $\mathfrak{m}$. However, maximal ideals are prime ideals so by assumption $\mathfrak{m}$ lies inside $D(f_i)$ for some $i$ which implies that $f_i\not\in\mathfrak{m}$. This is a contradiction, so we must have that $(\{f_i\}_{i\in J})$ is the whole ring.
+
+Conversely, assume that $(\{f_i\}_{i\in J})=A$ and let $\mathfrak{p}\in\Spec A$ then it is not possible that $\mathfrak{p}$ contains every $f_i$ for then it would be the whole ring. Therefore, there exists an $f_i$ that is not contained in $\mathfrak{p}$ which implies that $\mathfrak{p}\in D(f_i)$ as desired.
+\end{solution}
+
+\begin{solution}[3.5.C]
+If $\cup_{j\in J}D(f_j)=\Spec A$ then we have $\sum_{k=1}^na_{j_k}f_{j_k}=1$ for some finite number of elements $j_1,\dots,j_n\in J$. Then going backwards again through 3.5.B we see that $\cup_{k=1}^nD(f_{j_k})=\Spec A$.
+\end{solution}
+
+\begin{solution}[3.5.D]
+This is an easy application of De Morgan's laws.
+\end{solution}
+
+\begin{solution}[3.5.E]
+Suppose $D(f)\subset D(g)$ then $V(g)\subset V(f)$, this means that every prime that contains $g$ also contains $f$. In particular, $f\in\cap_{\mathfrak{p}\in V(g)}\mathfrak{p}=\sqrt{(g)}$ so there exists an $n\in \Z_{\geq 0}$ such that $f^n\in (g)$. We can follow this line of reasoning backwards to get the other direction.
+
+Now if $f^n\in (g)$ then there is $a\in A$ such that $ag=f^n$ then we claim that $1/g=a/f^n$. Indeed, we compute $g\cdot 1/g=g\cdot a/f^n=1$. Conversely if $g$ is invertible in $A_f$ then there exists $a\in A$ and $n\in\Z_{\geq 0}$ such that $1/g=a/f^n$. This implies that there exists $m\in\Z_{\geq 0}$ such that $f^m(f^n-ag)=0$ or equivalently $f^{m+n}=(af^m)g$ which implies that $f^{m+n}\in(g)$. 
+\end{solution}
+
+\begin{solution}[3.5.F]
+If $D(f)=0$ then $V(f)=\Spec A$ which means every prime ideal contains $f$ which implies that $f$ is in the nilradical. Conversely, if $f$ is in the nilradical then every prime contains it hence $V(f)=\Spec A$.
+\end{solution}
+
+\begin{solution}[3.5.G]
+Let $f\in B$ and consider the open $D(f)$ and suppose this is non-empty, or in other words $f$ is not nilpotent by the previous exericse. Let $i:B\xhookrightarrow{}A$ be the injection then we consider the image of $D(i(f))$ in $\Spec B$, note that this is also nonempty since $i(f)$ being nilpotent implies that $f$ must be nilpotent by injectivity. Let $\mathfrak{p}\in D(i(f))$ then $i(f)\not\in\mathfrak{p}$ so $f\not\in i^{-1}\mathfrak{p}$ so we have $i^{-1}\mathfrak{p}\in D(f)$ which implies that the intersection of $D(f)$ with the image is non-empty.
+\end{solution}
+\newpage
+
+\subsection{Topological (and Noetherian) properties}
+
+\begin{solution}[3.6.A]
+It is enough to show this for $n=2$ by induction. We note that the prime ideals in a product $R:=A\times B$ are of the form $\mathfrak{p}_A\times B$ and $A\times\mathfrak{p}_B$ where $\mathfrak{p}_A$ and $\mathfrak{p}_B$ are prime ideals of $A$ and $B$ respectively. Now we define maps $\phi:\Spec A\coprod\Spec B\to\Spec R$ by sending a prime $\mathfrak{p}_A\subset A$ to $\mathfrak{p}_A\times B$ and a prime $\mathfrak{p}_B\subset B$ to $A\times\mathfrak{p}_B$. Conversely, we define a map $\psi:\Spec R\to\Spec A\coprod\Spec B$ by sending a prime of the form $\mathfrak{p}_A\times B$ to $\mathfrak{p}_A$ in $A$ and a prime of the form $A\times\mathfrak{p}_B$ to $\mathfrak{p}_B$ in $B$. It is clear that these maps are inverses so it remains to show that they are continuous.
+
+Let $(a,b)\in R$ then $\mathfrak{p}\in D(a,b)$ consists of all prime of the form $\mathfrak{p}_A\times B$ and $A\times\mathfrak{p}_B$ where $\mathfrak{p}_A\in D(a)$ and $\mathfrak{p}_B\in D(b)$. It follows that $\phi^{-1}D(a,b)\cap\Spec A= D(a)$ and $\phi^{-1}D(a,b)\cap\Spec B=D(b)$ which implies that $\phi$ is continuous. Now let $D(a)\subset\Spec A$ be a basic open, then its inverse image under $\psi$ is $D(a,1)$ and similarly the inverse image of $D(b)\subset\Spec B$ under $\psi$ is $D(1,b)$. It follows that $\psi$ is also continuous which implies that we do indeed have homeomorphisms.
+
+Finally we observe that the image of $\Spec A$ into $\Spec R$ consists of all primes of the form $\mathfrak{p}_A\times B$ which are precisely those primes $D(1,0)$ since all primes of the form $A\times\mathfrak{p}_B$ contain $(1,0)$. A similar argument follows for the open $D(0,1)$.
+\end{solution}
+
+\begin{solution}[3.6.B]
+\textbf{(a)} One of the equivalent notions of irreducibility is that any two open sets intersect, this is equivalent to every open set is dense.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} Suppose that $Z$ is irreducible and suppose there exists closed sets $C_1\cap\overline{Z}$ and $C_2\cap\overline{Z}$ of $\overline{Z}$ (with $C_1,C_2\subset X$ closed) such that $\overline{Z}=(C_1\cap\overline{Z})\cup(C_2\cap\overline{Z})$ then intersecting both sides with $Z$ we see that $Z=(C_1\cap Z)\cup(C_2\cap Z)$ so either $C_1\cap Z=Z$ or $C_2\cap Z=Z$. This implies that either $Z\subset C_1$ or $Z\subset C_2$ hence the closure $\overline{Z}$ lies in one of them, since both $C_i$ are closed, which implies the result.
+
+Conversely if $Z$ is reducible, say $Z=(C_1\cap Z)\cup(C_2\cap Z)$, then we observe that
+\[\overline{Z}=\overline{C_1\cap Z}\cup\overline{C_2\cap Z}\subset (C_1\cap\overline{Z})\cup(C_2\cap\overline{Z})\subset\overline{Z}.\]
+This implies that $\overline{Z}$ is reducible too.
+\end{solution}
+
+\begin{solution}[3.6.C]
+Since $V(I_1)\cup V(I_2)=V(I_1I_2)$, if $V(I_1)\cup V(I_2)=\Spec A$ then we necessarily have that $I_1I_2$ is the zero ideal since $(0)$ is prime in an integral domain. The only way that this is possible is if either $I_1$ or $I_2$ is the zero ideal, since there are no zero divisors, which implies that either $V(I_1)$ or $V(I_2)$ is $\Spec A$.
+\end{solution}
+
+\begin{solution}[3.6.D]
+Disconnectedness requires the union of two disjoint open sets to be the whole space, but any two opens in an irreducible space intersect so this is impossible.
+\end{solution}
+
+\begin{solution}[3.6.E]
+Consider the ring $A:=\C[x,y]/(xy)$ then define a map $\varphi:A\to \C[t]$ by $x\mapsto t$ and $y\mapsto 0$. This induces a map $\varphi^*:\Spec\C[t]\to\Spec A$ which we claim is a homeomorphism onto its image. The primes of $A$ are of the form $(x)$, $(y)$, $(x,y-b)$ and $(x-a,y)$ since all primes must contain $x$ or $y$, and similarly primes of $\C[t]$ are of the form $(t-c)$ which is sent to $(x-c,y)$ in $\Spec A$ and $(0)$ maps to $(y)$. Now we note that $\C[t]$ is connected by exercise 3.6.D, so this implies that $\{(y)\}\cup\{(x-c,y):c\in\C\}$ is connected since the continuous image of a connected set is connected. Similarly, by reversing the roles of $x$ and $y$ we see that $\{(x)\}\cup\{(x,y-c):c\in\C\}$ is connected. Note that these two sets have non-empty intersection $(x,y)$ and their union is $\Spec A$ so we conclude that $\Spec A$ is connected.
+
+However, using the exact same sets except written as $V(y)$ and $V(x)$ this time, we observer that $\Spec A=V(y)\cup V(x)$ but neither are the whole spectrum.
+\end{solution}
+
+\begin{solution}[3.6.F]
+\textbf{(a)} Write $R:=k[w,x,y,z]/I$ and define a ring homomorphism $\varphi:k[w,x,y,z]\to k[s,t]$ by $w\mapsto s^3$, $x\mapsto s^2t$, $y\mapsto st^2$ and $z\mapsto t^3$. We have the following:
+\[wz-xy\mapsto (s^3)(t^3)-(s^2t)(st^2)=(st)^3-(st)^3=0,\]
+\[wy-x^2\mapsto(s^3)(st^2)-s^4t^2=0,\]
+\[xz-y^2\mapsto(s^2t)(t^3)-s^2t^4=0.\]
+so we get an induced map $\psi:R\to k[s,t]$. It is enough to show that this is an injection, so that $R$ is isomorphic to a subring of $k[s,t]$. Since the images of $w,x,y,z$ all have the same degree, and all relations in $I$ respect the degree, it is enough to show that the restriction of $\psi$ to the degree $n$ piece of $R$ is injective. To that end, using the relations $wz=xy$, $wy=x^2$ and $xz=y^2$ in $R$ all monomials of degree $n$ take the form
+\[w^{n-i}z^i \ (0\leq i\leq n),\]
+\[w^{n-i-1}xz^i \ (0\leq i\leq n),\]
+\[w^{n-i-1}yz^i \ (0\leq i\leq n).\]
+Their images under $\psi$ are of the form
+\[s^{3n-3i}t^{3i} \ (0\leq i\leq n),\]
+\[s^{3n-3i-1}t^{3i+1} \ (0\leq i\leq n),\]
+\[s^{3n-3i-2}t^{3i+2} \ (0\leq i\leq n).\]
+Clearly none of these are the same so the restriction of $\psi$ to the degree $n$ part is injective, hence $\psi$ is injective. This shows that $R$ is isomorphic to a subring of $k[s,t]$ which is necessarily an integral domain.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} I believe that for any $2\times n$ matrix of the given form, the ideal will also preserve degree and so we can do an almost identical argument just with a degree different from three.
+\end{solution}
+
+\begin{solution}[3.6.G]
+\textbf{(a)} Let $\Spec A=\cup_{i\in I} U_i$ be an open cover, then since $D(f)$ is a bases this gives an open cover $\Spec A=\cup_{j\in J}D(f_j)$. Then by exercise 3.5.C there exists a finite subset $J'\subset J$ such that $\Spec A=\cup_{j\in J'}D(f_j)$. Now for every $j$ get $U_j$ be the open that contains $D(f_j)$ (which exists since the $D(f_j)$ for $j\in J$ are the basic opens that build the each $U_i$ by choice) then we have $\Spec A=\cup_{j\in J'}U_j$ is a finite subcover.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} Following the hint, let $A=k[x_1,x_2,x_3,\dots]$ and $\mathfrak{m}=(x_1,x_2,\dots)$ then we consider the complement of $V(\mathfrak{m})$ which we call $D(\mathfrak{m})$. Then $D(\mathfrak{m})$ consists of all primes $\mathfrak{p}\in\Spec A$ that do not contain $\mathfrak{m}$, in other words every prime ideal except $\mathfrak{m}$ itself since it is maximal. Now a prime $\mathfrak{p}\in D(\mathfrak{m})$ means that there exists some $x_i$ such that $x_i\not\in \mathfrak{p_i}$ so $\mathfrak{p}\in D(x_i)$. Therefore, we have the open cover
+\[D(\mathfrak{m})=\bigcup_{i\in I}D(x_i).\]
+If finitely many covered $D(\mathfrak{m})$ say
+\[D(\mathfrak{m})= D(x_{i_1})\cup\cdots\cup D(x_{i_n}).\]
+Then $\mathfrak{p}=(x_{i_1},\dots,x_{i_n})$ is a prime ideal which is in $D(\mathfrak{m})$ since it certainly doesn't contain $\mathfrak{m}$. However, it does not lie in any $D(x_{i_j})$ since $x_{i_j}\in\mathfrak{p}$ for all $1\leq j\leq n$. We conclude that $D(\mathfrak{m})$ is not quaiscompact.
+\end{solution}
+
+\begin{solution}
+\textbf{(a)} Suppose $X=\cup_{i\in I}Y_i$ where each $Y_i$ is quasicompact and $I$ is finite. Then if $\{U_j\}_{j\in J}$ is an open covering of $X$, then $\{U_j\cap Y_i\}_{j\in J}$ is an open covering of each $Y_i$. It follows that we can find a finite subcover $\{U_j\cap Y_i\}_{j\in J_i}$ for each $i$, then the union $J':=\cup_{i\in I}J_i$ is finite and $\{U_j\}_{j\in J'}$ is a finite subcover.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} Let $Z\subset X$ be a closed subset of the quasicompact space $X$ and suppose that $\{U_i\cap Z\}_{i\in I}$ is an open covering of $Z$ with each $U_i$ open in $X$. Then $\{U_i\}_{i\in I}\cup\{X\setminus Z\}$ is an open covering of $X$ so we get a finite subcover $\{U_i\}_{i\in I'}\cup\{X\setminus Z\}$. It follows that
+\[Z=X\cap Z=\left(\bigcup_{i\in I'}U_i\cap Z\right)\cup(X\setminus Z)\cap Z=\bigcup_{i\in I'}U_i\cap Z.\]
+Therefore, we conclude that $\{U_i\cap Z\}_{i\in I'}$ is a finite subcover.
+\end{solution}
+
+\begin{solution}[3.6.I]
+Let $\mathfrak{p}\in\Spec A$ be a closed point, then it follows that $\{\mathfrak{p}\}=V(I)$ for some ideal $I\subset A$. If $\mathfrak{p}$ were not maximal, then it must be contained in some maximal ideal but then this maximal ideal would also be an element of $V(I)$ so this is not possible.
+\end{solution}
+
+\begin{solution}[3.6.J]
+\textbf{(a)} Let $f\in A$ be such that $D(f)$ is non-empty then $A_f$ is non-empty has so has a maximal ideal $\mathfrak{m}$. Now if we can show that $\mathfrak{p}:=\mathfrak{m}\cap A$ is maximal in $A$ then we would be done since $f\not\in\mathfrak{p}$ so $\mathfrak{p}\in D(f)$ which would imply that the closed points are dense. Now we consider the natural map $A\to A_f/\mathfrak{m}$ its kernel is precisely $\mathfrak{p}$ so we get an injection $A/\mathfrak{p}\xhookrightarrow{}A_f/\mathfrak{m}$. Then since $A/\mathfrak{p}$ injects into a finite extension of $k$ every element of $A/\mathfrak{p}$ is algebraic over $k$, and it is also an integral domain since $\mathfrak{p}$ is prime. It follows that $A/\mathfrak{p}$ is a field since algebraic over $k$ plus integral domain implies it is a field, hence $\mathfrak{p}$ is indeed a maximal ideal as desired.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} The ring $\C[x]_{(x)}$ is not a finitely generated $\C$-algebra since all elements are of the form $f(x)/g(x)$ with $g(x)\neq 0$ and it is not possible to hit all of them with a finite number of rational functions of this form since the possiblities for roots of $g(x)$ are infinite. The only maximal ideal of $\C[x]_{(x)}$ is $(x)$ and it certainly does not intersect with the open $\{(0)\}$.
+\end{solution}
+
+\begin{solution}[3.6.K]
+Let $f$ and $g$ be different functions on $X$ then consider $D(f-g)$, it consists of all primes $\mathfrak{p}$ such that $f-g\not\in\mathfrak{p}$, in other words $f-g$ is non-zero at $\mathfrak{p}$. This open is not empty since we assumed that $f$ and $g$ are different functions, so by the discussion of 3.2.14 there exists at least one prime such that $f-g\not\in\mathfrak{p}$. Now by exercise 3.6.J there exists a closed point $\mathfrak{m}\in D(f)$ which means $f-g$ evaluated at $\mathfrak{m}$ is non-zero. 
+
+If $f$ and $g$ are as above and were equal at all closed points $\mathfrak{m}$ then the discussion above would be a contradiction, meaning $f$ and $g$ must evaluate to different values at, at least one closed point $\mathfrak{m}$.
+\end{solution}
+
+\begin{solution}[3.6.L]
+If $[\mathfrak{q}]$ is a specialization of $[\mathfrak{p}]$ then $\mathfrak{q}\in\overline{\{[\mathfrak{p}]\}}\subset V(\mathfrak{p})$ so by definition $\mathfrak{p}\subset\mathfrak{q}$. Conversely, if $[\mathfrak{q}]$ is not a specialization of $[\mathfrak{p}]$ then $\mathfrak{q}\not\in V(\mathfrak{p})$ which means that $\mathfrak{p}\not\subset\mathfrak{q}$.
+
+Then for the other statement, by definition of the closure we have $\overline{\{[\mathfrak{p}]\}}\subset V(\mathfrak{p})$ and the converse is shown by the previous discussion.
+\end{solution}
+
+\begin{solution}[3.6.M]
+The polynomial $y-x^2$ is irreducible so $(y-x^2)$ is prime, hence by exercise 3.6.L we have that $\overline{\{[(y-x^2)]\}}=V(y-x^2)$.
+\end{solution}
+
+\begin{solution}[3.6.N]
+We have by definition that $q\in\overline{\{p\}}$ then by definition of the closure, every open of $q$ contains $p$. Similarly, if $r\not\in\overline{\{p\}}$ then there must exist an open neighborhood of $r$ not containing $p$ otherwise it would be a limit point of $\{p\}$.
+\end{solution}
+
+\begin{solution}[3.6.O]
+We first note that for any point $p\in X$ the set $\{p\}$ is trivially irreducible. Let $S:=\{K\subset X:p\in K, \ K \text{ is irreducible}\}$ ordered by inclusion which is non-empty by our previous remark. Let $K_1\subset K_2\subset\cdots$ be a chain, then we claim that $K:=\cup_{i\geq 1}K_i$ is irreducible. Let $U\cap K$, $V\cap K$ be non-empty sets such that $U,V\subset X$ are open, so that $U\cap K$ and $V\cap K$ are open in $K$ with respect to the subspace topology. Then necessarily there exists an $i\geq 1$ such that $U\cap K_i$ and $V\cap K_i$ are non-empty, so their intersection is non-empty by irreducibility of $K_i$ hence $U\cap V\cap K$ is also non-empty. We conclude that $K$ is irreducible. It then follows by Zorn's lemma that there is a maximal element of this collection of irreducibles. This maximal element is an irreducible component for if it were contained in another irreducible set then it would not be a maximal element of $S$.
+\end{solution}
+
+\begin{solution}[3.6.P]
+Let $X=\Spec\C[x,y]$ and
+\[V(I_1)\supset V(I_2)\supset\cdots\supset V(I_n)\supset\cdots\]
+be a chain of closed subsets. By the remark 3.4.5, closed subsets of $X$ correspond to the entire space, or a finite number of curves and one-dimensional points. Without loss of generality, assume that $V(I_1)$ is not the whole space, then it obeys this finiteness condition. Then if this chain doesn't stabalize, there is another $V(I_j)$ that has at least one less curve or one-diemsnional point than $V(I_1)$. However, since $V(I_1)$ only has finitely many of these curves and one-dimensional points, this cannot continue forever and eventually we would necessarily reach the empty set or stablize at some $V(I_j)$.
+\end{solution}
+
+\begin{solution}[3.6.Q]
+Let $C$ be a connected component of $X$ and $x\in C$ and let $I$ be an irreducible component containing $x$, we remark that $I$ is connected. Then we note that $x\in I\cap C$ so $I\cup C$ is connected so by maximality we must have $I\cup C=C$ or equivalently $I\subset C$. It now follows that $C$ is the union of all irreducible components that have a non-empty intersection with it.
+
+Let $K\subset X$ be clopen and let $C_k$ be the connected component of $X$ that contains $k\in K$, then we claim that $K=\cup_{k\in K}C_k$. It is clear that $K$ is contained inside this union, conversely let $k\in K$ then we want to show that $C_k\subset K$. We note that $C_k=(C_k\cap K)\cup(C_k\cap (X\setminus K))$ and since $K$ is clopen both of these are open so by connectedness we must have either $C_k\cap K=\varnothing$ or $C_k\cap(X\setminus K)=\varnothing$. However, $x\in C_k\cap K$ so we must have $C_k\cap K=C_k$ hence $C_k\subset K$ as desired.
+
+Let $S$ be the collection of closed subsets of $X$ that have infinitely many irreducible components. If $S$ is non-empty, there is a minimal element $K\in S$ since $X$ is noetherian. Now since $K$ has infinitely many irreducible components, it itself is not irreducible so we may write $K=K'\cup K''$  for proper closed subset $K',K''\subset K$. Now $K'=\cup_{i\in I}Z_i$ and $K''=\cup_{j\in J}Z_j$ are both finite unions of irreducible components. Now the $Z_i$ and $Z_j$ are irreducible in $K$ so they are each contained in an irreducible component $Z_i\subset Z_i'$ and $Z_j\subset Z_j'$ of $K$ and we have $K=(\cup_{i\in I}Z_i')\cup(\cup_{j\in J}Z_j')$. Let $Z\subset K$ be another irreducible component then
+\[Z=(\cup_{i\in I}Z_i'\cap Z)\cup(\cup_{j\in J}Z_j'\cap Z)\]
+is a finite union of closed sets hence by irreducibility we have $Z=Z_k'\cap Z$ for some $k\in I\cup J$ which implies that $Z\subset Z_k'$ but by maximality we have equality. Therefore the collection of all $Z_i'$ and $Z_j'$ is a complete collection of all irreducible components of $K$ which is finite, contradicting that $K\in S$. We conclude that $S$ is empty, hence in particular we find that $X$ itself has finitely many irreducible components which implies finitely many connected components by the first part of this exercise.
+
+Now to conclude the exercise, it is enough to show that any connected components $C\subset X$ is clopen since taking finite unions of clopen sets remain clopen. To that end we already know that $C$ is closed, since closures of connected sets are connected and $X\setminus C$ is the union of all other connected components since they are disjoint. We know that connected components are closed, and we have finitely many of them, so $X\setminus C$ is closed hence $C$ is open.
+\end{solution}
+
+\begin{solution}[3.6.R]
+Let
+\[(a_1)\subset(a_2)\subset(a_3)\subset\cdots\]
+be an ascending chain of ideals in a PID $R$. Note that $I=\cup_{i\geq 1}(a_i)$ is an ideal of $R$ so we have that $I=(a)$ for some $a\in R$ which implies that $a\in (a_n)$ for some $n\geq 1$. It now follows that $I\subset(a_n)\subset I$ so $I=(a_n)$ and the same follows for all $i\geq n$ since $a\in (a_i)$ for $i\geq n$. Therefore the chain stabalizes to $(a_n)$ and $R$ is therefore Noetherian.
+\end{solution}
+
+\begin{solution}[3.6.S]
+Suppose that $A$ is Noetherian and let $I\subset A$ be an ideal. Let
+\[(a_1)\subset (a_1,a_2)\subset (a_1,a_2,a_3)\subset\cdots\]
+be a chain of ideals where $a_i\in I$ are different for all $i\geq 1$. Then since $A$ is Noetherian, this stabalizes at some $(a_1,\dots,a_n)$. Writing $I_i=(a_1,\dots,a_i)$ then we observe that $I=\cup_{i\geq 1}I_i$ but $I_i=I_n$ for all $i\geq n$ so $I=\cup_{1\leq i\leq n}I_i=I_n$ since $I_i\subset I_n$ for $1\leq i\leq n$. We conclude that $I$ is finitely generated.
+
+Conversely, suppose that every ideal of $A$ is finitely generated. Let
+\[I_1\subset I_2\subset I_3\subset\cdots\]
+be an ascending chain of ideals. Note that $I=\cup_{i\geq 1}I_i$ is an ideal of $A$ hence it is finitely generated, say $I=(a_1,\dots,a_n)$. Now there exists some $I_k$ in the chain that contains all $a_1,\dots,a_n$. Now for every $n\geq k$ we have that $I_n$ contains $a_1,\dots,a_n$ which implies that $I\subset I_n\subset I$ so $I_n=I$. We conclude that the chain stabalizes after $I_k$ hence $A$ is Noetherian.
+\end{solution}
+
+\begin{solution}[3.6.T]
+Let
+\[V(I_1)\supset V(I_2)\supset V(I_3)\supset\cdots\]
+be a descending chain of closed sets of $\Spec A$. Now we note that
+\[S_1:=I_1\subset S_2:=I_1+ I_2\subset S_3:=I_1+ I_2+ I_3\subset\cdots\]
+is an ascending chain of ideals of $A$ so it must stabalize at some point, say $S_N$. We now observe that for any $k\geq 0$ we have
+\[V(I_N)=\bigcap_{i=1}^NV(I_i)=V(S_N)=V(S_{N+k})=\bigcap_{i=1}^{N+k}V(I_i)=V(I_{N+k}).\]
+Therefore the descending chain of closed sets of $\Spec A$ also stabalizes at $N$.
+\end{solution}
+
+\begin{solution}[3.6.U]
+Let $X$ be a Noetherian topological space and $U\subset X$ open with an open covering $U\subset\cup_{i\in I}U_i$ by opens of $X$. Consider the set, $S$, of all finite unions of elements of this open cover of $U$. Since $X$ is Noetherian $S$ contains a maximal element $M$ which we note is a finite union of elements in the open covering. Suppose for a contradiction that we can find some $x\in U\setminus M$ then $x\in U_a$ for some $a\in A$ but then $M\cup U_a$ is an element of $S$ that is larger than $M$ which contradicts maximality. We conclude that $U\subset M$ as desired.
+\end{solution}
+
+\begin{solution}[3.6.V]
+Given a set of elements $m_1,\dots,m_n\in M$ we write $\langle m_1,\dots,m_n\rangle$ for the submodule generated by the elements. Let $N\subset M$ be a submodule and consider the ascending chain of submodules
+\[N_1:=\langle n_1\rangle\subset N_2:=\langle n_1,n_2\rangle\subset N_3:=\langle n_1,n_2,n_3\rangle\subset\cdots\]
+where each $n_i\in N$. The union of all $N_i$ (which is easy to see that it is a module) is itself $N$ by construction, however since $M$ is Noetherian this chain stabalizes at some $N_k$ which implies that
+\[N=\bigcup_{i=1}^{\infty}N_i=\bigcup_{i=1}^{k}N_k=N_k.\]
+We conclude that $N$ is finite generated.
+\end{solution}
+
+\begin{solution}[3.6.W]
+Write $\phi:M'\to M$ and $\psi:M\to M''$ for the maps. Suppose that $M'$ and $M''$ are Noetherian, and let
+\[N_1\subset N_2\subset N_3\subset\cdots\]
+be an ascending chain of submodules of $M$. Then we get two ascending chains of submodules in $M'$ and $M''$:
+\[\phi^{-1}(N_1)\subset\phi^{-1}(N_2)\subset\phi^{-1}(N_3)\subset\cdots\]
+\[\psi(N_1)\subset\psi(N_2)\subset\psi(N_3)\subset\cdots\]
+Without loss of generality we may assume that they both stabalize at $N_k$ by taking the largest $k$ out of the point where they each stabalize. Now take $x\in N_{k+1}$ then $\psi(x)\in\psi(N_{k+1})=\psi(N_k)$ so there exists $y\in N_k$ such that $\psi(x)=\psi(y)$ which implies that $x-y\in\ker\psi=\im\phi$. This implies that 
+\[x-y\in N_{k+1}\cap\im\phi=\phi(\phi^{-1}(N_{k+1}))=\phi(\phi^{-1}(N_k))=N_k\cap\im\phi.\]
+This implies that $x\in N_k$ since $y\in N_k$ which implies that $N_k=N_{k+1}$ and we can continue this argument for all other $N_i$ for $i\geq k$ so the chain stabalizes at $k$ also.
+
+Now suppose that $M$ is Noetherian. Let
+\[N_1\subset N_2\subset N_3\subset\cdots\]
+be an ascending chain of submodules of $M''$. Then this translates to an ascending chain
+\[\psi^{-1}(N_1)\subset\psi^{-1}(N_2)\subset\psi^{-1}(N_3)\subset\cdots\]
+which stabalizes at some $N_k$. Since $\psi$ is surjective we have $\psi(\psi^{-1}(S))=S$ for any $S\subset M''$ which also applies to each $N_i$ implying that the chain in $M''$ also stabalizes at $N_k$. Similarly, we can take the image of a chain in $M'$ and since $\phi^{-1}(\phi(S))=S$ for any $S\subset M'$ we can also do an identical argument to the above.
+\end{solution}
+
+\begin{solution}[3.6.X]
+Let $\pi:A^{\oplus n}\to A$ be the projection onto the first coordinate which is clearly surjective. This give an exact sequence
+\[0\to A^{\oplus (n-1)}\to A^{\oplus n}\to A\to 0.\]
+Therefore Noetherianness of $A^{\oplus n}$ reduces to showing Noetherianness of $A^{\oplus(n-1)}$ by exercise 3.6.W. We can continue until we get an exact sequence
+\[0\to A\to A^{\oplus 2}\to A\to 0\]
+which by exercise 3.6.W implies that $A^{\oplus 2}$ is Noetherian hence $A^{\oplus n}$ for all $n$.
+\end{solution}
+
+\begin{solution}[3.6.Y]
+If $M$ is a finitely generated $A$-module then $M\cong A^{\oplus n}/N$ for some $n\geq 0$ and $N\subset A^n$ a submodule. We already know that $A^{\oplus n}$ is Noetherian by exercise 3.6.X so it remains to show that quotients of Noetherian modules are Noetherian.
+
+To that end let $M$ be a Noetherian $R$-module and $N\subset M$ a submodule. Using an almost identical argument to the case of ideals, submodules of $M/N$ are of the form $K/N$ where $K$ is a submodule of $M$ that contains $N$. In particular, if
+\[K_1/N\subset K_2/N\subset K_3/N\subset\cdots\]
+is an ascending chain of submodules of $M/N$ then we get an ascending chain
+\[K_1\subset K_2\subset K_3\subset\cdots\]
+of submodules of $M$ which implies that this stabalizes at some point, hence the original chain must also stabalize at some point.
+\end{solution}
+\newpage
+
+\subsection{The function $I(\cdot)$, taking subsets of $\Spec A$ to ideals of $A$.}
+
+\begin{solution}[3.7.A]
+Filling in the definition we find that
+\[I(S)=(y)\cap(x,y-1)=(xy,y^2-y)\]
+The last equality is because $(y)$ and $(x,y-1)$ are comaximal so the product is the intersection.
+\end{solution}
+
+\begin{solution}[3.7.B]
+The three axes are given by the prime ideals $(x,y)$, $(x,z)$, $(y,z)$. Then claim that
+\[I(S)=(x,y)\cap(x,z)\cap(y,z)=(xy,xz,yz).\]
+Indeed, if $f\in I(S)$ then there are three options for it to be in all three prime ideals. First, $f$ can be divisible by $x$ and $y$ or $xy$. Second, $f$ can be divisible by $y$ and $z$. Lastly, $f$ can be divisible by $x$ and $z$ or $xz$. All other combinations will just be repeats of these three, now this only shows that $I(S)$ is contained in the right hand side but the other direction is easy to see by just going backwards through the previous discussion.
+\end{solution}
+
+\begin{solution}[3.7.C]
+By definition $V(I(S))$ contains $S$ but $V(I(S))$ is closed so it also contains $\overline{S}$. Conversely, since $\overline{S}$ is closed we may write $\overline{S}=V(J)$ for some ideal $J$ of $A$. It then follows that $J\subset I(S)$ since $S\subset V(J)$ hence $\overline{S}=V(J)\supset V(I(S))$ which proves the other direction.
+\end{solution}
+
+\begin{solution}
+By 3.4.J we have that $f$ vanishes on $V(J)$ if and only if $f\in\sqrt{J}$. In other words, $f\in I(V(J))$ if and only if $f\in\sqrt{J}$.
+\end{solution}
+
+\begin{solution}[3.7.E]
+This is equivalent to finding an element of $\sqrt{J}\setminus J$ by exercise 3.7.D. Indeed, we note that $x\in\sqrt{J}$ since $x^2=(x^2+y^2-1)-(y+1)(y-1)$. However, $x\not\in J$ if it were then we could write
+\[x=f(x,y)(x^2+y^2-1)+g(x,y)(y-1).\]
+Substituting $y=1$ gives $x=f(x,1)x^2$ which is impossible since the degrees do not match.
+\end{solution}
+
+\begin{solution}[3.7.F]
+Since $V$ and $I$ are bijections on the level of closed subsets and radical ideals, it is enough to show that $V$ and $I$ map irreducible closed sets to prime ideals, and vice versa.
+
+To that end, suppose $I(S)$ is not prime with $S\subset\Spec A$ closed, and let $f,g\in A\setminus I(S)$ with $fg\in I(S)$. We now have
+\begin{align*}
+    V(I(S),f)\cup V(I(S),g)&=\{\mathfrak{p}\in\Spec A:(I(S),f)\subset\mathfrak{p}\lor(I(S),g)\subset\mathfrak{p}\}\\
+    &=\{\mathfrak{p}\in\Spec A:I(S)\subset\mathfrak{p}\land fg\in\mathfrak{p}\}\\
+    &=V(I(S))\\
+    &=S.
+\end{align*}
+Now $V(I(S),f)$ and $V(I(S),g)$ are both not equal to $S$ itself since $f$ and $g$ come from outside $I(S)$ which is equivalent to saying that not all primes of $S$ contain $f$ and $g$. We conclude that $S$ is reducible.
+
+Next assume that $V(I)$ is reducible for some radical ideal $I\subset A$. Write $V(I)=V_1\cup V_2$ for some closed subsets $V_1,V_2\subset\Spec A$ that are neither the whole of $V(I)$. We now note that
+\[I=I(V(I))=I(V_1\cup V_2)\subsetneq I(V_i)\]
+for $i=1,2$ since $I$ is a bijection and $V(I)$ and $V_i$ are different sets by assumption. Now take $f_i\in I(V_i)\setminus I$ then $V(f_i)\supset V_i$ hence
+\[V(f_1f_2)=V(f_1)\cup V(f_2)\supset V_1\cup V_2=V(I)\]
+which implies that $f_1f_2\in I$ which means it is not prime.
+\end{solution}
+
+\begin{solution}[3.7.G]
+Irreducible components are maximal irreducible sets, which under the bijection of exercise 3.7.F necessarily become minimal primes and vice versa. Then for the next part, if $\Spec A$ is irreducible then itself is the only irreducible component which means there can only be one minimal prime. If $\Spec A$ is reducible, then there must be multiple irreducible components hence multiple minimal primes.
+\end{solution}
+
+\begin{solution}[3.7.H]
+Factor $f$ into irreducibles $f=f_1\cdots f_n$ then 
+\[V(f)=V(f_1\cdots f_n)=V(f_1)\cup\cdots\cup V(f_n).\]
+We first show that $V(f_i)$ is irreducible for all $1\leq i\leq n$. Suppose we can write
+\[V(f_1)=V(I)\cup V(J)\]
+for some ideals $I,J\subset k[x_1,\dots,x_n]$. Then by taking $I(\cdot)$ on both sides we find
+\[(f_1)=\sqrt{IJ}.\]
+However this implies that $IJ\subset (f_1)$ and since $(f_1)$ is prime, either $I\subset (f_1)$ or $J\subset (f_1)$. Therefore, we conclude that either $V(f_1)\subset V(I)$ or $V(f_1)\subset V(J)$ which means there exists no non-trivial decomposition of $V(f_1)$ into a union of two closed sets. We now show that they are in fact, irreducible components. Firstly, the $V(f_i)$ cover $V(f)$. Let $V(I)\subset V(f)$ be an irreducible closed subset then we see that
+\[\sqrt{I}\supset\sqrt{(f)}=(f_1)\cap\cdots\cap(f_n).\]
+Now by exercise 3.7.F we see that $\sqrt{I}$ is prime so $f_i\in\sqrt{I}$ for some $1\leq i\leq n$. We then observe that $V(f_i)\supset V(I)$, by taking $V(\cdot)$ on both sides. Similarly, if $V(f_i)\subset V(f_j)$ for some $1\leq i,\ j\leq n$ then by taking $I(\cdot)$ on both sides we find that $f_j\mid f_i$ which implies that $i=j$ by irreducibility. We conclude that $V(f_i)$ consists of all irreducible components of $V(f)$.
+
+In a UFD an element is irreducible if and only if it is prime and we used this property a lot duirng this proof, so I believe this is what the question is referring to when it asks what property makes this work.
+\end{solution}
+
+\begin{solution}
+Prime ideals of $k[x,y]/(xy)$ correspond to prime ideals of $k[x,y]$ that contain $(xy)$. Suppose a prime ideal $\mathfrak{p}\subset k[x,y]$ contains $(xy)$, then $\mathfrak{p}$ must contain either $x$ or $y$. The only possibilities are $(x)$ and $(x,y-b)$ or $(y)$ and $(x-a,y)$, and out of these $(x)$ and $(y)$ are minimal.
+\end{solution}
