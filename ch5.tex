@@ -215,9 +215,194 @@ It now remains to show the second part of the exercise. The previous part tells 
 \begin{solution}[5.3.G]
 Note that the $A_{f_i}$ are flat $A$-modules so exactness of the sequence
 \[0\to I_{j-1}\to I_j\to I_j/I_{j-1}\to 0\]
-implies that $(I_j/I_{j-1})\otimes_AA_{f_i}\cong(I_j\otimes_AA_{f_i})/(I_{j-1}\otimes_AA_{f_i})=I_{i,j}/I_{i,j-1}$. Now following the hint if $M:=I_j/I_{j-1}\neq 0$ then injectiveness of (4.1.6.1) implies that $M_{f_i}\neq 0$ for some $i$. Then by the previous discussion we have that $M_{f_i}\cong I_{i,j}/I_{i,j-1}\neq 0$. Now suppose for a contradiction that the sequences $I_{i,1}\subset I_{i,2}\subset\cdots$ all stabilize at some common $N\geq 0$, then by assumption we can find an $M>N$ such that $I_M/I_{M-1}\neq 0$ but this implies that $I_{i,M}\neq I_{i,M-1}$ for some $i$, which contradicts the fact that the sequences stabalizes at $N$. We conclude that at least one of the $A_{f_i}$ cannot be Noetherian.
+implies that $(I_j/I_{j-1})\otimes_AA_{f_i}\cong(I_j\otimes_AA_{f_i})/(I_{j-1}\otimes_AA_{f_i})=I_{i,j}/I_{i,j-1}$. Now following the hint if $M:=I_j/I_{j-1}\neq 0$ then injectiveness of (4.1.6.1) implies that $M_{f_i}\neq 0$ for some $i$. Then by the previous discussion we have that $M_{f_i}\cong I_{i,j}/I_{i,j-1}\neq 0$. Now suppose for a contradiction that the sequences $I_{i,1}\subset I_{i,2}\subset\cdots$ all stabilize after some common $N\geq 0$, then by assumption we can find an $M>N$ such that $I_M/I_{M-1}\neq 0$ but this implies that $I_{i,M}\neq I_{i,M-1}$ for some $i$, which contradicts the fact that the sequences stabalizes after $N$. We conclude that at least one of the $A_{f_i}$ cannot be Noetherian.
 \end{solution}
 
 \begin{solution}[5.3.H]
-    
+Suppose that $A_{f_i}$ are all finitely generated $B$-algebras with generators $r_{ij}/f_i^{k_{ij}}$, then for any $r\in A$ there is an $M\geq0$ large enough such that we may write
+\[f_i^Mr=P_i(r_{i1},\dots,r_{in_i},f_i)\]
+where $P_i$ is some polynomial with coefficients in $B$. Now since the $f_i$ generate $A$ we may write $1=\sum_{i=1}^nc_if_i^M$ hence it follows that
+\[r=\left(\sum_{i=1}^nc_if_i^M\right)r=\sum_{i=1}^nc_iP_i(r_{i1},\dots,r_{in_i},f_i).\]
+The right hand side is now a polynomial with coefficients in $B$ and variables in the set $\{f_i\}_i\cup\{c_i\}_i\cup\{r_{ij}\}_{ij}$ which is what we set out to prove.
+\end{solution}
+
+\begin{solution}[5.4.A]
+Let $P\in S^{-1}A[x]$ be a polynomial and $r\in K(A)$ be a root of it, then there exists some $s\in S$ such that $sP=sx^n+a_{n-1}x^{n-1}+\cdots+a_0$ is a polynomial in $A[x]$ and $r$ is still a root of $sP$. Now multiply both sides by $s^{n-1}$ to achieve
+\[s^nP(x)=(sx)^n+a_{n-1}(sx)^{n-1}+a_{n-1}s(sx)^{n-2}+\cdots+s^{n-1}a_0\]
+Then consider $P'(x):=s^nP(x/s)$, this is a monic polynomial in $A[x]$ and has the root $sr\in K(A)$. It follows that $sr\in A$ since $A$ is integrally closed which implies that $r\in S^{-1}A$ as desired.
+\end{solution}
+
+\begin{solution}[5.4.B]
+Let $X$ be a Noetherian scheme. It is immediate from the definition that if $X$ is a finite disjoint union of integral Noetherian normal schemes, then all it's stalks are normal hence $X$ is normal. Conversely, we shall first show that the implication is true in the case that $X=\Spec A$ is an affine scheme with $A$ Noetherian.
+
+To that end, let $\Spec A$ be normal with $A$ Noetherian then $\Spec A=Z_1\cup\cdots\cup Z_n$ is a finite union of irreducible components, each of which corresponds to minimal primes $\gothp_1,\dots,\gothp_n\subset A$ respectively. We shall show that these primes are comaximal so we can apply the Chinese remainder theorem. Suppose for a contradiction that $\gothp_i+\gothp_j\neq A$, then they are contained in some maximal ideal $\gothm\subset A$. The localization $A_{\gothm}$ is a domain since $\Spec A$ is normal, but then the only minimal prime of $A_{\gothm}$ is $(0)$. However, the extensions $\gothp_iA_\gothm$ and $\gothp_jA_\gothm$ are both distinct minimal primes which is a contradiction. Now since $\bigcap_i\gothp_i=(0)$ since $A$ is reduced, the Chinese remainder theorem gives an isomorphism
+\[A\cong\prod_{i=1}^nA/\gothp_i\]
+which implies that
+\[\Spec A\cong\coprod_{i=1}^n\Spec(A/\gothp_i).\]
+We note that $V(\gothp_i)=\Spec(A/\gothp_i)$ which is clopen in $\Spec A$ by the isomorphism above. Now let $X$ be an arbitrary Noetherian normal scheme, and let $X=\bigcup_{i=1}^n\Spec A_i$ be a finite union of normal affine schemes such that each $A_i$ is Noetherian. Let $X=Z_1\cup\cdots\cup Z_n$ be the decomposition of $X$ into irreducible components, then we note that $Z_i\cap \Spec A_j$ corresponds to an irreducible component of $\Spec A_j$ which we proved was open in $\Spec A_j$ hence open in $X$. In particular we have that,
+\[Z_j=\bigcup_{i=1}^nZ_j\cap\Spec A_i\]
+for all $j$ so each $Z_j$ is open in $X$. Now each $Z_i$ are pairwise disjoint since if they were not, they would intersect in some $\Spec A_i$ which would mean that two irreducible components of $\Spec A_i$ would intersect, which is not the case. All in all, we have written $X$ as a union of clopen pairwise disjoint subsets so as schemes we get an isomorphism
+\[X\cong\coprod_{i=1}^nZ_i\]
+as desired.
+\end{solution}
+
+\begin{solution}[5.4.C]
+It is clear that $A\subset\cap A_\gothm$ so let $s\in\cap A_\gothm$ and let $I_s$ be the ideal of denominators of $s$. Then suppose for a contradiction that $s\not\in A$, then $I_s$ is a proper ideal so it must be contained in some maximal ideal $\gothm$, but then $s\not\in A_\gothm$ which is a contradiction. We conclude that $s\in A$ as desired.
+\end{solution}
+
+\begin{solution}[5.4.D]
+Let $I$ be the ideal of denominators for $w/y-x/z\in K(A)$, then it is clear that $(y,z)\subset I$. Let $f\in I$ then we have $wf=yg$ and $xf=zg'$ for some $g,g'\in A$, then consider the ring $A/(y,z)$, the image of $wf$ and $xf$ are both zero and since $A/(y,z)\cong k[w,x]$ this implies that $f=0$ so $f\in(y,z)$ as desired.
+\end{solution}
+
+\begin{solution}[5.4.E]
+Let $A$ be a unique factorization domain and $S\subset A$ a multiplicative subset not containing zero. Let $a\in A$ be an irreducible element such that $(a)\cap S=\varnothing$, then since $A$ is a UFD this implies that $(a)$ is a prime ideal hence $(a/1)$ is a prime ideal of $S^{-1}A$. Now let $a/1\in S^{-1}A$ be a non-unit, then we may uniquely write $a=p_1\cdots p_n$ for some irreducibles $p_1,\dots,p_n\in A$ now
+\[\frac{a}{1}=\frac{p_1\cdots p_n}{1}=\prod_{i\in I}\frac{p_i}{1}\cdot\prod_{j\in J}\frac{p_j}{1}.\]
+Here $I$ consists of those elements in $\{1,\dots,n\}$ such that $(p_i)\cap S\neq\varnothing$ and $J$ consists of those such that $(p_j)\cap S=\varnothing$. Therefore, we have written $a/1$ (hence also any non-unit $a/s$ since $1/s$ is a unit) as a product of prime elements. We will now prove a short lemma which will give the desired result.
+\begin{lemma}
+    Let $A$ be a domain such that every non-zero non-unit admits a factorization into prime elements, then $A$ is a UFD.
+\end{lemma}
+\begin{proof}
+Firstly, suppose that $a\in A$ is irreducible, then by assumption we may write
+\[a=p_1\cdots p_n\]
+for prime elements $p_1,\dots,p_n\in A$. However, since $A$ is a domain each prime element is irreducible, therefore we must have $n=1$ which implies that $a$ is prime. Therefore, we need only check that factorizations of non-zero non-units into primes are unique up to reordering and associates. Suppose we have two factorizations into primes
+\[p_1\cdots p_n=q_1\cdots q_m\]
+and suppose without loss of generality that $n\leq m$. Then $p_1$ divides the right hand side, so by primality $p_1$ divides one of the $q_i$, which we may assume is $q_1$ by reordering. Therefore, there exists some unit $u\in A$ such that $q_1=up_1$ so they are associates and we may replace $q_1$ by $up_1$ in the product above, after which we can cancel $p_1$ since $A$ is domain. We may then play the same game with $p_2$ and so on to eventually force the left hand side to be a unit, while the right hand side has $n-m$ primes left. This is of course impossible unless $n=m$, and we have already shown that each $p_i$ and $q_i$ are associates so we conclude that these factorizations are the same up to reordering and associates.
+\end{proof}
+\end{solution}
+
+\begin{solution}[5.4.F]
+Let $A$ be a UFD and suppose
+\[f(x):=x^n+a_{n-1}x^{n-1}+\cdots+a_0\in A[x]\]
+has a root $r\in K(A)$. Write $r=a/b$ for some $a,b\in A$ and assume that $\gcd(a,b)=1$, then we may write
+\[a^n+a_{n-1}ba^{n-1}+a_{n-2}b^2a^{n-2}+\cdots+b^na_0=0.\]
+This implies that $b\mid a$ which is impossible unless $b$ is a unit in $A$, which means that $r\in A$ as desired.
+\end{solution}
+
+\begin{solution}[5.4.G]
+The rings $k[x_1,\dots,x_n]$ and $\Z$ are both UFDs so by exercise 5.4.F $\A_k^n$ and $\Spec\Z$ are normal. The stalks of $\Proj_k^n$ are just the stalks of $\A_k^n$ which are normal so $\Proj_k^n$ is also normal.
+\end{solution}
+
+\begin{solution}[5.4.H]
+\textbf{(a)} Let $B:=A[z]/(z^2-f)$, since $f$ has no repeated prime factors the polynomial $z^2-f$ is irreducible so $B$ is an integral domain. Let $F(T)\in B[T]$ be a monic polynomial and $\alpha\in K(B)$ be a root of $F$, then as in the hint we may assume that $F(T)\in A[T]$ by multiplying by the conjugate. Therefore, we may assume that $\alpha\not\in K(A)$ since it is a root of a monic polynomial in $A[T]$ hence in $A$ since $A$ is integrally closed. Now write $\alpha=g+hz$ where $g,h\in K(A)$, which means that it is a root of $Q(T)=T^2-2gT+(g^2-h^2f)\in K(A)[T]$, so we have a factorization $F(T)=P(T)Q(T)$ in $K(A)[T]$. Then by Gauss's lemma, $2g$, $g^2-h^2f\in A$ hence $g\in A$ since $2$ is invertible. Now writing $g=r/2$ and $h=s/t$ with $\gcd(s,t)=1$ we have
+\[g^2-h^2f=\frac{r^2t^2-4s^2f}{4t^2}.\]
+Now this implies that $t^2\mid r^2t^2-4s^2f$ hence $t^2\mid s^2f$, however by assumption $\gcd(s,t)=1$ so we must have $t^2\mid f$. We assumed that $f$ has no repeated prime factors so this is only possible if $t$ is a unit in $A$, hence $h\in A$ which implies that $\alpha\in B$ as desired.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} Write $f=p^2g$ where $p$ is a prime element of $A$, then consider $\alpha=z/p\in K(B)$. We observe that $\alpha^2=z^2/p^2=p^2g/p^2=g$ so $\alpha$ satisfies the polynomial $T^2-g$ in $B[T]$ so it is integral over $B$. Assume for a contradiction that $\alpha\in B$ then we may write $\alpha=g+hz$ for some $g,h\in A$, however this implies that $z=gp+hzp$ hence $hp=1$ which implies that $p$ is a unit which is not the case.
+\end{solution}
+
+\begin{solution}[5.4.I]
+\textbf{(a)} Write $B=\Z[x]/(x^2-n)$. We can follow the proof of exercise 5.4.H to end up with a polynomial $F(T)\in\Z[T]$ and a root $\alpha\in K(B)$ of $F$. Now writing $\alpha=p+qx$ for some $p,q\in\Q$, we find it is a root of $Q(T)=T^2-2pT+(p^2-q^2n)$ and again by Gauss's lemma we find that $2p,p^2-q^2n\in\Z$. Write $p=a/2$ and $q=b/c$ for $a,b,c\in\Z$ and $\gcd(b,c)=1$, then following the same argument as before we find that $c^2\mid 4n$. However, since $n$ is square-free if $c$ had any odd prime factors then their square would divide $n$, therefore $c=1$ or $c=2$. If $c=2$ then $b$ is odd, then since
+\[p^2-q^2n=\frac{a^2-b^2n}{4}\in\Z\]
+we have $a^2-b^2n\equiv a^2-3b^2\equiv 0\pmod{4}$. The squares modulo $4$ are $0$ and $1$, and since $b$ is odd we must have $a^2\equiv3\pmod{4}$ which is impossible. We conclude that $c=1$ hence $q\in\Z$ which implies that $p\in\Z$ also.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} Let $f=x_2^2+\cdots+x_m^2$ then we may write
+\[\frac{k[x_1,\dots,x_n]}{(x_1^2+\cdots+x_m^2)}=\frac{k[x_2,\dots,x_n][x_1]}{(x_1^2+f)}.\]
+Therefore, if we can show that $x_1^2+f$ is irreducible in $k[x_1,\dots,x_n]$ and that $f$ has no repeat prime factors we would be done by exercise 5.4.H. For irreducibility, it suffices to show that $x_1^2+x_2^2+x_3^2$ is irreducible since $x_1^2+f$ is homogeneous and $m\geq 3$ (meaning we can check irreducibility by setting some variables to zero). Suppose it can be factored, then it must factor as
+\[x_1^2+x_2^2+x_3^2=(a_1x_1+a_2x_2+a_3x_3)(b_1x_1+b_2x_2+b_3x_3)\]
+for some $a_1,a_2,a_3,b_1,b_2,b_3\in k$. This gives us a set of equations to solve:
+\[a_1b_1=1, \ a_2b_2=1, \ a_3b_3=1\]
+\[a_1b_2+a_2b_1=0, \ a_1b_3+a_3b_1=0, \ a_2b_3+a_3b_2=0.\]
+Multiplying the first equation by $b_1b_2$ yields $b_2^2+b_1^2=0$, and similarly for all the others we have $b_3^2+b_1^2=0$ and $b_3^2+b_2^2=0$. Therefore, $(b_2^2+b_1^2)-(b_3^2+b_1^2)=b_2^2-b_3^2=0$ which implies that $2b_2^2=0$ and since $\Char k\neq 2$ we must have $b_2=0$ which contradicts the fact that $a_2b_2=1$ so such a factorization cannot exist. Now if $i=\sqrt{-1}\not\in k$ then $f$ is irreducible so in in particular it has no repeated prime factors, if $i\in k$ then we can factor $f$ as
+\[f=(x_2+ix_3)(x_2-ix_4)\]
+which is a product of distinct irreducibles hence has no repeated primes. We conclude that $k[x_1,\dots,x_n]/(x_1^2+\cdots+x_n^2)$ is integrally closed.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(c)} Note that
+\[wz-xy=\left(\frac{w+z}{2}\right)^2-\left(\frac{w-z}{2}\right)^2-\left(\frac{x+y}{2}\right)^2+\left(\frac{x-y}{2}\right)^2.\]
+Let $A=k[w,x,y,z]/(wz-xy)$ and $B=k[x_1,x_2,x_3,x_4]/(x_1^2-x_2^2-x_3^2+x_4^2)$. Define a map $\varphi:B\to A$ by
+\[\varphi(x_1)=\frac{w+z}{2}, \ \varphi(x_2)=\frac{w-z}{2}, \ \varphi(x_3)=\frac{x+y}{2}, \ \varphi(x_4)=\frac{x-y}{2}.\]
+This is well-defined by the relation we discussed earlier. Now define a map $\psi:A\to B$ by
+\[\psi(w)=x_1+x_2, \ \psi(x)=x_3+x_4, \ \psi(y)=x_3-x_4, \ \psi(z)=x_1-x_2.\]
+This is well-defined because
+\[(x_1+x_2)(x_1-x_2)-(x_3+x_4)(x_3-x_4)=x_1^2-x_2^2-x_3^2+x_4^2.\]
+It is clear that these maps are inverses so $A$ and $B$ are isomorphic, therefore it suffices to show that $B$ is integrally closed. It then suffices to show that $f=x_2^2+x_3^2-x_4^2$ has no repeated prime factors and that $x_1^2-f$ is irreducible in $k[x_1,x_2,x_3,x_4]$ since this allows us to apply exercise 5.4.H. If $\sqrt{-1}\in k$ then we can adjust the isomorphisms to remove the minus signs of $x_1^2-x_2^2-x_3^2+x_4^2$ so we would be in the case of part $(b)$, so we may assume that $\sqrt{-1}\not\in k$. Then by setting $x_2=x_3=0$ we see that $x_1^2+x_4^2$ is irreducible in $k[x_1,x_2,x_3,x_4]$ since our polynomial is homogeneous, so $x_1^2-f$ is also irreducible. Similarly, we have that $x_2^2+x_3^2-x_4^2$ is irreducible by the same argument hence it cannot even be the product of two prime elements let alone have a repeated factor.
+\end{solution}
+
+\begin{solution}[5.4.J]
+\textbf{(a)} We go by induction. If there is only one variables, then the quadratic form is either $x^2$ or $-x^2=(ix)^2$ both of which are squares. Suppose the statement is true up to $n-1$ variables, let $f=\sum_{i\leq j}a_{ij}x_ix_j$ be a quadratic form and first suppose that for some $i$ we have $f$ has a non-zero $x_{i}^2$ term, without loss of generality suppose it is $x_n$. Then we may write
+\[f=a_{nn}x_n^2+2x_np(x_1,\dots,x_{n-1})+q(x_1,\dots,x_{n-1})\]
+where $q$ is a quadratic form, $p$ is homogeneous of degree one. Then by completing the square we may write
+\[f=a_{nn}\left(x_n+\frac{p}{a_{nn}}\right)^2+q-\frac{p^2}{a_{nn}}.\]
+Now it follows that $q-p^2/a_{nn}$ is a quadratic form in $n-1$ variables. Apply the induction hypothesis to write $q-p^2/a_{nn}$ as a sum of $n-1$ linearly independent squares, then the first term is also a square, by absorbing $a_{nn}$ in the square, that is linearly independent with the rest since it is the only term with $x_n$. We conclude that we may write $f$ as a sum of $n$ linearly independent squares.
+
+Now assume that $a_{ii}=0$ for all $1\leq i\leq n$, then there is some non zero $a_{ij}$ for $i\neq j$. Consider the change of variables,
+\[x_i=y_i+y_j, \ x_j=y_i-y_j\]
+while $x_k=y_k$ for $k\neq i,j$. This is an invertible transformation since the characteristic of $k$ is not $2$ and this puts the term
+\[x_ix_j=(y_i+y_j)(y_i-y_j)=y_i^2-y_j^2\]
+into the quadratic form, this gives a non-zero coefficient to $y_i^2$ or $y_j^2$ and by the previous discussion we can now write $f$ as a sum of $n$ linearly independent squares by going through the same argument with $y_i$ and then inverting the transformation.
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} Let $f=\sum_{i\leq j}a_{ij}x_ix_j$ be a quadratic form, then we may write it as
+\[\begin{pmatrix}
+    x_1 & \cdots & x_n
+\end{pmatrix}
+M\begin{pmatrix}
+    x_1\\\vdots\\x_n
+\end{pmatrix}\]
+where $M_{ii}=a_{ii}$ and $M_{ij}=M_{ji}=a_{ij}/2$ for $i<j$. Under a change of basis $x=Ay$, the matrix $M$ becomes $A^TMA$. Finding a diagonalization of $f$ is equivalent to finding a change of basis $x=Ay$ such that $A^TMA$ is a diagonal matrix, and the rank of $A^TMA$ is precisely the number of squares occurring in the diagonalization of $f$. It remains to show that the rank of $M$ and $A^TMA$ are the same, however since $A^T$ and $A$ are invertible and multiplying a matrix by an invertible one does not change the rank this is clear.
+\end{solution}
+
+\begin{solution}[5.4.K]
+We have that
+\[\Z[\sqrt{-5}]\cong\Z[x]/(x^2+5)\]
+and $-5\equiv3\pmod{4}$ so by exercise 5.4.I $\Z[\sqrt{-5}]$ is an integrally closed. It remains to show that $2,3,1\pm\sqrt{5}$ are irreducible. The norm of an element in $\Z[\sqrt{-5}]$ is $N(a+b\sqrt{-5})=a^2+5b^2$ so the only units are $\pm1$. Suppose that $2$ is reducible, then we need two elements of $\Z[\sqrt{-5}]$ of norm $2$ since $N(2)=4$, but this is clearly impossible. Similarly, since $N(3)=9$ which can only factorize as $3^2$ in the positive integers, there cannot be a factorization of $3$ in $\Z[\sqrt{-5}]$ since an element of norm $3$ does no exist. Lastly, $N(1\pm\sqrt{-5})=6$ which factorizes as $2\cdot 3$ and we by the earlier arguments a factorization of $1\pm\sqrt{-5}$ cannot exist either. We conclude that $2,3,1\pm\sqrt{-5}$ are all irreducible hence gives two different factorizations of $6$ meaning $\Z[\sqrt{-5}]$ is not a UFD.
+\end{solution}
+
+\begin{solution}[5.4.L]
+\textbf{(a)} This is exactly exercise 5.4.I(c).
+
+\vspace{0.5cm}
+
+\noindent\textbf{(b)} As the hint shows, it is enough to show that $w,x,y,z$ are all irreducible elements.
+
+\begin{lemma}
+Let $S_\bullet$ be a graded integral domain and $f\in S_n$ a homogeneous element. If $f=hg$ factors, then $h,g$ must both be homogeneous elements.
+\end{lemma}
+\begin{proof}
+Let $f\in S_n$ be homogeneous and suppose it factors as $f=hg$ where $h,g\in S_\bullet$. We may then write 
+\[h=h_{n_{min}}+h_{n_{min}+1}+\cdots+h_{n_{max}} \text{ and } g=g_{m_{min}}+g_{m_{min}+1}+\cdots+g_{m_{max}}\]
+for their decomposition into homogeneous parts with $h_{n_{min}}, h_{n_{max}},g_{m_{min}},g_{m_{max}}$ all non-zero. Then since $S_\bullet$ is an integral domain the product $h_{n_{min}}g_{m_{min}}$ and $h_{n_{max}}g_{m_{max}}$ are both non-zero with degrees $n_{min}+m_{min}$ and $n_{max}+m_{max}$ respectively. These degrees then must both be equal to $\deg f$ which is impossible unless $n_{min}=n_{max}$ and $m_{min}=m_{max}$ which implies that $h$ and $g$ are homogeneous.
+\end{proof}
+Now if we suppose that $w=ab$ can be factored, then it must be into homogeneous elements by the lemma we just proved, but then we must have one of them be degree zero while the other degree one. However, all degree zero elements of $A$ are units which means that $w$ must be irreducible. The same argument follows for $x.y$ and $z$ so $wz$ and $xy$ are two distinct decompositions of the same element into irreducibles.
+\end{solution}
+
+\begin{solution}[5.4.M]
+Note that if $A\otimes_kl$ is an integral domain, then certainly $A$ must be too, for if $ab=0$ then $(a\otimes 1)\cdot(b\otimes 1)=0$ in $A\otimes_kl$ which is impossible. Now let $b_1=1,\dots,b_d$ be a $k$-basis for the finite extension $l/k$, then it is clear that every $A$-linear combination of $1\otimes b_1,\dots,1\otimes b_d$ generates $A\otimes_kl$ so we only need to show that it is linearly independent. Suppose that $\sum_{j=1}^da_j\otimes b_j=0$ for some $a_j\in A$, then we must show that all $a_j=0$. Consider the $k$-linear map $\varphi_i:l\to k$ given by $\varphi_i(b_j)=1$ if $i=j$ and $0$ otherwise, then applying this to our sum we get
+\[0=(\id_A\otimes\varphi_i)\left(\sum_{j=1}^da_j\otimes b_j\right)=a_i\otimes 1\cong a_i.\]
+The last equality is through the isomorphism $A\otimes_kk\cong A$, so we conclude that $a_i=0$ for all $i$. The map $A\to K(A)$ is injective because $A$ is an integral domain, and the corresponding map $A\otimes_kl\to K(A)\otimes_kl$ is injective because $l\cong k^n$ as $k$-vector spaces. The vertical maps are injective because the composite $A\to A\otimes_kl\to A^n$ and $K(A)\to K(A)\otimes_k l\to K(A)^n$ are both injective, and it is also clear that the square commutes. 
+
+Now for the inclusion $A\otimes_kl\subset K(A)\otimes_kl\subset K(A\otimes_kl)$, the first one is clear and for the second we note that
+\[K(A)\otimes_kl\cong (A\setminus\{0\})^{-1}(A\otimes_kl)\subset K(A\otimes_kl).\]
+Since every element of $A\setminus\{0\}$ is non-zero in $A\otimes_kl$, the module $(A\setminus\{0\})^{-1}(A\otimes_kl)$ is embedded inside $K(A\otimes_kl)$. Now $K(A)\otimes_kl\cong K(A)^n$ as $k$-vector spaces so $K(A)\otimes_kl$ is an integral domain and a finite dimensional $K(A)$ vector space, hence a field. Then applying $K(\cdot)$ on all components of the inclusions we conclude that $K(A)\otimes_kl=K(A\otimes_kl)$. 
+
+Now for the equality $(A\otimes_kl)\cap K(A)=A$. The pullback of $K(A)\xhookrightarrow{} K(A)\otimes_kl$ and $A\otimes_kl\xhookrightarrow{} K(A)\otimes_kl$ is the intersection $(A\otimes_kl)\cap K(A)$ so it is enough to show that the square from earlier in the hint is a pullback diagram. Let $i_1:A\otimes_kl\to K(A)\otimes_kl$ and $i_2:K(A)\to K(A)\otimes_kl$ be the maps in the square and suppose that $f:X\to A\otimes_kl$ and $g:X\to K(A)$ are such that $i_1\circ f=i_2\circ g$. Now using the basis and for every $x\in X$ we may write
+\[f(x)=\sum_{j=1}^da_j(x)(1\otimes b_j)\]
+\[g(x)=\frac{a_x}{s_x}\]
+for some $a,a_j\in A$ and $s\in A\setminus\{0\}$. Now the equality after passing to $K(A)\otimes_kl$ implies that
+\[\sum_{j=1}^na_j(x)(1\otimes b_j)=\frac{a}{s}\otimes 1=\frac{a}{s}(1\otimes 1)\]
+Then, since $1\otimes b_j$ constitue a basis, this implies that $a_j(x)=0$ for $j>1$ and $a/s=a_1(c)\in A$. Now define a map $w:X\to A$ given by $w(x)=a_1(x)$, then by the earlier discussion we have $f\circ w=g\circ w$ so it remains to show that $w$ is unique. Let $\pi:A\to A\otimes_k l$ and $w'$ be another map with desired property then $\pi\circ w'=\pi\circ w$ which implies that $w=w'$ since $\pi$ is injective.
+
+Now finally let $P(T)\in A[T]$ be monic with a root $\alpha\in K(A)$. Then since $A\subset A\otimes_kl$ the polynomial $P(T)$ can be considered as one in $(A\otimes_kl)[T]$ and since $\alpha\in K(A)\subset K(A)\otimes_kl=K(A\otimes_kl)$ we have that $\alpha\in A\otimes_k l$ since $A\otimes_kl$ is integrally closed by assumption. Now we have that $\alpha\in (A\otimes_kl)\cap K(A)=A$ so we conclude that $A$ is integrally closed.
+\end{solution}
+
+\begin{solution}[5.4.N]
+Exercise 3.5.B tells us that $D(f_i)$ cover $\Spec A$ if and only if the $f_i$ generate $A$, and since the sum of the elements in question is $1$ we have exactly this. Now an element of $A_{x^2/(x^2+y^2)}$ looks like
+\[\frac{f(x,y)/(x^2+y^2)^n}{x^{2m}/(x^2+y^2)^m}=\frac{f(x,y)}{x^{2m}(x^2+y^2)^{n-m}}=\frac{f(1,y/x)}{(1+(y/x)^2)^{n-m}}\]
+for some $n,m\geq 0$ with $\deg f=2n$. The second to last equality is true because $A_{x^2/(x^2+y^2)}$ can be embedded inside the field $\Q(x,y)$. Now we define a map $\varphi:A_{x^2/(x^2+y^2)}\to\Q[t]_{t^2+1}$ by
+\[\varphi\left(\frac{f(1,y/x)}{(1+(y/x)^2)^{n-m}}\right)=\frac{f(1,t)}{(1+t^2)^{n-m}}.\]
+Clearly, an inverse is given by $t\mapsto y/x$ which is well-defined because
+\[\frac{y}{x}=\frac{xy/(x^2+y^2)}{x^2/(x^2+y^2)}.\]
+We can make an almost identical argument with $y^2/(x^2+y^2)$ just replacing $t$ by $x/y$ instead. Then localizations of UFDs are UFDs so both rings under question are UFDs as desired.
+
+Now following the hint, it is enough to show that $x^2/(x^2+y^2)$, $y^2/(x^2+y^2)$ and $xy/(x^2+y^2)$ are irreducible elements of $A$. To that end suppose,
+\[\frac{x^2}{x^2+y^2}=\frac{f(x,y)g(x,y)}{(x^2+y^2)^{n+m}}\]
+where $\deg f=2n$ and $\deg g=2m$. Then this implies that
+\[x^2(x^2+y^2)^{n+m-1}=f(x,y)g(x,y).\]
+We may assume that $x^2+y^2\nmid f(x,y)g(x,y)$ since we can write their fractions in lowest terms, however this contradicts the equality above unless $n+m=1$. Without loss of generality, assume that $n=1$ so that $m=0$ which implies that $\deg g=0$ so $g$ is a constant hence a unit. The same argument follows for all terms in question, so it follows that $(xy/(x^2+y^2))^2$ can be factored in two distinct ways, implying that $A$ is not a UFD.
 \end{solution}
