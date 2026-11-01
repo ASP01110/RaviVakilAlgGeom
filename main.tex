@@ -25,6 +25,11 @@
 \usepackage{float}
 \usepackage{circuitikz}
 \usepackage{outlines}
+\usepackage{upgreek}
+\usepackage{titlesec}
+
+\titleformat*{\section}{\Large\bfseries}
+\titleformat*{\subsection}{\normalsize\bfseries}
 
 
 %
@@ -81,6 +86,9 @@
 \newcommand{\Supp}{\operatorname{Supp }}
 \newcommand{\Spec}{\operatorname{Spec}}
 \newcommand{\Projc}{\operatorname{Proj}}
+\newcommand{\Char}{\operatorname{char}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\Ass}{\operatorname{Ass}}
 
 \begin{document}
 
@@ -113,6 +121,9 @@
 \clearpage
 
 \input{sections/ch5}
+\clearpage
+
+\input{sections/ch6}
 \clearpage
 
 \end{document}
